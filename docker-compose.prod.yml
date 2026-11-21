@@ -4,10 +4,13 @@ services:
       context: .
       dockerfile: client/Dockerfile
       args:
-        - NEXT_PUBLIC_API_URL=https://ssnlc.in/api
+        - NEXT_PUBLIC_API_URL=/api
     restart: always
     environment:
       - NODE_ENV=production
+      - API_INTERNAL_URL=http://server:5000
+      - NEXT_PUBLIC_API_URL=/api
+      - NODE_OPTIONS=--no-deprecation
     labels:
       # --- Traefik Routing ---
       - "traefik.enable=true"
@@ -60,6 +63,7 @@ services:
       - NODE_ENV=production
       - PORT=5000
       - FRONTEND_URI=https://ssnlc.in
+      - MONGODB_URI=${MONGODB_URI}
       - MONGO_URI=${MONGODB_URI}
       - JWT_SECRET=${JWT_SECRET}
       - SESSION_SECRET=${SESSION_SECRET}

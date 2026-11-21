@@ -23,7 +23,8 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
-.env*.local
+.env*
+!.env.example.local
 .env
 
 # vercel
@@ -82,3 +83,4 @@ logs
 # Yarn Integrity file
 .yarn-integrity 
 .env*
+!.env.example

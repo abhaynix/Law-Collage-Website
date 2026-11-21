@@ -1,11 +1,12 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Dropdown from "./Dropdown";
 
 function NavLinks({ setNavOpen }) {
   const router = useRouter();
+  const pathname = usePathname();
 
   const handleAdmissionClick = (e) => {
     e.preventDefault();
@@ -130,6 +131,10 @@ function NavLinks({ setNavOpen }) {
       path: "/important-links",
     },
     {
+      title: "Notice Board",
+      path: "/notice-board",
+    },
+    {
       title: "Events",
       path: "/events",
     },
@@ -153,7 +158,8 @@ function NavLinks({ setNavOpen }) {
             <li className="transition duration-300 ease-in-out">
               <button
                 onClick={handleLinkClick(el.path)}
-                className="font-medium text-blue-950 md:text-white hover:text-blue-600 md:hover:text-blue-200 px-3 py-3 md:py-2 block text-center md:text-left w-full focus:outline-none focus:ring-2 focus:ring-blue-400"
+                aria-current={pathname === el.path ? "page" : undefined}
+                className={`font-medium px-3 py-3 md:py-2 block text-center md:text-left w-full focus:outline-none focus:ring-2 focus:ring-blue-400 ${pathname === el.path ? "text-blue-700 md:text-blue-200" : "text-blue-950 md:text-white hover:text-blue-600 md:hover:text-blue-200"}`}
               >
                 {el.title}
               </button>

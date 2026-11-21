@@ -226,6 +226,16 @@ export default function AdminDashboard() {
               </button>
             </div>
           </div>
+
+          <div className="bg-white rounded-lg shadow p-6">
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">Notice Board</h3>
+            <p className="text-gray-600 mb-4">Create, edit, and publish notices shown to students and visitors.</p>
+            <div className="flex justify-end">
+              <button onClick={() => router.push('/admin/dashboard/notices')} className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors">
+                Manage Notices
+              </button>
+            </div>
+          </div>
           
           
         </div>

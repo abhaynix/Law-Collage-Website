@@ -1,84 +1,60 @@
 # AGENTS.md
 
-Project context for opencode agents.
+This file provides guidance to Codex (Codex.ai/code) when working with code in this repository.
 
 ## Project Overview
 
-SSNLC Law College Website — full-stack institutional site with Next.js frontend, Express.js backend, MongoDB database.
+SSNLC Law College Website - a full-stack institutional website with Next.js frontend, Express.js backend, and MongoDB database.
 
 ## Architecture
 
-```
-client/          → Next.js 14 App Router (src/app/)
-server/          → Express.js API (server.js, port 5000)
-docker-compose.prod.yml → Coolify/Traefik deployment
-```
+- **Frontend**: Next.js 14 with App Router (`client/src/app/`). Client-side components use "use client" directive.
+- **Backend**: Express.js API server (`server/`) running on port 5000
+- **Database**: MongoDB via Mongoose
+- **Reverse Proxy**: Coolify (Traefik) — handles SSL termination, routing, and security headers
+- **Deployment**: Docker Compose via Coolify with GitHub Actions CI/CD
 
 ### API Communication
+Frontend calls backend via Next.js API proxy (`client/src/app/api/[...path]/route.js`) and `rewrites()` in `next.config.js` — proxies `/api/*` to internal backend `API_INTERNAL_URL` (`http://server:5000/api/*`) via the shared Docker network. The `NEXT_PUBLIC_API_URL` env var is set to `/api` for browser-side API calls, ensuring all requests route same-origin through Next.js without requiring external DNS for backend hostnames or exposing internal container URLs.
 
-- Next.js `rewrites()` proxies `/api/*` → `http://server:5000/api/*` internally
-- Client env var: `NEXT_PUBLIC_API_URL=https://ssnlc.in/api`
+### Reverse Proxy (Traefik via Dokploy / Coolify)
+- Traefik labels on the `client` service handle domain routing, TLS, and security headers
+- All services run on the external Docker network (`dokploy-network` or `coolify`)
+- SSL certificates are auto-managed by Traefik via Let's Encrypt
+- `www.ssnlc.in` redirects to `ssnlc.in` via Traefik middleware
 
-### Coolify / Traefik
-
-- Traefik labels handle domain routing, TLS, security headers
-- All services on `dokploy-network` external Docker network
-- SSL via Let's Encrypt auto-managed
-- `www.ssnlc.in` → `ssnlc.in` redirect
-
-## Tech Stack
-
-**Client:** Next.js 14, React 18, Tailwind CSS, Framer Motion, Flowbite React, Lucide React, SweetAlert2
-
-**Server:** Express.js 4, Mongoose 7, JWT (jsonwebtoken), bcryptjs, CORS, rate-limit
-
-## Commands
+## Common Commands
 
 ```bash
-# Client
-cd client && npm run dev        # Dev server :3000
-cd client && npm run build      # Production build
-cd client && npm run lint       # Lint check
+# Client (Next.js)
+cd client && npm install
+npm run dev    # Development server on :3000
+npm run build  # Production build
+npm run lint   # Lint check
 
-# Server
-cd server && npm run dev        # Dev with nodemon
-cd server && npm start          # Production
-cd server && npm run create-admin  # Create admin user
+# Server (Express.js)
+cd server && npm install
+npm run dev    # Development with nodemon
+npm start      # Production
+npm run create-admin  # Create admin user
 
-# Docker
+# Docker (via Coolify or manual fallback)
 docker compose -f docker-compose.prod.yml build
 docker compose -f docker-compose.prod.yml up -d
+docker compose -f docker-compose.prod.yml logs -f
 ```
 
-## Environment
+## Environment Variables
 
-**Server (.env):**
-- `MONGODB_URI` — MongoDB connection string
-- `JWT_SECRET` — JWT signing secret
-- `PORT` — Server port (default: 5000)
-- `FRONTEND_URI` — Frontend URL for CORS
-- `NODE_ENV` — production/development
+### Server (.env)
+- `MONGODB_URI` - MongoDB connection string
+- `JWT_SECRET` - JWT signing secret
+- `PORT` - Server port (default: 5000)
+- `FRONTEND_URI` - Frontend URL for CORS
+- `NODE_ENV` - production/development
 
-**Client (.env):**
-- `NEXT_PUBLIC_API_URL` — Backend API URL
+### Client (.env)
+- `NEXT_PUBLIC_API_URL` - Backend API URL
 
-## API Routes
-
-- `GET /api/health` — Returns `{status, uptime, timestamp, version}`
-
-## Conventions
-
-- Client-side components use `"use client"` directive
-- Server runs on port 5000
-- Client runs on port 3000 (dev)
-
-## Gotchas
-
-- **Inconsistent server directory structure** — Both `model/` and `models/` exist, both `route/` and `routes/` exist. New server files should match the convention of the nearest existing file in that area.
-- **JWT auth bypass** — When `NODE_ENV=development`, all JWT-protected routes are open. Only affects local dev.
-- **No test framework** — No tests, no test deps, no test scripts exist.
-- **Root `index.js` is stale** — References non-existent paths. Dead file, ignore it.
-- **No TypeScript** — Project uses JavaScript with `jsconfig.json` for path aliases (`@/*` → `./src/*`).
-- **Mixed faculty data** — Static data in `client/src/data/faculty.js` and dynamic data via server API. Both exist.
-- **`NODE_OPTIONS='--no-deprecation'`** — Already set on client scripts to suppress `util._extend` warning on Node 24.
-- **Stylelint** — Root-level config enforces Tailwind at-rule compatibility.
+## Health Check
+Server exposes `GET /api/health` returning `{status, uptime, timestamp, version}`.

@@ -13,7 +13,7 @@ export async function GET() {
     { url: '/contact', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.7' },
     { url: '/faculty', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.7' },
     { url: '/gallery', lastmod: new Date().toISOString().split('T')[0], changefreq: 'weekly', priority: '0.6' },
-    { url: '/announcements', lastmod: new Date().toISOString().split('T')[0], changefreq: 'daily', priority: '0.8' },
+    { url: '/notice-board', lastmod: new Date().toISOString().split('T')[0], changefreq: 'daily', priority: '0.8' },
     { url: '/important-links', lastmod: new Date().toISOString().split('T')[0], changefreq: 'weekly', priority: '0.6' },
   ];
 

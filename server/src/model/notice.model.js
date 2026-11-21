@@ -10,6 +10,17 @@ const noticeSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    category: {
+        type: String,
+        enum: ['General', 'Academics', 'Fees', 'Examinations', 'Events', 'Admissions'],
+        default: 'General'
+    },
+    important: {
+        type: Boolean,
+        default: false
+    },
+    attachmentUrl: String,
+    attachmentName: String,
     author: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Admin'

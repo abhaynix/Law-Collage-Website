@@ -3,6 +3,12 @@ const mongoose = require("mongoose");
 const connectDB = async () => {
     const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
     if (!uri) {
+        if (process.env.NODE_ENV !== "production") {
+            console.warn(
+                "MONGODB_URI is not defined; starting in development without MongoDB. Database-backed routes will be unavailable."
+            );
+            return;
+        }
         console.error(
             "FATAL: MONGODB_URI is not defined. Set MONGODB_URI in environment variables."
         );

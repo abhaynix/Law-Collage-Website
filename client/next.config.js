@@ -65,12 +65,7 @@ const nextConfig = {
     ];
   },
   async rewrites() {
-    return [
-      {
-        source: '/api/:path*',
-        destination: 'http://server:5000/api/:path*',
-      },
-    ];
+    return [];
   },
 };
 module.exports = nextConfig;
