@@ -6,11 +6,12 @@ export function middleware(request) {
 
   // Check if the path starts with /admin but is not /admin/login
   if (pathname.startsWith('/admin') && pathname !== '/admin/login') {
-    // Check if the user has a token in cookies
-    const token = request.cookies.get('adminToken')?.value;
+    // Cheap presence check for the HttpOnly session cookie. The server validates the session on every
+    // API call, and admin pages confirm it with GET /api/admin/me before rendering.
+    const session = request.cookies.get('adminSession')?.value;
 
-    // If no token is found, redirect to the login page
-    if (!token) {
+    // If no session cookie is found, redirect to the login page
+    if (!session) {
       return NextResponse.redirect(new URL('/admin/login', request.url));
     }
   }

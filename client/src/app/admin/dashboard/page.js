@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
-import Cookies from 'js-cookie';
+import { checkAdminSession, logoutAdmin } from '@/lib/adminAuth';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || '/api';
 
@@ -20,28 +20,32 @@ export default function AdminDashboard() {
   const [sortOrder, setSortOrder] = useState('newest');
 
   useEffect(() => {
-    // Check if user is logged in
-    const token = localStorage.getItem('adminToken');
-    if (!token) {
-      router.push('/admin/login');
-    } else {
+    // Check the server-side session (HttpOnly cookie) before showing the dashboard
+    let cancelled = false;
+    (async () => {
+      const session = await checkAdminSession();
+      if (cancelled) return;
+      if (session === 'unauthenticated') {
+        router.replace('/admin/login');
+        return;
+      }
       setIsLoading(false);
+      if (session === 'error') {
+        setError('Unable to verify your session. Please try again.');
+        return;
+      }
       fetchAnnouncements();
-    }
+    })();
+    return () => { cancelled = true; };
   }, [router]);
 
   const handleAuthError = () => {
-    localStorage.removeItem('adminToken');
-    Cookies.remove('adminToken');
     router.push('/admin/login');
   };
 
   const fetchAnnouncements = async () => {
     try {
-      const token = localStorage.getItem('adminToken');
-      const headers = {};
-      if (token) headers['Authorization'] = `Bearer ${token}`;
-      const response = await fetch(`${API_BASE_URL}/announcements`, { headers });
+      const response = await fetch(`${API_BASE_URL}/announcements`, { credentials: 'include' });
       if (response.status === 401) { handleAuthError(); return; }
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || 'Failed to fetch announcements');
@@ -52,9 +56,12 @@ export default function AdminDashboard() {
     }
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem('adminToken');
-    Cookies.remove('adminToken');
+  const handleLogout = async () => {
+    const loggedOut = await logoutAdmin();
+    if (!loggedOut) {
+      setError('Unable to log out. Please try again.');
+      return;
+    }
     router.push('/admin/login');
   };
 
@@ -63,12 +70,11 @@ export default function AdminDashboard() {
     setError('');
     setSuccess('');
     try {
-      const token = localStorage.getItem('adminToken');
       const response = await fetch(`${API_BASE_URL}/announcements`, {
         method: 'POST',
+        credentials: 'include',
         headers: { 
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({ text: announcementText })
       });
@@ -89,12 +95,11 @@ export default function AdminDashboard() {
     setError('');
     setSuccess('');
     try {
-      const token = localStorage.getItem('adminToken');
       const response = await fetch(`${API_BASE_URL}/announcements/${editingId}`, {
         method: 'PUT',
+        credentials: 'include',
         headers: { 
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({ text: announcementText })
       });
@@ -116,12 +121,9 @@ export default function AdminDashboard() {
     setError('');
     setSuccess('');
     try {
-      const token = localStorage.getItem('adminToken');
       const response = await fetch(`${API_BASE_URL}/announcements/${id}`, { 
         method: 'DELETE',
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
+        credentials: 'include'
       });
       if (response.status === 401) { handleAuthError(); return; }
       if (!response.ok) throw new Error('Failed to delete announcement');
