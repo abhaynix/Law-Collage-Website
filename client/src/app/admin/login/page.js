@@ -2,7 +2,6 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
-import Cookies from 'js-cookie';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || '/api';
 
@@ -22,25 +21,26 @@ export default function AdminLogin() {
 
     try {
       // Call the server's authentication endpoint
+      // The server sets an HttpOnly session cookie; no token is returned or stored in the browser
       const response = await fetch(`${API_BASE_URL}/admin/login`, {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify(formData)
       });
 
+      if (response.status === 401) {
+        throw new Error('Invalid username or password');
+      }
+      if (response.status === 429) {
+        throw new Error('Too many login attempts. Please try again after 15 minutes.');
+      }
       if (!response.ok) {
-        throw new Error(`Authentication failed: ${response.status}`);
+        throw new Error('Unable to sign in right now. Please try again.');
       }
 
-      const data = await response.json();
-
-      // Store the token in both localStorage and cookies
-      localStorage.setItem('adminToken', data.token);
-      // Set cookie with secure attributes - expires in 7 days
-      Cookies.set('adminToken', data.token, { expires: 7, secure: true, sameSite: 'strict' });
-      
       router.push('/admin/dashboard');
     } catch (error) {
       setError(error.message || 'Invalid username or password');

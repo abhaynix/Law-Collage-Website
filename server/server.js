@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const cookieParser = require('cookie-parser');
 const connectDB = require('./src/config/db');
 const adminAuthRoutes = require('./src/routes/adminAuth');
 const announcementRoutes = require('./routes/announcements.routes');
@@ -10,14 +11,21 @@ const noticeRoutes = require('./src/routes/notices.routes');
 const feeRoutes = require('./src/routes/fees.routes');
 const mongoose = require('mongoose');
 const { FeeCategory, DEFAULT_FEE_CATEGORIES } = require('./src/model/feeCategory.model');
+const AdminSession = require('./src/models/AdminSession');
+const { getAllowedOrigins } = require('./src/utils/allowedOrigins');
 
 const app = express();
+
+// Traefik and the Next.js /api proxy sit in front of Express: trust one hop so req.ip (and the
+// login rate limiter) uses the real client address from X-Forwarded-For instead of the proxy container.
+app.set('trust proxy', 1);
 
 // Connect and seed the fixed fee categories before serving fee requests.
 const initializeDatabase = async () => {
   await connectDB();
   if (mongoose.connection.readyState === 1) {
     await FeeCategory.init();
+    await AdminSession.init(); // builds the unique tokenHash and TTL expiresAt indexes before serving
     await FeeCategory.bulkWrite(DEFAULT_FEE_CATEGORIES.map((fee) => ({
       updateOne: { filter: { key: fee.key }, update: { $set: fee }, upsert: true },
     })));
@@ -25,24 +33,21 @@ const initializeDatabase = async () => {
 };
 
 // Middleware
-const allowedOrigins = [
-  'http://localhost:3000',
-  'http://127.0.0.1:3000',
-  'https://ssnlc.in',
-  'https://www.ssnlc.in',
-  process.env.FRONTEND_URI,
-].filter(Boolean);
+if (process.env.NODE_ENV === 'production' && getAllowedOrigins().length === 0) {
+  console.warn('FRONTEND_URI is not set; browser requests from any origin will be rejected.');
+}
 
 app.use(cors({
   origin: (origin, callback) => {
-    // Allow requests with no origin (e.g. mobile apps, curl, server-to-server proxy)
-    if (!origin || allowedOrigins.includes(origin)) {
+    // Requests without an Origin header (curl, server-to-server proxy, same-origin GETs) are not browser cross-origin requests.
+    if (!origin || getAllowedOrigins().includes(origin)) {
       return callback(null, true);
     }
-    return callback(null, true); // Allow all internal or web origins safely
+    return callback(null, false);
   },
   credentials: true,
 }));
+app.use(cookieParser());
 app.use(express.json());
 
 // Routes

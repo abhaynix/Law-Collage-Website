@@ -87,9 +87,12 @@ async function handleProxy(request, { params }) {
   });
 
   // Inject proxy tracing headers
-  const incomingXff = request.headers.get('x-forwarded-for');
-  const clientIp = incomingXff ? incomingXff.split(',')[0].trim() : (request.ip || '127.0.0.1');
-  forwardHeaders.set('x-forwarded-for', incomingXff ? `${incomingXff}, ${clientIp}` : clientIp);
+  // Keep X-Forwarded-For exactly as Traefik set it (already copied above). Express uses `trust proxy: 1`
+  // and reads the right-most entry, so appending a client-supplied entry here would let callers pick their
+  // own rate-limit key. Only fall back to a local address when no upstream proxy supplied one.
+  if (!request.headers.get('x-forwarded-for')) {
+    forwardHeaders.set('x-forwarded-for', request.ip || '127.0.0.1');
+  }
   forwardHeaders.set('x-forwarded-proto', request.nextUrl.protocol.replace(':', '') || 'https');
   forwardHeaders.set('x-forwarded-host', request.headers.get('host') || 'ssnlc.in');
 

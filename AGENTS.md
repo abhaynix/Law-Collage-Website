@@ -50,7 +50,8 @@ docker compose -f docker-compose.prod.yml logs -f
 - `MONGODB_URI` - MongoDB connection string
 - `JWT_SECRET` - JWT signing secret
 - `PORT` - Server port (default: 5000)
-- `FRONTEND_URI` - Frontend URL for CORS
+- `FRONTEND_URI` - Frontend URL for CORS and the admin CSRF origin check (comma-separated for several origins)
+- `COOKIE_SECURE` - `true` in production; `false` only for local HTTP testing (admin session cookie `Secure` flag)
 - `NODE_ENV` - production/development
 
 ### Client (.env)

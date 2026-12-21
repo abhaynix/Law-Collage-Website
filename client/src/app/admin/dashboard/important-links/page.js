@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
-import Cookies from 'js-cookie';
+import { checkAdminSession, logoutAdmin } from '@/lib/adminAuth';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || '/api';
 
@@ -25,28 +25,33 @@ export default function ImportantLinksAdmin() {
   const [sortOrder, setSortOrder] = useState('order');
 
   useEffect(() => {
-    // Check if user is logged in
-    const token = localStorage.getItem('adminToken');
-    if (!token) {
-      router.push('/admin/login');
-    } else {
+    // Check the server-side session (HttpOnly cookie) before showing the page
+    let cancelled = false;
+    (async () => {
+      const session = await checkAdminSession();
+      if (cancelled) return;
+      if (session === 'unauthenticated') {
+        router.replace('/admin/login');
+        return;
+      }
       setIsLoading(false);
+      if (session === 'error') {
+        setError('Unable to verify your session. Please try again.');
+        return;
+      }
       fetchLinks();
-    }
+    })();
+    return () => { cancelled = true; };
   }, [router]);
 
   const handleAuthError = () => {
-    localStorage.removeItem('adminToken');
-    Cookies.remove('adminToken');
     router.push('/admin/login');
   };
 
   const fetchLinks = async () => {
     try {
       const response = await fetch(`${API_BASE_URL}/important-links/admin/all`, {
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
-        }
+        credentials: 'include'
       });
       if (response.status === 401) { handleAuthError(); return; }
       const data = await response.json();
@@ -58,9 +63,12 @@ export default function ImportantLinksAdmin() {
     }
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem('adminToken');
-    Cookies.remove('adminToken');
+  const handleLogout = async () => {
+    const loggedOut = await logoutAdmin();
+    if (!loggedOut) {
+      setError('Unable to log out. Please try again.');
+      return;
+    }
     router.push('/admin/login');
   };
 
@@ -81,9 +89,9 @@ export default function ImportantLinksAdmin() {
     try {
       const response = await fetch(`${API_BASE_URL}/important-links`, {
         method: 'POST',
+        credentials: 'include',
         headers: { 
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify(formData)
       });
@@ -105,9 +113,9 @@ export default function ImportantLinksAdmin() {
     try {
       const response = await fetch(`${API_BASE_URL}/important-links/${editingId}`, {
         method: 'PUT',
+        credentials: 'include',
         headers: { 
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify(formData)
       });
@@ -128,9 +136,7 @@ export default function ImportantLinksAdmin() {
     try {
       const response = await fetch(`${API_BASE_URL}/important-links/${id}`, { 
         method: 'DELETE',
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
-        }
+        credentials: 'include'
       });
       if (response.status === 401) { handleAuthError(); return; }
       if (!response.ok) throw new Error('Failed to delete link');

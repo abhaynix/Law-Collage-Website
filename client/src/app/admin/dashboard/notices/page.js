@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { checkAdminSession } from "@/lib/adminAuth";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "/api";
 const CATEGORIES = ["General", "Academics", "Fees", "Examinations", "Events", "Admissions"];
@@ -18,17 +19,15 @@ export default function ManageNoticesPage() {
   const [success, setSuccess] = useState("");
 
   const request = useCallback(async (path, options = {}) => {
-    const token = window.localStorage.getItem("adminToken");
     const response = await fetch(`${API_BASE_URL}/notices${path}`, {
       ...options,
+      credentials: "include",
       headers: {
         ...(options.body ? { "Content-Type": "application/json" } : {}),
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...options.headers,
       },
     });
     if (response.status === 401 || response.status === 403) {
-      window.localStorage.removeItem("adminToken");
       router.push("/admin/login");
       throw new Error("Please sign in again to manage notices.");
     }
@@ -51,11 +50,17 @@ export default function ManageNoticesPage() {
   }, [request]);
 
   useEffect(() => {
-    if (!window.localStorage.getItem("adminToken")) {
-      router.replace("/admin/login");
-      return;
-    }
-    loadNotices();
+    let cancelled = false;
+    (async () => {
+      const session = await checkAdminSession();
+      if (cancelled) return;
+      if (session === "unauthenticated") {
+        router.replace("/admin/login");
+        return;
+      }
+      loadNotices();
+    })();
+    return () => { cancelled = true; };
   }, [loadNotices, router]);
 
   const updateField = (event) => {

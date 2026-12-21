@@ -31,8 +31,9 @@ const createAdmin = async () => {
     console.log('Password was not logged — it was supplied via ADMIN_PASSWORD.');
   } catch (error) {
     console.error('Error creating admin:', error);
+    process.exitCode = 1;
   } finally {
-    process.exit(0);
+    process.exit();
   }
 };
 
