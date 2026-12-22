@@ -103,10 +103,10 @@ const structuredData = {
     "postalCode": "413701",
     "addressCountry": "IN"
   },
-  "telephone": "+91-9270709696", // TODO: replace with real number before deploy
+  "telephone": "+91-9404449696",
   "email": "info@ssnlc.in",
   "description": "Shri Shivajirao Nagawade Law College offers comprehensive legal education programs with a focus on practical skills and ethical values.",
-  "foundingDate": "2010",
+  "foundingDate": "2023",
   "areaServed": "Maharashtra",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -124,8 +124,16 @@ const structuredData = {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Course",
-          "name": "B.A. LL.B. (5 Years)",
-          "description": "Integrated Bachelor of Arts and Bachelor of Law - 5 Year Program"
+          "name": "LL.M. (2 Years)",
+          "description": "Master of Laws - 2 Year Program"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Course",
+          "name": "Diploma in Cyber Law",
+          "description": "Diploma Program in Cyber Law"
         }
       }
     ]
