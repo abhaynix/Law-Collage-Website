@@ -337,15 +337,15 @@ export default function EventsPage() {
                 />
               </svg>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap justify-center gap-2">
               {categories.map((category) => (
                 <button
                   key={category}
                   onClick={() => setActiveCategory(category)}
-                  className={`px-4 py-2 rounded-lg transition-all duration-300 ${
+                  className={`t-press t-focus px-4 py-2 rounded-lg text-sm font-medium border ${
                     activeCategory === category
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-white text-gray-600 hover:bg-gray-100'
+                      ? 'bg-navy-900 text-white border-navy-900'
+                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                   }`}
                 >
                   {category}
@@ -357,55 +357,66 @@ export default function EventsPage() {
 
         {/* Events Grid */}
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {sortedFilteredEvents.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+              <h3 className="text-lg font-semibold text-navy-950">No events found</h3>
+              <p className="mt-1.5 text-sm text-slate-600">
+                Try clearing your search term or selecting a different category.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchTerm("");
+                  setActiveCategory("All");
+                }}
+                className="t-press t-focus mt-4 inline-flex items-center rounded-lg bg-navy-900 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-800"
+              >
+                Show all events
+              </button>
+            </div>
+          ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {sortedFilteredEvents.map((event, index) => (
               <div
                 key={event.id}
-                className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group flex flex-col h-full"
+                className="bg-white rounded-xl border border-slate-200 overflow-hidden group flex flex-col h-full"
               >
-                <div className="relative h-48 overflow-hidden">
+                <div className="relative h-48 overflow-hidden bg-slate-200">
                   <Image
                     src={refreshedImages[event.id] || (event.thumbnail || event.image)}
                     alt={event.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    priority={index < 3} // Only prioritize the first 3 images that are likely above the fold
+                    className="object-cover"
+                    priority={index < 3}
                     loading={index < 3 ? "eager" : "lazy"}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-start p-4">
-                    <span className="text-white font-medium text-sm bg-[#233876]/80 px-3 py-1 rounded-full">
+                  <div className="absolute bottom-3 left-3">
+                    <span className="text-white font-medium text-xs bg-navy-950/85 px-2.5 py-1 rounded">
                       {formatDate(event.date)}
                     </span>
                   </div>
                 </div>
-                <div className="p-6 border-t border-gray-100 flex flex-col flex-grow">
-                  <h3 className="text-xl font-semibold text-gray-900 mb-3 group-hover:text-[#233876] transition-colors">
+                <div className="p-5 flex flex-col flex-grow min-w-0">
+                  <h3 className="text-lg font-bold text-navy-950 mb-2 break-words">
                     {event.title}
                   </h3>
-                  <div className="mb-4 text-gray-600 hidden">
-                    <p className="mb-2">
-                      <span className="font-medium">Date:</span> {formatDate(event.date)}
-                    </p>
-                  </div>
-                  <p className="text-gray-600 mb-5 line-clamp-3 flex-grow">
+                  <p className="text-sm text-slate-600 mb-4 line-clamp-3 flex-grow leading-relaxed">
                     {event.description}
                   </p>
                 </div>
-                <div className="px-6 pb-6 mt-auto">
+                <div className="px-5 pb-5 mt-auto">
                   <Link 
                     href={event.buttonLink}
-                    className="w-full bg-[#233876] text-white py-2 px-4 rounded-md hover:bg-[#1a2a5a] transition-all duration-300 flex items-center justify-center group-hover:shadow-lg"
+                    className="t-press t-focus w-full bg-navy-900 text-white py-2.5 px-4 rounded-lg hover:bg-navy-800 text-sm font-semibold flex items-center justify-center"
                   >
                     <span>{event.buttonLabel}</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2 transform transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
                   </Link>
                 </div>
               </div>
             ))}
           </div>
+          )}
         </div>
       </div>
     </div>

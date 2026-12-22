@@ -26,7 +26,6 @@ export default function ReachUsForm() {
     branch: "",
     category: "",
     cetScore: "",
-    code: "",
   });
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -124,7 +123,6 @@ export default function ReachUsForm() {
           branch: "",
           category: "",
           cetScore: "",
-          code: "",
         });
         setErrors({});
       } else {
@@ -365,34 +363,11 @@ export default function ReachUsForm() {
               </select>
             </div>
 
-            {/* 8. Verification code / captcha */}
-            <div>
-              <label
-                htmlFor="code"
-                className="block text-sm font-medium text-gray-700"
-              >
-                CET Score <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                id="code"
-                name="code"
-                value={formData.code}
-                onChange={handleChange}
-                placeholder="Enter your MH-CET Law score, if available"
-                className={inputClass("code")}
-                required
-              />
-              <p className="mt-1 text-xs text-gray-500">
-                For verification purposes, please enter the code shown above.
-              </p>
-            </div>
-
             <div className="text-center">
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white ${isSubmitting ? "bg-gray-400" : "bg-blue-600 hover:bg-blue-700"} focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500`}
+                className={`t-press t-focus inline-flex justify-center py-2.5 px-6 border border-transparent text-sm font-semibold rounded-lg text-white ${isSubmitting ? "bg-slate-400 cursor-not-allowed" : "bg-navy-900 hover:bg-navy-800"}`}
               >
                 {isSubmitting ? "Sending..." : "Send Enquiry"}
               </button>
