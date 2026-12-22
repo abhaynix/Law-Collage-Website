@@ -1,4 +1,10 @@
+import "@fontsource/noto-sans-devanagari/devanagari-400.css";
+import "@fontsource/noto-sans-devanagari/devanagari-500.css";
+import "@fontsource/noto-sans-devanagari/devanagari-600.css";
+import "@fontsource/noto-sans-devanagari/devanagari-700.css";
+import "@fontsource/tiro-devanagari-marathi/devanagari-400.css";
 import "./globals.css";
+import LanguageProvider from "@/i18n/LanguageProvider";
 import Footer from "@/components/Common/Footer/Footer";
 import Navbar from "@/components/Common/NavBar/NavBar";
 import NextTopLoader from 'nextjs-toploader';
@@ -142,7 +148,7 @@ const structuredData = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -174,6 +180,7 @@ export default function RootLayout({ children }) {
         </Script>
       </head>
       <body className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased">
+        <LanguageProvider>
         <MotionProvider>
           <NextTopLoader
             color="#ea1a14"
@@ -192,6 +199,7 @@ export default function RootLayout({ children }) {
           <Footer />
           <ComplaintWidget />
         </MotionProvider>
+        </LanguageProvider>
 
         <Script id="service-worker" strategy="lazyOnload">
           {`

@@ -383,3 +383,28 @@ header .t-accordion-panel[data-open="true"] {
     transform: none !important;
   }
 }
+
+/* Marathi (Devanagari). English styles do not change. */
+html[lang="mr"] body {
+  font-family: ui-sans-serif, system-ui, "Noto Sans Devanagari", sans-serif;
+  line-height: 1.7;
+}
+
+html[lang="mr"] :is(h1, h2),
+html[lang="mr"] :is(h1, h2).font-serif {
+  font-family: ui-serif, Georgia, "Tiro Devanagari Marathi", "Noto Sans Devanagari", serif;
+}
+
+html[lang="mr"] .font-serif:not(h1, h2) {
+  font-family: ui-serif, Georgia, "Noto Sans Devanagari", serif;
+}
+
+html[lang="mr"] :is(h1, h2, h3, h4),
+html[lang="mr"] :is(.leading-tight, .leading-none, .leading-snug) {
+  line-height: 1.4;
+}
+
+/* Letter spacing breaks conjuncts and matras. */
+html[lang="mr"] * {
+  letter-spacing: normal;
+}
