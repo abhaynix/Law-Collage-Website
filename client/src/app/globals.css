@@ -3,27 +3,27 @@
 @tailwind utilities;
 
 :root {
-  /* Official SSNLC Logo Palette (#002589 Shield Blue & #ea1a14 Laurel Red) */
-  --color-navy-950: #001858;
-  --color-navy-900: #002589;
-  --color-navy-800: #0a35a3;
-  --color-navy-700: #1a47bd;
-  --color-crimson-800: #990f0b;
-  --color-crimson-700: #b9120d;
-  --color-crimson-600: #ea1a14;
-  --color-crimson-500: #ef3b36;
-  --color-crimson-200: #fecaca;
-  --color-crimson-100: #fee2e2;
-  --color-crimson-50: #fef2f2;
-  --color-brass-700: #b9120d;
-  --color-brass-600: #ea1a14;
-  --color-brass-500: #ef3b36;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f8fafc;
-  --color-surface-subtle: #f1f5f9;
-  --color-border: #e2e8f0;
-  --color-ink: #0f172a;
-  --color-ink-muted: #475569;
+  /* Institutional Palette: Navy #0B3275, Crimson #C91D1D, Antique Gold #C59B27 */
+  --color-navy-950: #072252;
+  --color-navy-900: #0B3275;
+  --color-navy-800: #13418F;
+  --color-navy-700: #1E52A8;
+  --color-crimson-800: #8F1212;
+  --color-crimson-700: #A81717;
+  --color-crimson-600: #C91D1D;
+  --color-crimson-500: #DC3535;
+  --color-crimson-200: #F9C5C5;
+  --color-crimson-100: #FCE4E4;
+  --color-crimson-50: #FEF3F3;
+  --color-brass-700: #8A6914;
+  --color-brass-600: #C59B27;
+  --color-brass-500: #D4AE40;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F4F6F9;
+  --color-surface-subtle: #E8ECF2;
+  --color-border: #E2E8F0;
+  --color-ink: #1A202C;
+  --color-ink-muted: #4A5568;
 
   /* Motion Tokens (Emil baseline + transitions.dev scale) */
   --duration-stagger: 40ms;
@@ -233,10 +233,10 @@ body {
   padding: 1.5px;
   background: linear-gradient(
     90deg,
-    rgba(234, 26, 20, 0.2),
-    rgba(234, 26, 20, 0.78),
-    rgba(0, 37, 137, 0.35),
-    rgba(234, 26, 20, 0.2)
+    rgba(197, 155, 39, 0.25),
+    rgba(201, 29, 29, 0.78),
+    rgba(11, 50, 117, 0.4),
+    rgba(197, 155, 39, 0.25)
   );
   background-size: 200% 100%;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -308,7 +308,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background-color: #f1f5f9;
+  background-color: #F4F6F9;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -378,5 +378,34 @@ body {
   .t-dropdown[data-open="true"],
   .t-drawer[data-open="true"] {
     transform: none !important;
+  }
+}
+
+/* Responsive content safety and consistent keyboard feedback across routes. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-navy-700);
+  outline-offset: 3px;
+}
+
+:where(h1, h2, h3, p, a, button, td, th, label) {
+  overflow-wrap: anywhere;
+}
+
+img, video, iframe, canvas, svg {
+  max-width: 100%;
+}
+
+@media (max-width: 380px) {
+  main, section, article {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
