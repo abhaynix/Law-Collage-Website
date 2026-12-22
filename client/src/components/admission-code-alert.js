@@ -52,7 +52,7 @@ export default function AdmissionCodeAlert() {
   return (
     <>
       {showBanner && (
-        <div className="bg-amber-50 border-b border-amber-200/80">
+        <div className="bg-crimson-50 border-b border-crimson-200">
           <div className="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-3 flex-wrap">
             <button
               type="button"

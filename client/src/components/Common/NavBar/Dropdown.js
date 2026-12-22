@@ -80,7 +80,7 @@ function Dropdown({ data, setNavOpen }) {
         onClick={handleDropdownToggle}
         className={`t-press t-focus flex items-center justify-between w-full md:w-auto gap-1.5 text-sm font-medium px-3 py-3 md:py-2.5 min-h-[44px] md:min-h-0 whitespace-nowrap transition-colors duration-fast ease-ui-out ${
           isActive
-            ? "text-navy-900 md:text-amber-300"
+            ? "text-navy-900 md:text-crimson-300"
             : "text-navy-900 md:text-slate-100 hover:text-navy-700 md:hover:text-white"
         }`}
         aria-expanded={dropDownOpen}

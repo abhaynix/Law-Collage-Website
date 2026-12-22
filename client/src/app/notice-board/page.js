@@ -138,7 +138,7 @@ export default function NoticeBoardPage() {
         {/* Page Header */}
         <header className="mb-8 rounded-xl bg-navy-950 px-6 py-8 text-white sm:px-10 border border-navy-900">
           <div className="flex items-start gap-4">
-            <Bell className="h-6 w-6 text-amber-300 mt-1 shrink-0" aria-hidden="true" />
+            <Bell className="h-6 w-6 text-crimson-300 mt-1 shrink-0" aria-hidden="true" />
             <div className="min-w-0">
               <h1 className="text-2xl font-bold font-serif sm:text-4xl tracking-tight">
                 Notice Board
@@ -272,7 +272,7 @@ export default function NoticeBoardPage() {
               <article
                 key={notice.id}
                 className={`flex h-full flex-col rounded-xl bg-white p-5 border min-w-0 ${
-                  notice.important ? "t-border-beam border-amber-300" : "border-slate-200"
+                  notice.important ? "t-border-beam border-crimson-300" : "border-slate-200"
                 }`}
               >
                 <div className="mb-3 flex items-center justify-between gap-2 flex-wrap">

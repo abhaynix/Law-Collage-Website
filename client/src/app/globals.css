@@ -3,14 +3,21 @@
 @tailwind utilities;
 
 :root {
-  /* Institutional Palette */
-  --color-navy-950: #0a1931;
-  --color-navy-900: #0f2347;
-  --color-navy-800: #173464;
-  --color-navy-700: #1e4280;
-  --color-brass-700: #92400e;
-  --color-brass-600: #b45309;
-  --color-brass-500: #d97706;
+  /* Official SSNLC Logo Palette (#002589 Shield Blue & #ea1a14 Laurel Red) */
+  --color-navy-950: #001858;
+  --color-navy-900: #002589;
+  --color-navy-800: #0a35a3;
+  --color-navy-700: #1a47bd;
+  --color-crimson-800: #990f0b;
+  --color-crimson-700: #b9120d;
+  --color-crimson-600: #ea1a14;
+  --color-crimson-500: #ef3b36;
+  --color-crimson-200: #fecaca;
+  --color-crimson-100: #fee2e2;
+  --color-crimson-50: #fef2f2;
+  --color-brass-700: #b9120d;
+  --color-brass-600: #ea1a14;
+  --color-brass-500: #ef3b36;
   --color-surface: #ffffff;
   --color-surface-muted: #f8fafc;
   --color-surface-subtle: #f1f5f9;
@@ -226,10 +233,10 @@ body {
   padding: 1.5px;
   background: linear-gradient(
     90deg,
-    rgba(180, 83, 9, 0.18),
-    rgba(217, 119, 6, 0.72),
-    rgba(15, 35, 71, 0.25),
-    rgba(180, 83, 9, 0.18)
+    rgba(234, 26, 20, 0.2),
+    rgba(234, 26, 20, 0.78),
+    rgba(0, 37, 137, 0.35),
+    rgba(234, 26, 20, 0.2)
   );
   background-size: 200% 100%;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -320,7 +327,7 @@ body {
   top: 0;
   left: 0;
   z-index: 60;
-  background-color: var(--color-brass-600);
+  background-color: var(--color-crimson-600);
   width: 100%;
   scale: 0 1;
   transform-origin: left;

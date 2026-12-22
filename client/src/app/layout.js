@@ -70,7 +70,7 @@ export const metadata = {
 }
 
 export const viewport = {
-  themeColor: '#0f2347',
+  themeColor: '#002589',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -168,7 +168,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased">
         <MotionProvider>
           <NextTopLoader
-            color="#b45309"
+            color="#ea1a14"
             initialPosition={0.08}
             height={3}
             crawl={true}

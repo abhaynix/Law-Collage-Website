@@ -36,7 +36,7 @@ export default function InstitutionalShowcase() {
           <AnimatedElement className="md:col-span-7">
             <div className="h-full bg-navy-950 text-white rounded-xl p-6 sm:p-8 flex flex-col justify-between border border-navy-900">
               <div>
-                <div className="flex items-center gap-2.5 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-3">
+                <div className="flex items-center gap-2.5 text-crimson-300 text-xs font-semibold uppercase tracking-wider mb-3">
                   <Scale className="w-4 h-4" aria-hidden="true" />
                   <span>Academic Programmes</span>
                 </div>
@@ -69,12 +69,12 @@ export default function InstitutionalShowcase() {
                   <Link
                     key={prog.href}
                     href={prog.href}
-                    className="t-press t-focus group rounded-lg bg-navy-900 hover:bg-navy-800 border border-navy-800 hover:border-amber-400/50 p-4 flex flex-col justify-between min-w-0"
+                    className="t-press t-focus group rounded-lg bg-navy-900 hover:bg-navy-800 border border-navy-800 hover:border-crimson-500/70 p-4 flex flex-col justify-between min-w-0"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-semibold text-white text-base">{prog.title}</span>
-                        <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-amber-300 shrink-0 transition-colors duration-fast ease-ui-out" aria-hidden="true" />
+                        <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-crimson-300 shrink-0 transition-colors duration-fast ease-ui-out" aria-hidden="true" />
                       </div>
                       <p className="text-xs text-slate-300 mt-1">{prog.meta}</p>
                     </div>
@@ -99,7 +99,7 @@ export default function InstitutionalShowcase() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent" />
               <div className="relative h-full p-6 flex flex-col justify-end text-white">
-                <div className="flex items-center gap-2 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-1.5">
+                <div className="flex items-center gap-2 text-crimson-300 text-xs font-semibold uppercase tracking-wider mb-1.5">
                   <Gavel className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Practical Training</span>
                 </div>
@@ -108,7 +108,7 @@ export default function InstitutionalShowcase() {
                     <h3 className="text-lg sm:text-xl font-bold font-serif">Moot Court Hall</h3>
                     <p className="text-slate-200 text-sm mt-1">Simulated courtroom advocacy, drafting, and trial exercises.</p>
                   </div>
-                  <ArrowUpRight className="w-5 h-5 text-amber-300 shrink-0 mb-0.5" aria-hidden="true" />
+                  <ArrowUpRight className="w-5 h-5 text-crimson-300 shrink-0 mb-0.5" aria-hidden="true" />
                 </div>
               </div>
             </Link>

@@ -37,7 +37,7 @@ export default function ScrollingAnnouncements() {
       aria-label="Latest college announcements"
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-4 flex items-center gap-3 min-h-[38px]">
-        <span className="inline-flex items-center gap-1.5 shrink-0 text-xs font-semibold uppercase tracking-wider text-amber-300 py-1.5">
+        <span className="inline-flex items-center gap-1.5 shrink-0 text-xs font-semibold uppercase tracking-wider text-crimson-300 py-1.5">
           <Bell className="w-3.5 h-3.5" aria-hidden="true" />
           <span className="hidden xs:inline sm:inline">Notices</span>
         </span>
@@ -47,7 +47,7 @@ export default function ScrollingAnnouncements() {
             {items.map((item, idx) => (
               <span key={`a-${item.id || item._id || idx}`} className="inline-flex items-center gap-8">
                 <span className="text-slate-100">{item.text}</span>
-                <span className="w-1 h-1 rounded-full bg-amber-400/70 shrink-0" aria-hidden="true" />
+                <span className="w-1 h-1 rounded-full bg-crimson-500 shrink-0" aria-hidden="true" />
               </span>
             ))}
             {/* Duplicate track for seamless horizontal loop on motion-enabled devices */}
@@ -58,7 +58,7 @@ export default function ScrollingAnnouncements() {
                 aria-hidden="true"
               >
                 <span className="text-slate-100">{item.text}</span>
-                <span className="w-1 h-1 rounded-full bg-amber-400/70 shrink-0" />
+                <span className="w-1 h-1 rounded-full bg-crimson-500 shrink-0" />
               </span>
             ))}
           </div>
@@ -66,7 +66,7 @@ export default function ScrollingAnnouncements() {
 
         <Link
           href="/notice-board"
-          className="t-press t-focus shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-amber-300 hover:text-amber-200 py-1 whitespace-nowrap"
+          className="t-press t-focus shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-crimson-300 hover:text-white py-1 whitespace-nowrap"
         >
           <span>View all</span>
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

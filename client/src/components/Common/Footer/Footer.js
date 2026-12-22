@@ -77,7 +77,7 @@ function Footer() {
 
           {/* Academics */}
           <div className="min-w-0">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-amber-300 mb-4 pb-2 border-b border-navy-800">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-crimson-300 mb-4 pb-2 border-b border-navy-800">
               Academics
             </h2>
             <nav aria-label="Quick links navigation">
@@ -99,7 +99,7 @@ function Footer() {
 
           {/* Student Resources */}
           <div className="min-w-0">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-amber-300 mb-4 pb-2 border-b border-navy-800">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-crimson-300 mb-4 pb-2 border-b border-navy-800">
               Resources
             </h2>
             <nav aria-label="Important resources navigation">
@@ -121,7 +121,7 @@ function Footer() {
 
           {/* Contact */}
           <div className="min-w-0">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-amber-300 mb-4 pb-2 border-b border-navy-800">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-crimson-300 mb-4 pb-2 border-b border-navy-800">
               Contact Us
             </h2>
             <address className="not-italic text-sm text-slate-300 space-y-3">

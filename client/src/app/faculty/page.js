@@ -80,7 +80,7 @@ export default function Faculty() {
                     className={`text-[11px] font-semibold px-2.5 py-0.5 rounded shrink-0 ${
                       member.category === "teaching"
                         ? "bg-slate-100 text-navy-900"
-                        : "bg-amber-50 text-brass-700"
+                        : "bg-crimson-50 text-crimson-700"
                     }`}
                   >
                     {member.category === "teaching" ? "Teaching" : "Staff"}
