@@ -1,174 +1,41 @@
 "use client";
+
 import React from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Dropdown from "./Dropdown";
+import { NAV_LINKS, isActivePath } from "./links";
 
-function NavLinks({ setNavOpen }) {
-  const router = useRouter();
+function NavLinks({ variant, onNavigate }) {
   const pathname = usePathname();
+  const desktop = variant === "desktop";
 
-  const handleAdmissionClick = (e) => {
-    e.preventDefault();
-    if (setNavOpen) setNavOpen(false);
+  return NAV_LINKS.map((item) => {
+    if (item.links) {
+      return <Dropdown key={item.title} data={item} variant={variant} onNavigate={onNavigate} />;
+    }
 
-    // Use setTimeout to ensure the menu closes before scrolling
-    setTimeout(() => {
-      if (typeof document !== "undefined") {
-        const element = document.getElementById("admission-enquiry");
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
-      }
-    }, 100);
-  };
+    const active = isActivePath(pathname, item.path);
 
-  // Handle direct link navigation
-  const handleLinkClick = (path) => (e) => {
-    e.preventDefault();
-    if (setNavOpen) setNavOpen(false);
-
-    // Use setTimeout to ensure the menu closes before navigation
-    setTimeout(() => {
-      if (typeof window !== "undefined") {
-        router.push(path);
-      }
-    }, 100);
-  };
-
-  const links = [
-    {
-      title: "Home",
-      path: "/",
-    },
-    {
-      isDropdown: true,
-      title: "About",
-      links: [
-        {
-          title: "About TSP",
-          path: "/academics/AboutTSP/",
-        },
-        {
-          title: "About SSNLC",
-          path: "/academics/AboutSSNLC/",
-        },
-        {
-          title: "Leadership",
-          path: "/academics/leadership/",
-        },
-        {
-          title: "Governing Body",
-          path: "/academics/GoverningBody/",
-        },
-      ],
-    },
-    {
-      isDropdown: true,
-      title: "Academics",
-      links: [
-        {
-          title: "Library",
-          path: "/academics/resources/library",
-        },
-        {
-          title: "Moot Court",
-          path: "/academics/moot-court",
-        },
-        {
-          title: "Committees",
-          path: "/academics/resources/committes",
-        },
-        {
-          title: "Syllabus",
-          path: "/academics/departments/syllabus",
-        },
-        {
-          title: "Fees Structure",
-          path: "/academics/fees",
-        },
-      ],
-    },
-    {
-      isDropdown: true,
-      title: "Courses",
-      links: [
-        {
-          title: "Degree-LLM",
-          path: "/courses/LLM",
-        },
-        {
-          title: "Degree-LLB",
-          path: "/courses/LLB",
-        },
-        {
-          title: "Diploma-CyberLaw",
-          path: "/courses/CyberLaw",
-        },
-      ],
-    },
-    {
-      isDropdown: true,
-      title: "Admission Enquiry",
-      links: [
-        {
-          title: "Admission Procedure",
-          path: "/academics/AdmissionProcedure",
-        },
-        {
-          title: "Prospectus",
-          path: "/academics/departments/llb#prospectus",
-        },
-        {
-          title: "Admission Enquiry",
-          path: "/academics/Enquiry",
-          //onClick: handleAdmissionClick
-        },
-      ],
-    },
-    {
-      title: "Important Links",
-      path: "/important-links",
-    },
-    {
-      title: "Notice Board",
-      path: "/notice-board",
-    },
-    {
-      title: "Events",
-      path: "/events",
-    },
-    {
-      title: "Faculty",
-      path: "/faculty",
-    },
-    {
-      title: "Contact",
-      path: "/contact",
-    },
-  ];
-
-  return (
-    <>
-      {links.map((el) => (
-        <React.Fragment key={el.path || el.title}>
-          {el.isDropdown ? (
-            <Dropdown data={el} setNavOpen={setNavOpen} />
-          ) : (
-            <li className="transition duration-300 ease-in-out">
-              <button
-                onClick={handleLinkClick(el.path)}
-                aria-current={pathname === el.path ? "page" : undefined}
-                className={`font-medium px-3 py-3 md:py-2 block text-center md:text-left w-full focus:outline-none focus:ring-2 focus:ring-blue-400 ${pathname === el.path ? "text-blue-700 md:text-blue-200" : "text-blue-950 md:text-white hover:text-blue-600 md:hover:text-blue-200"}`}
-              >
-                {el.title}
-              </button>
-            </li>
-          )}
-        </React.Fragment>
-      ))}
-    </>
-  );
+    return (
+      <li key={item.path} className={desktop ? "flex" : undefined}>
+        <Link
+          href={item.path}
+          onClick={onNavigate}
+          aria-current={active ? "page" : undefined}
+          className={`flex items-center whitespace-nowrap text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-navy-700 ${
+            desktop ? "border-b-2 px-2" : "min-h-[44px] px-3"
+          } ${
+            active
+              ? "border-crimson-700 font-bold text-navy-900"
+              : "border-transparent font-medium text-slate-900 hover:text-navy-900"
+          }`}
+        >
+          {item.title}
+        </Link>
+      </li>
+    );
+  });
 }
 
 export default NavLinks;
