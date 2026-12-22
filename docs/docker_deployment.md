@@ -18,7 +18,7 @@ Law-Collage-Website/
 │   └── .dockerignore       # Excludes node_modules, etc.
 ├── nginx/
 │   └── nginx.conf          # Reverse proxy configuration
-├── docker-compose.yml      # Orchestrates client, server, mongodb, and nginx
+├── docker-compose.yml      # Orchestrates client, server, and nginx (Postgres is external on Neon)
 ├── .env.example            # Environment variables template
 └── docker_deployment.md    # This guide
 ```
@@ -58,7 +58,7 @@ To stop the services without deleting the database volume:
 ```bash
 docker-compose stop
 ```
-To bring everything down completely (use carefully, though the `mongodb_data` volume persists unless `-v` is passed):
+To bring everything down completely (use carefully):
 ```bash
 docker-compose down
 ```
@@ -67,17 +67,18 @@ docker-compose down
 
 ---
 
-## ☁️ MongoDB is External
+## ☁️ Postgres (Neon) is External
 
-MongoDB **no longer runs inside Docker**. The production deployment connects to an external MongoDB instance (e.g., MongoDB Atlas) via the `MONGODB_URI` environment variable.
+The database **does not run inside Docker**. The production deployment connects to an external Neon Postgres database via the `DATABASE_URL` (pooled) and `DIRECT_URL` (direct, for migrations) environment variables.
 
-Set `MONGODB_URI` in your Coolify environment variables or in `.env`:
+Set `DATABASE_URL` and `DIRECT_URL` in your Coolify environment variables or in `.env`:
 
 ```
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/database_name
+DATABASE_URL=postgresql://user:password@ep-example-pooler.region.aws.neon.tech/dbname?sslmode=verify-full
+DIRECT_URL=postgresql://user:password@ep-example.region.aws.neon.tech/dbname?sslmode=verify-full
 ```
 
-No MongoDB container or volume is created.
+No database container or volume is created. Apply the schema with `docker compose -f docker-compose.prod.yml exec server npm run db:migrate`.
 
 ---
 
@@ -102,10 +103,10 @@ No MongoDB container or volume is created.
 * **Caching & Rate Limiting:** The `nginx.conf` includes basic setup for static file caching (for Next.js assets) and a rate-limiting zone to prevent DDoS attacks against the API.
 * **HTTPS/SSL:** In a real production deployment, Nginx should be configured with SSL certificates (e.g., via Let's Encrypt/Certbot). We recommend putting a service like Traefik or a Cloudflare tunnel in front of this stack for automatic SSL.
 
-### 4. Database (MongoDB External)
-* MongoDB is **external** (Atlas / live URI). No Docker container or volume is created.
-* Connection is configured via the `MONGODB_URI` environment variable.
-* Data persistence and backups are managed by your MongoDB provider (e.g., Atlas).
+### 4. Database (Neon Postgres, External)
+* Postgres is **external** (Neon). No Docker container or volume is created.
+* Connection is configured via the `DATABASE_URL` and `DIRECT_URL` environment variables.
+* Data persistence and backups are managed by Neon (Neon).
 
 ### 5. CI/CD Integration
 For future automation, you can create a `.github/workflows/deploy.yml` that:

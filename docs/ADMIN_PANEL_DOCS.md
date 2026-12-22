@@ -5,7 +5,7 @@
 ### Login
 - **Client page:** `client/src/app/admin/login/page.js:18`
 - **Server endpoint:** `POST /api/admin/login` → `server/src/routes/adminAuth.js:9`
-- **Flow:** Username/password → server finds `Admin` in MongoDB → bcrypt compare → JWT signed with `JWT_SECRET`, 1-day expiry, payload `{id}` only → token returned
+- **Flow:** Username/password → server finds the admin in Postgres → bcrypt compare → JWT signed with `JWT_SECRET`, 1-day expiry, payload `{id}` only → token returned
 
 ### Token storage
 - Stored in **both** `localStorage` (key `adminToken`) and **cookie** (`adminToken`, 7-day expiry, `secure: true`, `sameSite: 'strict'`)
@@ -32,7 +32,7 @@
 - Password comparison: `Admin.js:30-32`
 
 ### Default admin credentials
-- **Username:** `admin`, **Password:** `Admin@123` (must exist in MongoDB `admins` collection)
+- **Username:** `admin`, **Password:** `Admin@123` (must exist in the Postgres `admins` table)
 - To create: `cd server && npm run create-admin` — **BROKEN** (see Issues section)
 
 ---
@@ -100,7 +100,7 @@ Client (localhost:3000)
   → Next.js rewrite (next.config.js:68-73)
   → http://server:5000/api/...  (Docker network)
   → Express route handler
-  → Mongoose model → MongoDB Atlas
+  → Drizzle ORM → Neon Postgres
 ```
 
 ### Key patterns
@@ -125,7 +125,7 @@ Client (localhost:3000)
 
 | Integration | Where | Status |
 |---|---|---|
-| **MongoDB Atlas** | `server/src/config/db.js` via `MONGODB_URI` | Active |
+| **Neon Postgres** | `server/src/config/db.js` via `DATABASE_URL` | Active |
 | **Cloudinary** | `server/src/utils/cloudinary.js` | Dead code — not mounted in any route; `cloudinary` not in `package.json` |
 | **Google Tag Manager** | CSP allowlisted in `docker-compose.prod.yml:38` | Active (external) |
 | **Google Analytics** | CSP allowlisted in `docker-compose.prod.yml:38` | Active (external) |
@@ -157,7 +157,7 @@ Client (localhost:3000)
 | `verifyToken` bypasses all auth when `NODE_ENV === 'development'` | `server/src/middleware/auth.js:6-9` | High (dev only) |
 | `isAdmin` middleware never used; token payload has no `role` field | `server/src/middleware/auth.js:41-49` + `adminAuth.js:27` | Medium |
 | No rate limiting on login endpoint — brute-force vulnerable | `server/src/routes/adminAuth.js:9` | Medium |
-| `.env` with real MongoDB URI and JWT_SECRET committed to repo | `.env` | **Critical** |
+| `.env` with real database URL and JWT_SECRET committed to repo | `.env` | **Critical** |
 | `cookie-parser` installed but never imported in `server.js` | `server/package.json` vs `server/server.js` | Low |
 
 ### Sorting Bug
@@ -178,7 +178,8 @@ Client (localhost:3000)
 
 | Var | Purpose | Example |
 |---|---|---|
-| `MONGODB_URI` | MongoDB connection string | `mongodb+srv://...` |
+| `DATABASE_URL` | Neon pooled Postgres connection string | `postgresql://...` |
+| `DIRECT_URL` | Neon direct connection string (migrations) | `postgresql://...` |
 | `JWT_SECRET` | JWT signing key | 64-byte hex string |
 | `PORT` | Server port (default 5000) | `5000` |
 | `NODE_ENV` | `production` or `development` | Controls auth bypass |
@@ -206,7 +207,7 @@ Client (localhost:3000)
 ```bash
 # Server
 cd server
-cp ../.env .env          # or create with MONGODB_URI, JWT_SECRET, NODE_ENV=development
+cp ../.env .env          # or create with DATABASE_URL, DIRECT_URL, JWT_SECRET, NODE_ENV=development
 npm install
 npm run dev              # starts on :5000 with nodemon
 

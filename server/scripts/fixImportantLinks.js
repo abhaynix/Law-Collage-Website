@@ -1,12 +1,15 @@
 require('dotenv').config();
-const mongoose = require('mongoose');
-const ImportantLink = require('../src/models/ImportantLink');
+const { eq } = require('drizzle-orm');
+const { db, connectDB, disconnectDB } = require('../src/config/db');
+const { importantLinks } = require('../src/db/schema');
 
 async function run() {
-  const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
-  await mongoose.connect(uri);
+  if (!(await connectDB())) {
+    console.error('FATAL: DATABASE_URL is not defined');
+    return 1;
+  }
 
-  const links = await ImportantLink.find({});
+  const links = await db.select().from(importantLinks);
   let fixed = 0;
 
   for (const link of links) {
@@ -22,16 +25,24 @@ async function run() {
     }
 
     if (newUrl !== link.url || newIsExternal !== link.isExternal) {
-      link.url = newUrl;
-      link.isExternal = newIsExternal;
-      await link.save();
+      await db.update(importantLinks)
+        .set({ url: newUrl, isExternal: newIsExternal })
+        .where(eq(importantLinks.id, link.id));
       fixed++;
       console.log(`Fixed: ${trimmed} -> ${newUrl} (isExternal: ${newIsExternal})`);
     }
   }
 
   console.log(`Done. Fixed ${fixed} of ${links.length} links.`);
-  process.exit(0);
+  return 0;
 }
 
-run().catch(err => { console.error(err); process.exit(1); });
+run()
+  .catch((err) => {
+    console.error(err);
+    return 1;
+  })
+  .then(async (code) => {
+    await disconnectDB();
+    process.exit(code);
+  });

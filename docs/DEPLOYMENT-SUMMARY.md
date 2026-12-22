@@ -292,7 +292,7 @@ docker exec ssnlc-nginx nginx -T
         └──────────┘    └──────────┘
               ↓                ↓
         ┌──────────┐    ┌──────────┐
-        │  Static  │    │ MongoDB  │
+        │  Static  │    │ Postgres │
         │  Files   │    │ :27017   │
         └──────────┘    └──────────┘
 

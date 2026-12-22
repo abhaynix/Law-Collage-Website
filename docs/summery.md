@@ -19,7 +19,7 @@ Here is a comprehensive summary of your entire codebase for the **Law College We
 ### 🏗️ High-Level Architecture
 Your project is a modern, decoupled full-stack web application with a distinct separation between the frontend client and the backend server. 
 * **Frontend:** Built with **Next.js** (App Router).
-* **Backend:** Built with **Express.js** and **MongoDB**.
+* **Backend:** Built with **Express.js** and **Postgres (Neon)**.
 
 ---
 
@@ -45,7 +45,7 @@ The backend is a lightweight but fully-featured Express REST API that handles da
 
 **Tech Stack & Libraries:**
 * **Framework:** Express.js (`^4.18.2`).
-* **Database:** MongoDB via Mongoose (`^7.0.3`).
+* **Database:** Neon Postgres via Drizzle ORM (`drizzle-orm`) and `pg`.
 * **Authentication:** JWT (`jsonwebtoken`) and password hashing (`bcryptjs`).
 * **Middleware:** `cors` (configured to allow requests from your frontend URI), `cookie-parser`, and `dotenv`.
 
@@ -59,4 +59,4 @@ The backend is a lightweight but fully-featured Express REST API that handles da
 * **Scripts (`scripts/`):** Utility scripts like `createAdmin.js` (for bootstrapping an admin user) and `generateSecretKey.js` (for JWT secret generation).
 
 ### 🚀 Overall Summary
-You have built a highly scalable and production-ready educational platform. The frontend uses the latest Next.js paradigms with a strong focus on Search Engine Optimization (SEO) and responsiveness. The backend uses a classic, reliable Express+MongoDB architecture, securely managing data and administration tasks.
+You have built a highly scalable and production-ready educational platform. The frontend uses the latest Next.js paradigms with a strong focus on Search Engine Optimization (SEO) and responsiveness. The backend uses a classic, reliable Express+Postgres architecture, securely managing data and administration tasks.

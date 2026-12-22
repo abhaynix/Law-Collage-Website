@@ -42,7 +42,7 @@ router.get('/api/health', (req, res) => {
     };
     
     // Check database connection
-    if (global.mongoConnected) {
+    if (global.dbConnected) {
         healthStatus.services.database = 'connected';
     } else {
         healthStatus.services.database = 'disconnected';
@@ -58,7 +58,7 @@ router.get('/health/live', (req, res) => {
 
 // Readiness probe (ready to serve requests)
 router.get('/health/ready', (req, res) => {
-    const isReady = global.mongoConnected; // Add your readiness checks
+    const isReady = global.dbConnected; // Add your readiness checks
     
     if (isReady) {
         res.status(200).json({ status: 'ready', ready: true });

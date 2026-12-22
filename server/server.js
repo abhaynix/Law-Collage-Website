@@ -2,16 +2,17 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
-const connectDB = require('./src/config/db');
+const { sql } = require('drizzle-orm');
+const { connectDB, disconnectDB, db } = require('./src/config/db');
+const { feeCategories } = require('./src/db/schema');
+const { startSessionCleanup } = require('./src/utils/sessionCleanup');
+const { getPgErrorCode } = require('./src/utils/dbErrors');
 const adminAuthRoutes = require('./src/routes/adminAuth');
 const announcementRoutes = require('./routes/announcements.routes');
 const publicRouter = require('./src/route/public.route');
 const healthRoutes = require('./routes/health');
 const noticeRoutes = require('./src/routes/notices.routes');
 const feeRoutes = require('./src/routes/fees.routes');
-const mongoose = require('mongoose');
-const { FeeCategory, DEFAULT_FEE_CATEGORIES } = require('./src/model/feeCategory.model');
-const AdminSession = require('./src/models/AdminSession');
 const { getAllowedOrigins } = require('./src/utils/allowedOrigins');
 
 const app = express();
@@ -20,15 +21,39 @@ const app = express();
 // login rate limiter) uses the real client address from X-Forwarded-For instead of the proxy container.
 app.set('trust proxy', 1);
 
-// Connect and seed the fixed fee categories before serving fee requests.
+const DEFAULT_FEE_CATEGORIES = [
+  { key: 'development', name: 'Development Fees', amount: 2774, active: true },
+  { key: 'tuition', name: 'Tuition Fees', amount: 27726, active: true },
+];
+
+// Idempotent: inserts the fixed fee categories and re-applies their name/amount/active on every start.
+const seedFeeCategories = () => db
+  .insert(feeCategories)
+  .values(DEFAULT_FEE_CATEGORIES)
+  .onConflictDoUpdate({
+    target: feeCategories.key,
+    set: {
+      name: sql`excluded.name`,
+      amount: sql`excluded.amount`,
+      active: sql`excluded.active`,
+    },
+  });
+
+let sessionCleanupTimer;
+
+// Connect, seed the fixed fee categories, and start the expired-session sweep before serving requests.
 const initializeDatabase = async () => {
-  await connectDB();
-  if (mongoose.connection.readyState === 1) {
-    await FeeCategory.init();
-    await AdminSession.init(); // builds the unique tokenHash and TTL expiresAt indexes before serving
-    await FeeCategory.bulkWrite(DEFAULT_FEE_CATEGORIES.map((fee) => ({
-      updateOne: { filter: { key: fee.key }, update: { $set: fee }, upsert: true },
-    })));
+  const connected = await connectDB();
+  if (connected) {
+    try {
+      await seedFeeCategories();
+    } catch (error) {
+      if (getPgErrorCode(error) === '42P01') {
+        throw new Error('Database tables are missing. Apply the migrations first: npm run db:migrate');
+      }
+      throw error;
+    }
+    sessionCleanupTimer = startSessionCleanup();
   }
 };
 
@@ -58,6 +83,20 @@ app.use('/api/notices', noticeRoutes);
 app.use('/api/fees', feeRoutes);
 app.use('/api', publicRouter);
 
+// JSON error handler: unique violations -> 409, client errors keep their status, everything else -> 500.
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  if (getPgErrorCode(err) === '23505') {
+    return res.status(409).json({ success: false, message: 'A record with these details already exists' });
+  }
+  const status = err.status || err.statusCode;
+  if (status >= 400 && status < 500) {
+    return res.status(status).json({ success: false, message: err.expose ? err.message : 'Bad request' });
+  }
+  console.error('Unhandled error:', err.message);
+  return res.status(500).json({ success: false, message: 'Internal server error' });
+});
+
 const PORT = process.env.PORT || 5000;
 const HOST = '0.0.0.0';
 
@@ -78,10 +117,11 @@ const handleGracefulShutdown = (signal) => {
   if (serverInstance) {
     serverInstance.close(() => {
       console.log('HTTP server closed.');
-      mongoose.connection.close(false).then(() => {
-        console.log('MongoDB connection closed.');
+      clearInterval(sessionCleanupTimer);
+      disconnectDB().then(() => {
+        console.log('Postgres pool closed.');
         process.exit(0);
-      });
+      }).catch(() => process.exit(1));
     });
   } else {
     process.exit(0);

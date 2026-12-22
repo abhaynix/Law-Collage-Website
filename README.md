@@ -52,7 +52,7 @@ Law-Collage-Website/
          └─────────────────┘     └──────┬─────────┘
                                         │
                                  ┌──────▼─────────┐
-                                 │   MongoDB      │
+                                 │   Postgres     │
                                  │   (External)   │
                                  │   Atlas / Live │
                                  └────────────────┘
@@ -198,7 +198,7 @@ Here's a comprehensive overview of your SSNLC Law College Website:
 
   Tech Stack:
   - Express.js
-  - MongoDB + Mongoose
+  - Neon Postgres + Drizzle ORM (node-postgres)
   - JWT authentication
   - bcryptjs for password hashing
   - cookie-parser for session cookies
@@ -221,7 +221,7 @@ Here's a comprehensive overview of your SSNLC Law College Website:
   Infrastructure
 
   ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-  │   NGINX      │────▶│   Client    │     │  MongoDB    │
+  │   NGINX      │────▶│   Client    │     │  Postgres   │
   │  (SSL/Proxy) │     │  (Next.js)  │◀────│  (Docker)   │
   │   :443       │     │  (Docker)   │     └─────────────┘
   └─────────────┘     └─────────────┘
@@ -236,7 +236,7 @@ Here's a comprehensive overview of your SSNLC Law College Website:
   Docker Compose (prod):
   - client — Next.js production build
   - server — Express.js API
-  - MongoDB is external (Atlas / live URI via MONGODB_URI env var)
+  - Postgres is external (Neon; pooled URL via DATABASE_URL, direct URL via DIRECT_URL for migrations)
 
   CI/CD: GitHub Actions deploys to production via the workflow in .github/workflows/deploy.yml
 
@@ -245,7 +245,7 @@ Here's a comprehensive overview of your SSNLC Law College Website:
 
   - NGINX handles SSL and proxies /api → server, everything else → Next.js
   - JWT tokens stored in cookies for admin authentication
-  - MongoDB is external (Atlas/live); connection string via MONGODB_URI env var
+  - Postgres is external (Neon); connection strings via DATABASE_URL (pooled) and DIRECT_URL (migrations)
   - Cloudinary integration available for image uploads (env vars present)
 <hr>
 

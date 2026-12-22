@@ -1,5 +1,6 @@
-const Admin = require('../models/Admin');
-const AdminSession = require('../models/AdminSession');
+const { and, eq, gt } = require('drizzle-orm');
+const { db } = require('../config/db');
+const { admins, adminSessions } = require('../db/schema');
 const {
   COOKIE_NAME,
   clearCookieOptions,
@@ -54,24 +55,30 @@ const authenticateSession = async (req, res, next) => {
       return rejectUnauthenticated(res, 'Invalid session.', { clearCookie: true });
     }
 
-    const session = await AdminSession.findOne({
-      tokenHash: hashToken(token),
-      expiresAt: { $gt: new Date() },
-    });
+    // Always require expires_at > now: the hourly cleanup job is housekeeping, not the expiry check.
+    const [session] = await db
+      .select()
+      .from(adminSessions)
+      .where(and(eq(adminSessions.tokenHash, hashToken(token)), gt(adminSessions.expiresAt, new Date())))
+      .limit(1);
     if (!session) {
       return rejectUnauthenticated(res, 'Session expired or invalid.', { clearCookie: true });
     }
 
-    const admin = await Admin.findById(session.adminId).select('username');
+    const [admin] = await db
+      .select({ username: admins.username })
+      .from(admins)
+      .where(eq(admins.id, session.adminId))
+      .limit(1);
     if (!admin) {
-      await AdminSession.deleteOne({ _id: session._id });
+      await db.delete(adminSessions).where(eq(adminSessions.id, session.id));
       return rejectUnauthenticated(res, 'Session expired or invalid.', { clearCookie: true });
     }
 
     req.user = {
       id: session.adminId,
       role: session.role,
-      sessionId: session._id,
+      sessionId: session.id,
       username: admin.username,
     };
     return next();

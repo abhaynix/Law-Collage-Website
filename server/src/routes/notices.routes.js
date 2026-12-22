@@ -1,6 +1,9 @@
 const express = require('express');
-const { Notice } = require('../model/notice.model');
+const { desc, eq } = require('drizzle-orm');
+const { db } = require('../config/db');
+const { notices } = require('../db/schema');
 const { verifyToken, isAdmin } = require('../middleware/auth');
+const { serializeRow, serializeRows } = require('../utils/serialize');
 
 const router = express.Router();
 const categories = ['General', 'Academics', 'Fees', 'Examinations', 'Events', 'Admissions'];
@@ -28,8 +31,8 @@ const validateNotice = (body) => {
 
 router.get('/', async (req, res) => {
   try {
-    const notices = await Notice.find({}).sort({ createdAt: -1 }).lean();
-    res.json({ success: true, notices });
+    const rows = await db.select().from(notices).orderBy(desc(notices.createdAt));
+    res.json({ success: true, notices: serializeRows(rows) });
   } catch (error) {
     res.status(503).json({ success: false, message: 'Notices are temporarily unavailable.' });
   }
@@ -40,8 +43,11 @@ router.post('/', verifyToken, isAdmin, async (req, res) => {
     const validationError = validateNotice(req.body);
     if (validationError) return res.status(400).json({ success: false, message: validationError });
     const { title, details, category, important, attachmentUrl, attachmentName } = req.body;
-    const notice = await Notice.create({ title: title.trim(), details: details.trim(), category, important, attachmentUrl: attachmentUrl?.trim(), attachmentName: attachmentName?.trim(), author: req.user.id });
-    res.status(201).json({ success: true, notice });
+    const [notice] = await db.insert(notices).values({
+      title: title.trim(), details: details.trim(), category, important,
+      attachmentUrl: attachmentUrl?.trim(), attachmentName: attachmentName?.trim(), author: req.user.id,
+    }).returning();
+    res.status(201).json({ success: true, notice: serializeRow(notice) });
   } catch (error) {
     res.status(500).json({ success: false, message: 'Unable to create notice.' });
   }
@@ -52,12 +58,13 @@ router.put('/:id', verifyToken, isAdmin, async (req, res) => {
     const validationError = validateNotice(req.body);
     if (validationError) return res.status(400).json({ success: false, message: validationError });
     const { title, details, category, important, attachmentUrl, attachmentName } = req.body;
-    const notice = await Notice.findByIdAndUpdate(req.params.id, {
+    // Drizzle skips undefined values, so omitted optional fields are left unchanged.
+    const [notice] = await db.update(notices).set({
       title: title.trim(), details: details.trim(), category, important,
       attachmentUrl: attachmentUrl?.trim(), attachmentName: attachmentName?.trim(),
-    }, { new: true, runValidators: true });
+    }).where(eq(notices.id, req.params.id)).returning();
     if (!notice) return res.status(404).json({ success: false, message: 'Notice not found.' });
-    res.json({ success: true, notice });
+    res.json({ success: true, notice: serializeRow(notice) });
   } catch (error) {
     res.status(500).json({ success: false, message: 'Unable to update notice.' });
   }
@@ -65,7 +72,7 @@ router.put('/:id', verifyToken, isAdmin, async (req, res) => {
 
 router.delete('/:id', verifyToken, isAdmin, async (req, res) => {
   try {
-    const notice = await Notice.findByIdAndDelete(req.params.id);
+    const [notice] = await db.delete(notices).where(eq(notices.id, req.params.id)).returning({ id: notices.id });
     if (!notice) return res.status(404).json({ success: false, message: 'Notice not found.' });
     res.json({ success: true });
   } catch (error) {
