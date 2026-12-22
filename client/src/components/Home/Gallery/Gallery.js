@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 const galleryImages = [
   { src: "https://ik.imagekit.io/sk67opnzi/images/photo1.jpg", alt: "SSNLC campus moment 1" },
@@ -13,22 +14,23 @@ const galleryImages = [
 ];
 
 export default function Gallery() {
+  const { t } = useLanguage();
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-8">
         <div>
           <h2 className="text-2xl sm:text-3xl font-bold font-serif text-navy-950 tracking-tight">
-            Photo Gallery
+            {t("gal.title")}
           </h2>
           <p className="mt-2 text-slate-600 text-[15px]">
-            Glimpses of academic sessions, ceremonies, and student life at SSNLC.
+            {t("gal.intro")}
           </p>
         </div>
         <Link
           href="/gallery"
           className="t-focus inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800 hover:text-navy-950 shrink-0"
         >
-          <span>View all photos</span>
+          <span>{t("gal.all")}</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </Link>
       </div>
@@ -41,7 +43,7 @@ export default function Gallery() {
           >
             <Image
               src={image.src}
-              alt={image.alt}
+              alt={`${t("gal.title")} ${galleryImages.indexOf(image) + 1}`}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               className="object-cover"
