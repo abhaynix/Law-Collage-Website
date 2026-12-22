@@ -5,8 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { isActivePath } from "./links";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 function Dropdown({ data, variant, onNavigate }) {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
   const buttonRef = useRef(null);
@@ -71,7 +73,7 @@ function Dropdown({ data, variant, onNavigate }) {
     <ul
       id={menuId}
       role="menu"
-      aria-label={data.title}
+      aria-label={t(data.title)}
       className={
         desktop
           ? "rounded-lg border border-slate-200 bg-white py-1.5 text-sm shadow-lg"
@@ -89,7 +91,7 @@ function Dropdown({ data, variant, onNavigate }) {
               desktop ? "px-4 py-2 hover:bg-slate-50" : "min-h-[44px] rounded-md px-3 hover:bg-white"
             }`}
           >
-            {link.title}
+            {t(link.title)}
           </Link>
         </li>
       ))}
@@ -135,7 +137,7 @@ function Dropdown({ data, variant, onNavigate }) {
             : "border-transparent font-medium text-slate-900 hover:text-navy-900"
         }`}
       >
-        {data.title}
+        {t(data.title)}
         <ChevronDown
           className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
           aria-hidden="true"

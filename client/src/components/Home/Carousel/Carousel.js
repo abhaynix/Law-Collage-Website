@@ -7,47 +7,49 @@ import { Carousel } from "flowbite-react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import "./Carousel.css";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 const manualCarouselImages = [
   {
     ImageLink: "https://ik.imagekit.io/sk67opnzi/images/carousel/photo2.png",
-    alt: "Shri Shivajirao Nagawade Law College campus view",
-    caption: "Shri Shivajirao Nagawade Law College",
-    description: "Accessible, practice-oriented legal education in Shrigonda, Ahilyanagar.",
+    alt: "hero.alt1",
+    caption: "hero.cap1",
+    description: "hero.desc1",
   },
   {
     ImageLink: "https://ik.imagekit.io/sk67opnzi/images/carousel/collegepic_9_.png",
-    alt: "Moot Court Hall at SSNLC",
-    caption: "Dedicated Moot Court Hall",
-    description: "Hands-on courtroom advocacy, drafting, and trial simulation.",
+    alt: "hero.alt2",
+    caption: "hero.cap2",
+    description: "hero.desc2",
   },
   {
     ImageLink: "https://ik.imagekit.io/sk67opnzi/images/carousel/collegepic_2_.png",
-    alt: "Law Library at SSNLC",
-    caption: "Comprehensive Law Library",
-    description: "Bare acts, case reporters, and curated legal research resources.",
+    alt: "hero.alt3",
+    caption: "hero.cap3",
+    description: "hero.desc3",
   },
   {
     ImageLink: "https://ik.imagekit.io/sk67opnzi/images/carousel/collegepic_1_.jpg",
-    alt: "Interactive classroom at SSNLC",
-    caption: "Guided Academic Mentorship",
-    description: "Close faculty support focused on constitutional clarity and ethics.",
+    alt: "hero.alt4",
+    caption: "hero.cap4",
+    description: "hero.desc4",
   },
   {
     ImageLink: "https://ik.imagekit.io/sk67opnzi/images/carousel/photo8.jpg",
-    alt: "College events and activities",
-    caption: "Vibrant Campus Life",
-    description: "Constitution Day readings, legal aid camps, and student programmes.",
+    alt: "hero.alt5",
+    caption: "hero.cap5",
+    description: "hero.desc5",
   },
   {
     ImageLink: "https://ik.imagekit.io/sk67opnzi/images/carousel/photo9.jpg",
-    alt: "SSNLC faculty members",
-    caption: "Experienced Faculty",
-    description: "Learn from scholars and practitioners committed to the rule of law.",
+    alt: "hero.alt6",
+    caption: "hero.cap6",
+    description: "hero.desc6",
   },
 ];
 
 export function CarouselCompo() {
+  const { t } = useLanguage();
   return (
     <div className="relative h-[52vh] min-h-[340px] max-h-[580px] w-full bg-navy-950">
       <Carousel
@@ -55,7 +57,7 @@ export function CarouselCompo() {
         indicators={true}
         leftControl={
           <span
-            aria-label="Previous slide"
+            aria-label={t("hero.prev")}
             className="t-press hidden sm:flex items-center justify-center w-10 h-10 rounded-full bg-navy-950/70 hover:bg-navy-950 text-white border border-white/20"
           >
             <ChevronLeft className="w-5 h-5" aria-hidden="true" />
@@ -63,7 +65,7 @@ export function CarouselCompo() {
         }
         rightControl={
           <span
-            aria-label="Next slide"
+            aria-label={t("hero.next")}
             className="t-press hidden sm:flex items-center justify-center w-10 h-10 rounded-full bg-navy-950/70 hover:bg-navy-950 text-white border border-white/20"
           >
             <ChevronRight className="w-5 h-5" aria-hidden="true" />
@@ -74,7 +76,7 @@ export function CarouselCompo() {
           <div key={image.ImageLink} className="relative h-full w-full">
             <Image
               src={image.ImageLink}
-              alt={image.alt}
+              alt={t(image.alt)}
               fill
               priority={index === 0}
               sizes="100vw"
@@ -87,29 +89,29 @@ export function CarouselCompo() {
                 <div className="max-w-2xl text-white">
                   {index === 0 ? (
                     <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold font-serif leading-tight tracking-tight">
-                      {image.caption}
+                      {t(image.caption)}
                     </h1>
                   ) : (
                     <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold font-serif leading-tight tracking-tight">
-                      {image.caption}
+                      {t(image.caption)}
                     </h2>
                   )}
                   <p className="mt-2.5 text-sm sm:text-lg text-slate-200 leading-relaxed max-w-xl">
-                    {image.description}
+                    {t(image.description)}
                   </p>
                   <div className="mt-5 flex flex-wrap gap-3">
                     <Link
                       href="/academics/AdmissionProcedure"
                       className="t-press t-focus inline-flex items-center gap-2 bg-white text-navy-950 hover:bg-slate-100 text-sm font-semibold px-4 py-2.5 rounded-lg"
                     >
-                      <span>Admissions</span>
+                      <span>{t("nav.admissions")}</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </Link>
                     <Link
                       href="/notice-board"
                       className="t-press t-focus inline-flex items-center gap-2 bg-navy-950/60 hover:bg-navy-950/80 text-white border border-white/30 text-sm font-semibold px-4 py-2.5 rounded-lg"
                     >
-                      <span>Notice Board</span>
+                      <span>{t("nav.notices")}</span>
                     </Link>
                   </div>
                 </div>

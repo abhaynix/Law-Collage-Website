@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^(\+91[\-\s]?)?[6-9]\d{9}$/;
@@ -18,6 +19,7 @@ const CATEGORY_OPTIONS = [
 ];
 
 export default function ReachUsForm() {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -62,23 +64,23 @@ export default function ReachUsForm() {
     const next = {};
 
     if (formData.name.trim().length < 2) {
-      next.name = "Name must be at least 2 characters.";
+      next.name = "form.errName2";
     }
 
     if (!EMAIL_REGEX.test(formData.email.trim())) {
-      next.email = "Enter a valid email address.";
+      next.email = "form.errEmail2";
     }
 
     if (!PHONE_REGEX.test(formData.mobile.trim())) {
-      next.mobile = "Enter a valid 10-digit Indian mobile number.";
+      next.mobile = "form.errMobile";
     }
 
     if (!formData.course) {
-      next.course = "Please select a course.";
+      next.course = "form.errCourse";
     }
 
     if (formData.course === "LLM" && !formData.branch) {
-      next.branch = "Please select a branch.";
+      next.branch = "form.errBranch";
     }
 
     setErrors(next);
@@ -158,20 +160,19 @@ export default function ReachUsForm() {
             <div className="flex justify-center mb-6">
               <Image
                 src="https://ik.imagekit.io/sk67opnzi/images/logo.png"
-                alt="College Logo"
+                alt={t("form.collegeLogo")}
                 width={150}
                 height={150}
               />
             </div>
             <span className="relative inline-block">
-              Admission Enquiry
+              {t("nav.enquiry")}
               <span className="absolute bottom-0 left-0 w-full h-1 bg-blue-500 transform origin-left transition-transform duration-300"></span>
             </span>
           </h2>
           <form onSubmit={handleSubmit} noValidate className="space-y-6">
             <p className="text-gray-600 text-center mb-6">
-              Please fill in your details below and we'll get back to you
-              shortly.
+              {t("form.intro")}
             </p>
 
             {/* 1. Name */}
@@ -180,7 +181,7 @@ export default function ReachUsForm() {
                 htmlFor="name"
                 className="block text-sm font-medium text-gray-700"
               >
-                Name
+                {t("form.name")}
               </label>
               <input
                 type="text"
@@ -188,7 +189,7 @@ export default function ReachUsForm() {
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                placeholder="Enter your full name"
+                placeholder={t("form.namePh")}
                 minLength={2}
                 className={inputClass("name")}
                 aria-invalid={!!errors.name}
@@ -197,7 +198,7 @@ export default function ReachUsForm() {
               />
               {errors.name && (
                 <p id="name-error" className="mt-1 text-xs text-red-600">
-                  {errors.name}
+                  {t(errors.name)}
                 </p>
               )}
             </div>
@@ -208,7 +209,7 @@ export default function ReachUsForm() {
                 htmlFor="email"
                 className="block text-sm font-medium text-gray-700"
               >
-                Email
+                {t("form.email")}
               </label>
               <input
                 type="email"
@@ -216,7 +217,7 @@ export default function ReachUsForm() {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="Enter your email address"
+                placeholder={t("form.emailPh")}
                 className={inputClass("email")}
                 aria-invalid={!!errors.email}
                 aria-describedby={errors.email ? "email-error" : undefined}
@@ -224,7 +225,7 @@ export default function ReachUsForm() {
               />
               {errors.email && (
                 <p id="email-error" className="mt-1 text-xs text-red-600">
-                  {errors.email}
+                  {t(errors.email)}
                 </p>
               )}
             </div>
@@ -235,7 +236,7 @@ export default function ReachUsForm() {
                 htmlFor="mobile"
                 className="block text-sm font-medium text-gray-700"
               >
-                Phone Number
+                {t("form.phone")}
               </label>
               <input
                 type="tel"
@@ -243,7 +244,7 @@ export default function ReachUsForm() {
                 name="mobile"
                 value={formData.mobile}
                 onChange={handleChange}
-                placeholder="e.g. 9876543210 or +91 9876543210"
+                placeholder={t("form.phonePh")}
                 className={inputClass("mobile")}
                 aria-invalid={!!errors.mobile}
                 aria-describedby={errors.mobile ? "mobile-error" : undefined}
@@ -251,7 +252,7 @@ export default function ReachUsForm() {
               />
               {errors.mobile && (
                 <p id="mobile-error" className="mt-1 text-xs text-red-600">
-                  {errors.mobile}
+                  {t(errors.mobile)}
                 </p>
               )}
             </div>
@@ -262,7 +263,7 @@ export default function ReachUsForm() {
                 htmlFor="course"
                 className="block text-sm font-medium text-gray-700"
               >
-                Course <span className="text-red-500">*</span>
+                {t("form.course")} <span className="text-red-500">*</span>
               </label>
               <select
                 id="course"
@@ -272,15 +273,15 @@ export default function ReachUsForm() {
                 className={inputClass("course")}
                 required
               >
-                <option value="">Select Course</option>
-                <option value="LLM">LLM</option>
-                <option value="LLB">LLB</option>
+                <option value="">{t("form.selectCourse")}</option>
+                <option value="LLM">{t("opt.llm")}</option>
+                <option value="LLB">{t("opt.llb")}</option>
                 <option value="Diploma in Cyber Law">
-                  Diploma in Cyber Law
+                  {t("nav.cyber")}
                 </option>
               </select>
               {errors.course && (
-                <p className="mt-1 text-xs text-red-600">{errors.course}</p>
+                <p className="mt-1 text-xs text-red-600">{t(errors.course)}</p>
               )}
             </div>
 
@@ -291,7 +292,7 @@ export default function ReachUsForm() {
                   htmlFor="branch"
                   className="block text-sm font-medium text-gray-700"
                 >
-                  Branch <span className="text-red-500">*</span>
+                  {t("form.branch")} <span className="text-red-500">*</span>
                 </label>
                 <select
                   id="branch"
@@ -301,12 +302,12 @@ export default function ReachUsForm() {
                   className={inputClass("branch")}
                   required
                 >
-                  <option value="">Select Branch</option>
-                  <option value="Cyber Law">Cyber Law</option>
-                  <option value="Business Law">Business Law</option>
+                  <option value="">{t("form.selectBranch")}</option>
+                  <option value="Cyber Law">{t("show.cyber")}</option>
+                  <option value="Business Law">{t("opt.business")}</option>
                 </select>
                 {errors.branch && (
-                  <p className="mt-1 text-xs text-red-600">{errors.branch}</p>
+                  <p className="mt-1 text-xs text-red-600">{t(errors.branch)}</p>
                 )}
               </div>
             )}
@@ -324,7 +325,7 @@ export default function ReachUsForm() {
                   htmlFor="cetScore"
                   className="block text-sm font-medium text-gray-700"
                 >
-                  CET Score <span className="text-gray-400">(optional)</span>
+                  {t("form.cet")} <span className="text-gray-400">{t("form.optional")}</span>
                 </label>
                 <input
                   type="number"
@@ -332,7 +333,7 @@ export default function ReachUsForm() {
                   name="cetScore"
                   value={formData.cetScore}
                   onChange={handleChange}
-                  placeholder="Enter your MH-CET Law score, if available"
+                  placeholder={t("form.cetPh")}
                   min={0}
                   className={inputClass("cetScore")}
                 />
@@ -345,7 +346,7 @@ export default function ReachUsForm() {
                 htmlFor="category"
                 className="block text-sm font-medium text-gray-700"
               >
-                Category <span className="text-gray-400">(optional)</span>
+                {t("form.category")} <span className="text-gray-400">{t("form.optional")}</span>
               </label>
               <select
                 id="category"
@@ -354,10 +355,10 @@ export default function ReachUsForm() {
                 onChange={handleChange}
                 className={inputClass("category")}
               >
-                <option value="">Select Category</option>
+                <option value="">{t("form.selectCategory")}</option>
                 {CATEGORY_OPTIONS.map((cat) => (
                   <option key={cat} value={cat}>
-                    {cat}
+                    {t(`cat.${cat}`)}
                   </option>
                 ))}
               </select>
@@ -369,7 +370,7 @@ export default function ReachUsForm() {
                 disabled={isSubmitting}
                 className={`t-press t-focus inline-flex justify-center py-2.5 px-6 border border-transparent text-sm font-semibold rounded-lg text-white ${isSubmitting ? "bg-slate-400 cursor-not-allowed" : "bg-navy-900 hover:bg-navy-800"}`}
               >
-                {isSubmitting ? "Sending..." : "Send Enquiry"}
+                {t(isSubmitting ? "form.sending" : "form.send")}
               </button>
             </div>
 
@@ -388,7 +389,7 @@ export default function ReachUsForm() {
                     d="M5 13l4 4L19 7"
                   />
                 </svg>
-                Form submitted successfully! We'll contact you soon.
+                {t("form.success")}
               </div>
             )}
             {submitStatus === "error" && (
@@ -406,7 +407,7 @@ export default function ReachUsForm() {
                     d="M6 18L18 6M6 6l12 12"
                   />
                 </svg>
-                Please fix the highlighted fields and try again.
+                {t("form.fix")}
               </div>
             )}
           </form>

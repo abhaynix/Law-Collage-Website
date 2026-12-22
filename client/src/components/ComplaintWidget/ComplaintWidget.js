@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MessageSquare, X, Loader2 } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const ComplaintWidget = () => {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [errors, setErrors] = useState({});
@@ -38,10 +40,10 @@ const ComplaintWidget = () => {
 
   const validate = () => {
     const errs = {};
-    if (!form.name.trim()) errs.name = "Name is required";
-    if (!form.email.trim()) errs.email = "Email is required";
-    else if (!EMAIL_RE.test(form.email)) errs.email = "Enter a valid email address";
-    if (!form.message.trim()) errs.message = "Message is required";
+    if (!form.name.trim()) errs.name = "form.errName";
+    if (!form.email.trim()) errs.email = "form.errEmailReq";
+    else if (!EMAIL_RE.test(form.email)) errs.email = "form.errEmail";
+    if (!form.message.trim()) errs.message = "form.errMessage";
     return errs;
   };
 
@@ -93,15 +95,15 @@ const ComplaintWidget = () => {
         <div
           role="dialog"
           aria-modal="false"
-          aria-label="Report a grievance or complaint"
+          aria-label={t("grv.panel")}
           className="t-modal-panel flex w-[calc(100vw-2rem)] max-w-[340px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl"
         >
           <div className="flex items-center justify-between bg-navy-900 px-4 py-3 text-white">
-            <span className="text-sm font-semibold">Report a Grievance</span>
+            <span className="text-sm font-semibold">{t("grv.title")}</span>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Close complaint panel"
+              aria-label={t("grv.closePanel")}
               className="t-focus rounded-md p-1.5 transition-colors duration-fast ease-ui-out hover:bg-white/15"
             >
               <X size={18} aria-hidden="true" />
@@ -110,12 +112,12 @@ const ComplaintWidget = () => {
           <form onSubmit={handleSubmit} noValidate className="flex max-h-[70vh] flex-col gap-3 overflow-y-auto p-4">
             {status === "success" && (
               <p role="status" className="rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-sm text-emerald-800">
-                Submitted successfully. The college office will review it shortly.
+                {t("grv.success")}
               </p>
             )}
             {status === "error" && (
               <p role="alert" className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-800">
-                Unable to submit right now. Please try again or email snlawcollegeshrigonda@gmail.com.
+                {t("grv.error")}
               </p>
             )}
             <div>
@@ -124,10 +126,10 @@ const ComplaintWidget = () => {
                 name="name"
                 value={form.name}
                 onChange={handleChange}
-                placeholder="Your Name *"
+                placeholder={t("grv.name")}
                 className={inputClass}
               />
-              {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
+              {errors.name && <p className="mt-1 text-xs text-red-600">{t(errors.name)}</p>}
             </div>
             <div>
               <input
@@ -135,10 +137,10 @@ const ComplaintWidget = () => {
                 name="email"
                 value={form.email}
                 onChange={handleChange}
-                placeholder="Your Email *"
+                placeholder={t("grv.email")}
                 className={inputClass}
               />
-              {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
+              {errors.email && <p className="mt-1 text-xs text-red-600">{t(errors.email)}</p>}
             </div>
             <div>
               <input
@@ -146,7 +148,7 @@ const ComplaintWidget = () => {
                 name="phone"
                 value={form.phone}
                 onChange={handleChange}
-                placeholder="Phone (optional)"
+                placeholder={t("grv.phone")}
                 className={inputClass}
               />
             </div>
@@ -155,11 +157,11 @@ const ComplaintWidget = () => {
                 name="message"
                 value={form.message}
                 onChange={handleChange}
-                placeholder="Your Grievance / Message *"
+                placeholder={t("grv.message")}
                 rows={4}
                 className={`${inputClass} resize-none`}
               />
-              {errors.message && <p className="mt-1 text-xs text-red-600">{errors.message}</p>}
+              {errors.message && <p className="mt-1 text-xs text-red-600">{t(errors.message)}</p>}
             </div>
             <button
               type="submit"
@@ -167,7 +169,7 @@ const ComplaintWidget = () => {
               className="t-press t-focus flex w-full items-center justify-center gap-2 rounded-lg bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-800 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
-              {loading ? "Submitting..." : "Submit Grievance"}
+              {t(loading ? "grv.sending" : "grv.submit")}
             </button>
           </form>
         </div>
@@ -175,7 +177,7 @@ const ComplaintWidget = () => {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        aria-label={open ? "Close grievance panel" : "Open grievance panel"}
+        aria-label={t(open ? "grv.close" : "grv.open")}
         aria-expanded={open}
         className="t-press t-focus flex h-12 w-12 items-center justify-center rounded-full bg-navy-900 text-white shadow-lg border border-navy-800 hover:bg-navy-800 sm:h-13 sm:w-13"
       >
