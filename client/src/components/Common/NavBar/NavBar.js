@@ -7,11 +7,14 @@ import { usePathname } from "next/navigation";
 import NavLinks from "./NavLinks";
 import HamburgerIcon from "./HamburgerIcon";
 import UtilityBar from "./UtilityBar";
+import LanguageToggle from "@/i18n/LanguageToggle";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 const applyClass =
   "whitespace-nowrap rounded-full bg-crimson-700 px-[22px] py-2.5 text-[13px] font-bold uppercase text-white hover:bg-crimson-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-700 focus-visible:ring-offset-2";
 
 export default function Navbar() {
+  const { t } = useLanguage();
   const [navOpen, setNavOpen] = useState(false);
   const pathname = usePathname();
   const closeNav = () => setNavOpen(false);
@@ -52,13 +55,13 @@ export default function Navbar() {
           <Link
             href="/"
             onClick={closeNav}
-            aria-label="Shri Shivajirao Nagawade Law College home"
+            aria-label={t("brand.homeLabel")}
             className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-700"
           >
             <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full xl:h-14 xl:w-14">
               <Image
                 src="https://ik.imagekit.io/sk67opnzi/collegelogonew.png"
-                alt="SSNLC Logo"
+                alt={t("brand.logo")}
                 fill
                 className="rounded-full object-contain"
                 priority
@@ -67,24 +70,24 @@ export default function Navbar() {
             </span>
             <span className="flex min-w-0 flex-col font-serif">
               <span className="text-[11px] leading-tight text-slate-600">
-                Tuljabhavani Seva Pratishthan (TSP&apos;s)
+                {t("brand.trust")}
               </span>
               <span className="text-[13px] font-bold uppercase leading-tight text-navy-900 sm:text-base sm:leading-tight">
-                <span className="block">Shri Shivajirao Nagawade</span>
-                <span className="block">Law College, Shrigonda</span>
+                <span className="block">{t("brand.line1")}</span>
+                <span className="block">{t("brand.line2")}</span>
               </span>
-              <span className="text-[11px] leading-tight text-slate-600">Estd. 2023</span>
+              <span className="text-[11px] leading-tight text-slate-600">{t("brand.estd")}</span>
             </span>
           </Link>
 
-          <nav aria-label="Primary navigation" className="hidden self-stretch xl:block">
+          <nav aria-label={t("nav.primary")} className="hidden self-stretch xl:block">
             <ul className="flex h-full items-stretch">
               <NavLinks variant="desktop" />
             </ul>
           </nav>
 
           <Link href="/academics/Enquiry" className={`hidden shrink-0 xl:block ${applyClass}`}>
-            Apply Now
+            {t("cta.apply")}
           </Link>
 
           <button
@@ -93,7 +96,7 @@ export default function Navbar() {
             onClick={() => setNavOpen((prev) => !prev)}
             aria-expanded={navOpen}
             aria-controls="navbar-links"
-            aria-label={navOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={t(navOpen ? "nav.close" : "nav.open")}
           >
             <HamburgerIcon NavOpen={navOpen} />
           </button>
@@ -102,7 +105,7 @@ export default function Navbar() {
         <nav
           id="navbar-links"
           data-open={navOpen}
-          aria-label="Mobile navigation"
+          aria-label={t("nav.mobile")}
           className={`t-drawer absolute left-0 right-0 top-full max-h-[calc(100dvh-120px)] overflow-y-auto border-t border-slate-200 bg-white shadow-lg xl:hidden ${
             navOpen ? "visible" : "invisible"
           }`}
@@ -111,8 +114,11 @@ export default function Navbar() {
             <NavLinks variant="mobile" onNavigate={closeNav} />
           </ul>
           <div className="px-3 pb-4 pt-2">
+            <div className="mb-3 flex justify-center">
+              <LanguageToggle tone="light" />
+            </div>
             <Link href="/academics/Enquiry" onClick={closeNav} className={`block text-center ${applyClass}`}>
-              Apply Now
+              {t("cta.apply")}
             </Link>
           </div>
         </nav>

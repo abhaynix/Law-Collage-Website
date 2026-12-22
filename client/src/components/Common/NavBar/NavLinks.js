@@ -5,8 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Dropdown from "./Dropdown";
 import { NAV_LINKS, isActivePath } from "./links";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 function NavLinks({ variant, onNavigate }) {
+  const { t } = useLanguage();
   const pathname = usePathname();
   const desktop = variant === "desktop";
 
@@ -31,7 +33,7 @@ function NavLinks({ variant, onNavigate }) {
               : "border-transparent font-medium text-slate-900 hover:text-navy-900"
           }`}
         >
-          {item.title}
+          {t(item.title)}
         </Link>
       </li>
     );

@@ -2,12 +2,14 @@
 
 import React, { useEffect, useState, useCallback } from "react";
 import { X, Copy, Check, ExternalLink } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 const COLLEGE_CODE = "2603010812";
 const CET_URL = "https://mahacet.org";
 const SESSION_KEY = "ssnlc-cap-modal-seen";
 
 export default function AdmissionCodeAlert() {
+  const { t } = useLanguage();
   const [showModal, setShowModal] = useState(false);
   const [showBanner, setShowBanner] = useState(true);
   const [copied, setCopied] = useState(false);
@@ -61,7 +63,7 @@ export default function AdmissionCodeAlert() {
             >
               <span className="w-2 h-2 rounded-full bg-brass-600 shrink-0" aria-hidden="true" />
               <span className="text-navy-950 text-xs sm:text-sm font-medium">
-                CAP Round Option Form — Choice Code{" "}
+                {t("cap.banner")}{" "}
                 <strong className="font-mono font-bold text-navy-900">{COLLEGE_CODE}</strong>
               </span>
             </button>
@@ -71,12 +73,12 @@ export default function AdmissionCodeAlert() {
                 onClick={() => setShowModal(true)}
                 className="t-press t-focus text-xs font-semibold bg-navy-900 text-white px-3 py-1.5 rounded-md hover:bg-navy-800"
               >
-                View Code
+                {t("cap.view")}
               </button>
               <button
                 type="button"
                 onClick={() => setShowBanner(false)}
-                aria-label="Dismiss admission banner"
+                aria-label={t("cap.dismiss")}
                 className="t-focus text-slate-600 hover:text-navy-950 p-1.5 rounded-md transition-colors duration-fast ease-ui-out"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -101,7 +103,7 @@ export default function AdmissionCodeAlert() {
             <button
               type="button"
               onClick={closeModal}
-              aria-label="Close dialog"
+              aria-label={t("cap.close")}
               className="t-focus absolute top-3 right-3 text-slate-500 hover:text-navy-950 p-2 rounded-lg hover:bg-slate-100 transition-colors duration-fast ease-ui-out"
             >
               <X className="w-5 h-5" aria-hidden="true" />
@@ -109,19 +111,19 @@ export default function AdmissionCodeAlert() {
 
             <div className="px-6 pt-7 pb-5">
               <p className="text-brass-700 text-xs font-semibold uppercase tracking-wider mb-1.5">
-                MH-CET Law Admissions
+                {t("cap.eyebrow")}
               </p>
               <h2 id="cap-modal-title" className="text-2xl font-bold font-serif text-navy-950 leading-snug">
-                CAP Round Option Form
+                {t("cap.title")}
               </h2>
               <p className="text-slate-600 text-sm mt-2 leading-relaxed">
-                Use the official SSNLC college choice code below when filling out your option form on the State CET Cell portal.
+                {t("cap.help")}
               </p>
             </div>
 
             <div className="t-border-beam mx-6 mb-6 bg-slate-50 rounded-lg p-5 text-center border border-slate-200">
               <p className="text-slate-600 text-xs font-semibold uppercase tracking-wider mb-1.5">
-                Official Choice Code
+                {t("cap.official")}
               </p>
               <p className="text-navy-950 font-mono text-3xl sm:text-4xl font-bold tracking-wider mb-4">
                 {COLLEGE_CODE}
@@ -133,11 +135,11 @@ export default function AdmissionCodeAlert() {
               >
                 {copied ? (
                   <>
-                    <Check className="w-4 h-4 text-emerald-300" aria-hidden="true" /> Copied
+                    <Check className="w-4 h-4 text-emerald-300" aria-hidden="true" /> {t("cap.copied")}
                   </>
                 ) : (
                   <>
-                    <Copy className="w-4 h-4" aria-hidden="true" /> Copy Code
+                    <Copy className="w-4 h-4" aria-hidden="true" /> {t("cap.copy")}
                   </>
                 )}
               </button>
@@ -150,11 +152,11 @@ export default function AdmissionCodeAlert() {
                 rel="noopener noreferrer"
                 className="t-press t-focus w-full flex items-center justify-center gap-2 bg-brass-600 hover:bg-brass-700 text-white font-semibold text-sm py-3 rounded-lg"
               >
-                Open State CET Portal
+                {t("cap.portal")}
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
               </a>
               <p className="text-center text-slate-500 text-xs mt-3">
-                Official website: mahacet.org
+                {t("cap.website")}
               </p>
             </div>
           </div>
