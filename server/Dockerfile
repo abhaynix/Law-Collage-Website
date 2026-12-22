@@ -10,6 +10,9 @@ ENV NODE_ENV=production
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 expressjs
 COPY --from=builder --chown=expressjs:nodejs /app/node_modules ./node_modules
+# Includes drizzle/ (SQL migrations), src/db/ and drizzle.config.js.
+# Apply migrations from the running image (no devDependencies needed):
+#   docker compose -f docker-compose.prod.yml exec server npm run db:migrate
 COPY --chown=expressjs:nodejs . .
 USER expressjs
 EXPOSE 5000

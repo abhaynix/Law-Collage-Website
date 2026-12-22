@@ -1,12 +1,15 @@
 const express = require('express');
-const { FeeCategory } = require('../model/feeCategory.model');
+const { and, asc, eq, inArray } = require('drizzle-orm');
+const { db } = require('../config/db');
+const { feeCategories } = require('../db/schema');
 
 const router = express.Router();
 const validFeeIds = ['development', 'tuition'];
 
 router.get('/', async (req, res) => {
   try {
-    const fees = await FeeCategory.find({ active: true }).sort({ _id: 1 }).lean();
+    // fee_key is a Postgres enum, so ordering by it follows its declaration order (development, tuition).
+    const fees = await db.select().from(feeCategories).where(eq(feeCategories.active, true)).orderBy(asc(feeCategories.key));
     res.json({
       success: true,
       fees: fees.map(({ key, name, amount }) => ({ id: key, name, amount })),
@@ -24,7 +27,7 @@ router.post('/quote', async (req, res) => {
   }
 
   try {
-    const records = await FeeCategory.find({ key: { $in: feeIds }, active: true }).lean();
+    const records = await db.select().from(feeCategories).where(and(inArray(feeCategories.key, feeIds), eq(feeCategories.active, true)));
     const fees = feeIds.map((id) => records.find((fee) => fee.key === id));
     if (fees.some((fee) => !fee)) {
       return res.status(400).json({ success: false, message: 'One or more fee categories are unavailable.' });

@@ -105,7 +105,8 @@ cd Law-Collage-Website
 
 | Variable | Description |
 |----------|-------------|
-| `MONGODB_URI` | MongoDB connection string (Atlas or any external MongoDB) |
+| `DATABASE_URL` | Neon pooled Postgres connection string |
+| `DIRECT_URL` | Neon direct (unpooled) connection string, used for migrations |
 | `JWT_SECRET` | Secret key for JWT token signing |
 | `CLOUDINARY_CLOUD_NAME` | (Optional) Cloudinary cloud name |
 | `CLOUDINARY_API_KEY` | (Optional) Cloudinary API key |
@@ -113,7 +114,8 @@ cd Law-Collage-Website
 
 Example values:
 ```
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/database_name
+DATABASE_URL=postgresql://user:password@ep-example-pooler.region.aws.neon.tech/dbname?sslmode=verify-full
+DIRECT_URL=postgresql://user:password@ep-example.region.aws.neon.tech/dbname?sslmode=verify-full
 JWT_SECRET=your_secure_random_string_here_change_this
 ```
 
@@ -122,7 +124,7 @@ JWT_SECRET=your_secure_random_string_here_change_this
 openssl rand -base64 32
 ```
 
-> **Important:** MongoDB is now external. The `MONGODB_URI` must point to a live MongoDB instance (e.g., MongoDB Atlas). No MongoDB Docker container will be created.
+> **Important:** The database is external (Neon Postgres). `DATABASE_URL` and `DIRECT_URL` must point to a live Neon database. No database Docker container will be created. After the first deploy run `docker compose -f docker-compose.prod.yml exec server npm run db:migrate`, then create the admin with `npm run create-admin`.
 
 ---
 
@@ -151,7 +153,7 @@ sudo ufw status verbose
 2. Add a new Resource → Application → Docker Compose
 3. Connect your GitHub repository
 4. Set the domain to `ssnlc.in`
-5. Add environment variables (especially `MONGODB_URI` and `JWT_SECRET`)
+5. Add environment variables (especially `DATABASE_URL`, `DIRECT_URL` and `JWT_SECRET`)
 6. Deploy
 
 ### Option B: Manual Docker Compose (Fallback)
@@ -161,7 +163,8 @@ cd /home/devx/Law-Collage-Website
 
 # Create .env file with required variables
 cat > .env << 'EOF'
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/database_name
+DATABASE_URL=postgresql://user:password@ep-example-pooler.region.aws.neon.tech/dbname?sslmode=verify-full
+DIRECT_URL=postgresql://user:password@ep-example.region.aws.neon.tech/dbname?sslmode=verify-full
 JWT_SECRET=your_secure_random_string_here_change_this
 EOF
 

@@ -6,7 +6,7 @@ const announcementRoutes = require('./routes/announcements');
 
 const app = express();
 
-// Connect to MongoDB
+// Connect to the database
 connectDB();
 
 // Middleware

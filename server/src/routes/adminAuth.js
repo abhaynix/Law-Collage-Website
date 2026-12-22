@@ -1,8 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const rateLimit = require('express-rate-limit');
-const Admin = require('../models/Admin');
-const AdminSession = require('../models/AdminSession');
+const { eq } = require('drizzle-orm');
+const { db } = require('../config/db');
+const { admins, adminSessions } = require('../db/schema');
+const { verifyPassword } = require('../utils/password');
 const { verifyToken, isAdmin, csrfOriginCheck } = require('../middleware/auth');
 const {
   COOKIE_NAME,
@@ -36,22 +38,22 @@ router.post('/login', loginLimiter, async (req, res) => {
     }
 
     // Check if admin exists
-    const admin = await Admin.findOne({ username });
+    const [admin] = await db.select().from(admins).where(eq(admins.username, username)).limit(1);
     if (!admin) {
       return res.status(401).json({ message: 'Invalid credentials' });
     }
 
     // Check password
-    const isMatch = await admin.matchPassword(password);
+    const isMatch = await verifyPassword(password, admin.password);
     if (!isMatch) {
       return res.status(401).json({ message: 'Invalid credentials' });
     }
 
     // Create a DB-backed session; only the hash of the opaque token is stored
     const token = generateToken();
-    await AdminSession.create({
+    await db.insert(adminSessions).values({
       tokenHash: hashToken(token),
-      adminId: admin._id,
+      adminId: admin.id,
       role: admin.role,
       userAgent: (req.get('user-agent') || '').slice(0, 256) || undefined,
       expiresAt: new Date(Date.now() + SESSION_TTL_MS),
@@ -61,7 +63,7 @@ router.post('/login', loginLimiter, async (req, res) => {
     res.set('Cache-Control', 'no-store');
     res.json({
       admin: {
-        id: admin._id,
+        id: admin.id,
         username: admin.username,
         role: admin.role,
       },
@@ -79,7 +81,7 @@ router.post('/logout', csrfOriginCheck, async (req, res) => {
   try {
     const token = readSessionToken(req);
     if (token) {
-      await AdminSession.deleteOne({ tokenHash: hashToken(token) });
+      await db.delete(adminSessions).where(eq(adminSessions.tokenHash, hashToken(token)));
     }
     res.clearCookie(COOKIE_NAME, clearCookieOptions());
     res.set('Cache-Control', 'no-store');

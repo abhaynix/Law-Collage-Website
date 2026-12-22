@@ -4,13 +4,13 @@ This file provides guidance to Codex (Codex.ai/code) when working with code in t
 
 ## Project Overview
 
-SSNLC Law College Website - a full-stack institutional website with Next.js frontend, Express.js backend, and MongoDB database.
+SSNLC Law College Website - a full-stack institutional website with Next.js frontend, Express.js backend, and Postgres database (Neon).
 
 ## Architecture
 
 - **Frontend**: Next.js 14 with App Router (`client/src/app/`). Client-side components use "use client" directive.
 - **Backend**: Express.js API server (`server/`) running on port 5000
-- **Database**: MongoDB via Mongoose
+- **Database**: Neon Postgres via Drizzle ORM + `pg` (pure JS). Schema in `server/src/db/schema.js`, SQL migrations in `server/drizzle/`. Records are serialized with `server/src/utils/serialize.js` so responses carry both `id` and `_id`.
 - **Reverse Proxy**: Coolify (Traefik) — handles SSL termination, routing, and security headers
 - **Deployment**: Docker Compose via Coolify with GitHub Actions CI/CD
 
@@ -36,7 +36,9 @@ npm run lint   # Lint check
 cd server && npm install
 npm run dev    # Development with nodemon
 npm start      # Production
-npm run create-admin  # Create admin user
+npm run create-admin  # Create admin user (needs ADMIN_USERNAME / ADMIN_PASSWORD)
+npm run db:generate   # Generate a SQL migration from src/db/schema.js (drizzle-kit)
+npm run db:migrate    # Apply migrations (DIRECT_URL, falls back to DATABASE_URL)
 
 # Docker (via Coolify or manual fallback)
 docker compose -f docker-compose.prod.yml build
@@ -47,7 +49,8 @@ docker compose -f docker-compose.prod.yml logs -f
 ## Environment Variables
 
 ### Server (.env)
-- `MONGODB_URI` - MongoDB connection string
+- `DATABASE_URL` - Neon pooled Postgres connection string (used by the API)
+- `DIRECT_URL` - Neon direct (unpooled) connection string (used for migrations)
 - `JWT_SECRET` - JWT signing secret
 - `PORT` - Server port (default: 5000)
 - `FRONTEND_URI` - Frontend URL for CORS and the admin CSRF origin check (comma-separated for several origins)

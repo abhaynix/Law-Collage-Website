@@ -205,11 +205,11 @@ module.exports = router;
 const healthRoutes = require('./routes/health');
 app.use('/', healthRoutes);
 
-// Make sure MongoDB connection status is tracked
-global.mongoConnected = false;
-mongoose.connect(process.env.MONGODB_URI, () => {
-    global.mongoConnected = true;
-    console.log('✅ MongoDB connected');
+// Make sure database connection status is tracked
+global.dbConnected = false;
+pool.query('SELECT 1').then(() => {
+    global.dbConnected = true;
+    console.log('✅ Postgres connected');
 });
 ```
 
@@ -228,7 +228,7 @@ curl https://ssnlc.in/api/health
 ssh -i ~/.ssh/ssnlc_vps devx@<VPS_IP>
 docker exec ssnlc-nginx nginx -t
 
-# MongoDB is external (Atlas/live URI). Connection is verified via /api/health/detailed
+# Postgres is external (Neon). The database ping is part of GET /api/health
 
 # View real-time logs
 docker compose -f docker-compose.prod.yml logs -f
@@ -369,7 +369,7 @@ df -h /
 # Memory usage
 free -h
 
-# MongoDB is external (Atlas/live URI). Check via /api/health/detailed endpoint.
+# Postgres is external (Neon). Check via the GET /api/health endpoint.
 
 # Certificate expiration
 sudo certbot certificates

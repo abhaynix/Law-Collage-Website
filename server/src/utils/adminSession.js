@@ -4,7 +4,7 @@ const COOKIE_NAME = 'adminSession';
 const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
 const TOKEN_PATTERN = /^[a-f0-9]{64}$/;
 
-// Opaque session token: 32 random bytes, hex encoded. Only its SHA-256 hash is stored in MongoDB.
+// Opaque session token: 32 random bytes, hex encoded. Only its SHA-256 hash is stored in the database.
 const generateToken = () => crypto.randomBytes(32).toString('hex');
 const hashToken = (token) => crypto.createHash('sha256').update(token).digest('hex');
 

@@ -36,7 +36,7 @@ docker compose -f docker-compose.prod.yml logs --tail=50
 docker compose -f docker-compose.prod.yml logs nginx --tail=100
 docker compose -f docker-compose.prod.yml logs client --tail=100
 docker compose -f docker-compose.prod.yml logs server --tail=100
-# Note: MongoDB is external (Atlas/live URI). No mongodb container.
+# Note: Postgres is external (Neon). No database container.
 
 # ============================================================
 # A5.4: TEST HTTPS
@@ -92,7 +92,7 @@ docker logs ssnlc-server --tail=100
 # Check client logs
 docker logs ssnlc-client --tail=100
 
-# Check MongoDB connection from server
+# Check server health (includes a Postgres ping)
 docker exec ssnlc-server sh -c "wget -q -O - http://localhost:5000/api/health"
 
 # Enter container for debugging

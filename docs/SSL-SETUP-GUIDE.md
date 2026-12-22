@@ -324,7 +324,8 @@ NEXT_PUBLIC_API_URL=https://ssnlc.edu.in/api
 FRONTEND_URI=https://ssnlc.edu.in
 
 # Backend
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/database_name
+DATABASE_URL=postgresql://user:password@ep-example-pooler.region.aws.neon.tech/dbname?sslmode=verify-full
+DIRECT_URL=postgresql://user:password@ep-example.region.aws.neon.tech/dbname?sslmode=verify-full
 JWT_SECRET=your_very_secure_jwt_secret_here
 
 # SSL/TLS

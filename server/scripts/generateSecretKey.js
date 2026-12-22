@@ -14,7 +14,8 @@ try {
 } catch (error) {
     // If .env doesn't exist, create it with default values
     envContent = `PORT=3000
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/database_name
+DATABASE_URL=postgresql://user:password@ep-example-pooler.region.aws.neon.tech/dbname?sslmode=verify-full
+DIRECT_URL=postgresql://user:password@ep-example.region.aws.neon.tech/dbname?sslmode=verify-full
 FRONTEND_URI=http://localhost:3000
 NODE_ENV=development
 `;

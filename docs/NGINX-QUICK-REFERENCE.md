@@ -74,7 +74,7 @@ open https://yourdomain.com
 | Frontend | Next.js on `client:3000` |
 | Backend | Express on `server:5000` |
 | Proxy | NGINX with SSL termination |
-| Database | MongoDB external (Atlas/live URI via `MONGODB_URI`) |
+| Database | Neon Postgres (external; `DATABASE_URL` pooled, `DIRECT_URL` for migrations) |
 | Network | Docker bridge network |
 
 ---
@@ -369,7 +369,8 @@ FRONTEND_URI=http://localhost
 
 # Backend config
 PORT=5000
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/database_name
+DATABASE_URL=postgresql://user:password@ep-example-pooler.region.aws.neon.tech/dbname?sslmode=verify-full
+DIRECT_URL=postgresql://user:password@ep-example.region.aws.neon.tech/dbname?sslmode=verify-full
 JWT_SECRET=your_secure_jwt_secret_here
 
 # Certificate email (required for Let's Encrypt)
