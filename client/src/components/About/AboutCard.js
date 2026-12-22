@@ -1,127 +1,67 @@
-"use client"
-import AnimatedElement from '@/components/Common/Animation/AnimatedElement'
-import React from 'react'
-import Image from 'next/image'
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import AnimatedElement from "@/components/Common/Animation/AnimatedElement";
+
+const PILLARS = [
+  {
+    title: "Core Values",
+    items: ["Justice", "Ethics", "Social Responsibility"],
+  },
+  {
+    title: "Learning Approach",
+    items: ["Personalized Mentorship", "Practical Court Training", "Legal Aid Outreach"],
+  },
+  {
+    title: "Community Impact",
+    items: ["First-Generation Learners", "Rural Access to Law", "Civic Leadership"],
+  },
+];
 
 export default function AboutCard() {
-    return (
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-            <AnimatedElement>
-                <h1 className="text-3xl font-bold text-blue-900 mb-8 flex items-center">
-                    <span className="w-2 h-8 bg-blue-600 rounded-full mr-4"></span>
-                    About SSNLC
-                </h1>
-            </AnimatedElement>
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <AnimatedElement>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-5 relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-200">
+            <Image
+              src="https://ik.imagekit.io/sk67opnzi/images/carousel/collegepic_1_.jpg"
+              alt="Shri Shivajirao Nagawade Law College campus"
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover"
+            />
+          </div>
 
-            <div className="space-y-8">
-            <AnimatedElement>
-                    <div className="bg-white rounded-xl shadow-lg p-8 border border-blue-100">
-                        <div className="flex flex-col md:flex-row gap-8 items-center">
-                            <div className="md:w-1/3 relative h-64 w-full overflow-hidden rounded-lg">
-                                <Image
-                                    src='https://ik.imagekit.io/sk67opnzi/images/carousel/collegepic_1_.jpg'
-                                    alt='SSNLC Campus'
-                                    fill
-                                    sizes="(max-width: 768px) 100vw, 33vw"
-                                    className="object-cover rounded-lg"
-                                />
-                            </div>
-                            <div className="md:w-2/3">
-                                <p className="text-gray-600 leading-relaxed">
-                                    Established in 2023 under the Tuljabhavani Seva Pratisthan and guided by the visionary leadership of Shri Shivajirao Bappu Nagawade, followed by Shri Rajendra Dada Nagawade and Smt. Anuradha Tai Nagawade, Shri Shivajirao Nagawade Law College (SSNLC), Shrigonda, is committed to providing accessible and quality legal education. Affiliated with Savitribai Phule Pune University and recognized by the Bar Council of India, SSNLC offers a comprehensive three-year LL.B. program designed to equip students with a strong foundation in legal principles, critical thinking, and practical skills.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </AnimatedElement>
+          <div className="lg:col-span-7 min-w-0">
+            <h2 className="text-2xl sm:text-3xl font-bold font-serif text-navy-950 tracking-tight mb-4">
+              About SSNLC
+            </h2>
+            <p className="text-slate-700 text-[15px] sm:text-base leading-relaxed max-w-[68ch]">
+              Established in 2023 under the Tuljabhavani Seva Pratishthan, Shri Shivajirao Nagawade Law College (SSNLC), Shrigonda, is committed to accessible and rigorous legal education. Affiliated with Savitribai Phule Pune University and recognized by the Bar Council of India, the college serves semi-urban and rural communities with a strong grounding in constitutional principles, critical thinking, and practical courtroom training.
+            </p>
+            <p className="mt-4 text-slate-600 text-[15px] leading-relaxed max-w-[68ch]">
+              Beyond classroom lectures, students participate in moot court exercises, legal literacy camps, court visits, guest lectures by judges and senior advocates, and supervised internships that bridge statutory study with real practice.
+            </p>
 
-                <AnimatedElement>
-                    <div className="bg-white rounded-xl shadow-lg p-8 border border-blue-100">
-                        <div className="flex flex-col md:flex-row-reverse gap-8 items-center">
-                            <div className="md:w-1/3 bg-blue-50 rounded-lg p-6">
-                                <h3 className="text-xl font-semibold text-blue-900 mb-4">Core Values</h3>
-                                <ul className="space-y-3">
-                                    <li className="flex items-center text-gray-600">
-                                        <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
-                                        Justice
-                                    </li>
-                                    <li className="flex items-center text-gray-600">
-                                        <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
-                                        Ethics
-                                    </li>
-                                    <li className="flex items-center text-gray-600">
-                                        <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
-                                        Social Responsibility
-                                    </li>
-                                </ul>
-                            </div>
-                            <div className="md:w-2/3">
-                                <p className="text-gray-600 leading-relaxed">
-                                    The college is deeply rooted in the values of justice, ethics, and social responsibility, aiming to nurture not only skilled legal professionals but also socially conscious individuals who can contribute meaningfully to society. SSNLC's campus offers modern facilities including a well-stocked law library, digital classrooms, and a dedicated moot court hall, providing an enriching academic environment that encourages collaboration and professional growth.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-            </AnimatedElement>
-
-            <AnimatedElement>
-                    <div className="bg-white rounded-xl shadow-lg p-8 border border-blue-100">
-                        <div className="flex flex-col md:flex-row gap-8 items-center">
-                            <div className="md:w-1/3 bg-blue-50 rounded-lg p-6">
-                                <h3 className="text-xl font-semibold text-blue-900 mb-4">Learning Approach</h3>
-                                <ul className="space-y-3">
-                                    <li className="flex items-center text-gray-600">
-                                        <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
-                                        Personalized Mentorship
-                                    </li>
-                                    <li className="flex items-center text-gray-600">
-                                        <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
-                                        Practical Training
-                                    </li>
-                                    <li className="flex items-center text-gray-600">
-                                        <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
-                                        Industry Exposure
-                                    </li>
-                                </ul>
-                            </div>
-                            <div className="md:w-2/3">
-                                <p className="text-gray-600 leading-relaxed">
-                                    With a focus on personalized mentorship through a low student-teacher ratio, the college ensures each student receives the support needed to excel. Beyond classroom teaching, SSNLC actively promotes legal awareness through literacy camps, community outreach, court visits, and internships, bridging the gap between theoretical knowledge and practical application. Students benefit from regular seminars, workshops, and guest lectures by eminent legal experts, as well as opportunities to participate in moot courts and legal competitions, preparing them for diverse legal and civic roles.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </AnimatedElement>
-
-                <AnimatedElement>
-                    <div className="bg-white rounded-xl shadow-lg p-8 border border-blue-100">
-                        <div className="flex flex-col md:flex-row-reverse gap-8 items-center">
-                            <div className="md:w-1/3 bg-blue-50 rounded-lg p-6">
-                                <h3 className="text-xl font-semibold text-blue-900 mb-4">Our Impact</h3>
-                                <ul className="space-y-3">
-                                    <li className="flex items-center text-gray-600">
-                                        <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
-                                        Community Service
-                                    </li>
-                                    <li className="flex items-center text-gray-600">
-                                        <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
-                                        Rural Development
-                                    </li>
-                                    <li className="flex items-center text-gray-600">
-                                        <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
-                                        Social Justice
-                                    </li>
-                                </ul>
-                            </div>
-                            <div className="md:w-2/3">
-                                <p className="text-gray-600 leading-relaxed">
-                                    Serving the semi-urban and rural communities, SSNLC is dedicated to empowering first-generation learners and fostering leadership grounded in integrity and justice. Shri Shivajirao Nagawade Law College continues to evolve as a center of legal learning and social empowerment, inspiring students to uphold the rule of law and become catalysts for positive change in India's legal and social framework.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-            </AnimatedElement>
+            <div className="mt-7 pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-6">
+              {PILLARS.map((pillar) => (
+                <div key={pillar.title}>
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-brass-700 mb-2.5">
+                    {pillar.title}
+                  </h3>
+                  <ul className="space-y-1.5 text-sm text-slate-700">
+                    {pillar.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
+          </div>
         </div>
-    )
+      </AnimatedElement>
+    </div>
+  );
 }

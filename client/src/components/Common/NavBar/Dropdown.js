@@ -1,104 +1,145 @@
-"use client"
-import React, { useState, useEffect, useRef } from 'react'
-import Link from "next/link";
-import { usePathname, useRouter } from 'next/navigation';
+"use client";
+
+import React, { useState, useEffect, useRef } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { ChevronDown } from "lucide-react";
 
 function Dropdown({ data, setNavOpen }) {
-    const [dropDownOpen, setDropDownOpen] = useState(false);
-    const dropdownRef = useRef(null);
-    const pathname = usePathname();
-    const router = useRouter();
-    
-    // Close dropdown when clicking outside
-    useEffect(() => {
-        const handleClickOutside = (event) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-                setDropDownOpen(false);
-            }
-        };
-        
-        document.addEventListener('mousedown', handleClickOutside);
-        document.addEventListener('touchstart', handleClickOutside);
-        
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-            document.removeEventListener('touchstart', handleClickOutside);
-        };
-    }, []);
-    
-    // Close dropdown when route changes
-    useEffect(() => {
+  const [dropDownOpen, setDropDownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const isActive = data.links.some((link) => {
+    const clean = link.path.split("#")[0].replace(/\/$/, "");
+    const current = (pathname || "").replace(/\/$/, "");
+    return clean && current === clean;
+  });
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setDropDownOpen(false);
-    }, [pathname]);
-
-    // Toggle dropdown on click (for mobile) while preserving hover behavior on desktop
-    const handleDropdownToggle = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setDropDownOpen(!dropDownOpen);
+      }
     };
-    
-    // Handle link click - navigate to the page and close menus
-    const handleLinkClick = (path, customOnClick = null) => (e) => {
-        if (customOnClick) {
-            customOnClick(e);
-        } else {
-            e.preventDefault();
-            setDropDownOpen(false);
-            if (setNavOpen) {
-                setNavOpen(false);
-            }
-            // Use setTimeout to ensure the menu closes before navigation
-            setTimeout(() => {
-                router.push(path);
-            }, 100);
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setDropDownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    setDropDownOpen(false);
+  }, [pathname]);
+
+  const handleDropdownToggle = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDropDownOpen((prev) => !prev);
+  };
+
+  const handleLinkClick = (path, customOnClick = null) => (e) => {
+    if (customOnClick) {
+      customOnClick(e);
+      return;
+    }
+    e.preventDefault();
+    setDropDownOpen(false);
+    if (setNavOpen) setNavOpen(false);
+    router.push(path);
+  };
+
+  return (
+    <li
+      className="relative"
+      ref={dropdownRef}
+      onMouseEnter={() => {
+        if (typeof window !== "undefined" && window.innerWidth >= 768) {
+          setDropDownOpen(true);
         }
-    };
+      }}
+      onMouseLeave={() => {
+        if (typeof window !== "undefined" && window.innerWidth >= 768) {
+          setDropDownOpen(false);
+        }
+      }}
+    >
+      <button
+        type="button"
+        onClick={handleDropdownToggle}
+        className={`t-press t-focus flex items-center justify-between w-full md:w-auto gap-1.5 text-sm font-medium px-3 py-3 md:py-2.5 min-h-[44px] md:min-h-0 whitespace-nowrap transition-colors duration-fast ease-ui-out ${
+          isActive
+            ? "text-navy-900 md:text-crimson-300"
+            : "text-navy-900 md:text-slate-100 hover:text-navy-700 md:hover:text-white"
+        }`}
+        aria-expanded={dropDownOpen}
+        aria-haspopup="menu"
+      >
+        <span>{data.title}</span>
+        <ChevronDown
+          className={`w-4 h-4 shrink-0 transition-transform duration-fast ease-ui-out ${
+            dropDownOpen ? "rotate-180" : ""
+          }`}
+          aria-hidden="true"
+        />
+      </button>
 
-    return (
-        <li 
-            className='relative'
-            ref={dropdownRef}
-            onMouseEnter={() => window.innerWidth >= 768 && setDropDownOpen(true)}
-            onMouseLeave={() => window.innerWidth >= 768 && setDropDownOpen(false)}
-        >
-            <button 
-                onClick={handleDropdownToggle}
-                className="flex items-center justify-between w-full font-medium text-white hover:text-blue-200 px-3 py-3 md:py-2 min-h-[44px] md:min-h-0"
-                aria-expanded={dropDownOpen}
-            >
-                {data.title}
-                <svg 
-                    className={`w-4 h-4 ms-2.5 transition-transform duration-200 ${dropDownOpen ? 'rotate-180' : ''}`} 
-                    aria-hidden="true" 
-                    xmlns="http://www.w3.org/2000/svg" 
-                    fill="none" 
-                    viewBox="0 0 10 6"
+      {/* Desktop origin-aware dropdown */}
+      <div
+        data-open={dropDownOpen ? "true" : "false"}
+        role="menu"
+        className="t-dropdown hidden md:block absolute top-full left-0 pt-1 w-56 z-50"
+      >
+        <ul className="bg-white border border-slate-200 rounded-lg shadow-lg py-1.5 text-sm">
+          {data.links.map((el) => (
+            <li key={el.path || el.title} role="none">
+              <button
+                type="button"
+                role="menuitem"
+                onClick={handleLinkClick(el.path, el.onClick)}
+                className="t-focus block w-full text-left px-4 py-2 text-slate-700 hover:bg-slate-50 hover:text-navy-900 font-medium transition-colors duration-fast ease-ui-out"
+              >
+                {el.title}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Mobile smooth accordion disclosure */}
+      <div
+        data-open={dropDownOpen ? "true" : "false"}
+        className="t-accordion-panel md:hidden"
+      >
+        <div className="t-accordion-inner">
+          <ul className="bg-slate-50 rounded-lg mb-2 py-1 px-2 space-y-0.5 text-sm">
+            {data.links.map((el) => (
+              <li key={el.path || el.title}>
+                <button
+                  type="button"
+                  onClick={handleLinkClick(el.path, el.onClick)}
+                  className="t-focus block w-full text-left px-3 py-2.5 text-slate-700 hover:bg-white hover:text-navy-900 rounded-md font-medium min-h-[44px] transition-colors duration-fast ease-ui-out"
                 >
-                    <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 1 4 4 4-4" />
-                </svg>
-            </button>
-
-            {/* Dropdown menu */}
-            <div
-                className={`${!dropDownOpen ? 'hidden' : 'block'} md:absolute top-full left-0 mt-1 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow-lg w-full md:w-52 z-50 transform transition-all duration-200 ease-in-out ${dropDownOpen ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}
-                aria-labelledby="dropdownNavbarButton"
-            >
-                <ul className="py-2 text-sm text-gray-700">
-                    {data.links.map((el) => (
-                        <li key={el.path || el.title}>
-                            <button 
-                                onClick={handleLinkClick(el.path, el.onClick)}
-                                className="block w-full text-left px-6 py-3 md:px-4 md:py-2 hover:bg-gray-100 text-blue-900 hover:text-blue-700 min-h-[44px] md:min-h-0 transition-colors duration-200"
-                            >
-                                {el.title}
-                            </button>
-                        </li>
-                    ))}
-                </ul>
-            </div>
-        </li>
-    );
+                  {el.title}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </li>
+  );
 }
 
-export default Dropdown
+export default Dropdown;

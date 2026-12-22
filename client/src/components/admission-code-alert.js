@@ -1,6 +1,7 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import { X, Copy, Check, ExternalLink, Megaphone } from "lucide-react";
+
+import React, { useEffect, useState, useCallback } from "react";
+import { X, Copy, Check, ExternalLink } from "lucide-react";
 
 const COLLEGE_CODE = "2603010812";
 const CET_URL = "https://mahacet.org";
@@ -11,121 +12,135 @@ export default function AdmissionCodeAlert() {
   const [showBanner, setShowBanner] = useState(true);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    const seen = sessionStorage.getItem(SESSION_KEY);
-    if (!seen) {
-      setShowModal(true);
+  const closeModal = useCallback(() => {
+    setShowModal(false);
+    try {
+      sessionStorage.setItem(SESSION_KEY, "1");
+    } catch {
+      // ignore storage errors
     }
   }, []);
 
-  const closeModal = () => {
-    setShowModal(false);
-    sessionStorage.setItem(SESSION_KEY, "1");
-  };
+  useEffect(() => {
+    try {
+      const seen = sessionStorage.getItem(SESSION_KEY);
+      if (!seen) setShowModal(true);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!showModal) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") closeModal();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [showModal, closeModal]);
 
   const copyCode = async () => {
     try {
       await navigator.clipboard.writeText(COLLEGE_CODE);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 1800);
     } catch {
-      // clipboard unavailable — silently ignore
+      // clipboard unavailable
     }
   };
 
   return (
     <>
-      {/* Sticky top banner — always visible until dismissed */}
       {showBanner && (
-        <div className="sticky top-0 z-40 bg-gradient-to-r from-blue-950 via-blue-900 to-blue-950 border-b border-amber-400/30">
-          <div className="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3 flex-wrap">
+        <div className="bg-crimson-50 border-b border-crimson-200">
+          <div className="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-3 flex-wrap">
             <button
+              type="button"
               onClick={() => setShowModal(true)}
-              className="flex items-center gap-2 text-left group"
+              className="t-focus flex items-center gap-2 text-left min-w-0 rounded"
             >
-              <Megaphone className="w-4 h-4 text-amber-400 shrink-0 animate-pulse" />
-              <span className="text-white text-sm font-medium">
-                CAP Round — Option Form Filling is Live!
-              </span>
-              <span className="hidden sm:inline text-amber-300 text-sm font-bold border border-amber-400/40 rounded px-2 py-0.5 group-hover:bg-amber-400/10 transition-colors">
-                Code: {COLLEGE_CODE}
+              <span className="w-2 h-2 rounded-full bg-brass-600 shrink-0" aria-hidden="true" />
+              <span className="text-navy-950 text-xs sm:text-sm font-medium">
+                CAP Round Option Form — Choice Code{" "}
+                <strong className="font-mono font-bold text-navy-900">{COLLEGE_CODE}</strong>
               </span>
             </button>
             <div className="flex items-center gap-2 shrink-0">
               <button
+                type="button"
                 onClick={() => setShowModal(true)}
-                className="text-xs font-semibold bg-amber-400 text-blue-950 px-3 py-1.5 rounded-full hover:bg-amber-300 transition-colors"
+                className="t-press t-focus text-xs font-semibold bg-navy-900 text-white px-3 py-1.5 rounded-md hover:bg-navy-800"
               >
-                View Details
+                View Code
               </button>
               <button
+                type="button"
                 onClick={() => setShowBanner(false)}
-                aria-label="Dismiss banner"
-                className="text-blue-300 hover:text-white transition-colors p-2"
+                aria-label="Dismiss admission banner"
+                className="t-focus text-slate-600 hover:text-navy-950 p-1.5 rounded-md transition-colors duration-fast ease-ui-out"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Modal popup — shown once per session on load */}
       {showModal && (
         <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center px-4"
+          className="t-modal-backdrop fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center px-4"
           onClick={closeModal}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cap-modal-title"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-gradient-to-b from-blue-950 to-blue-900 rounded-2xl shadow-2xl border border-amber-400/30"
+            className="t-modal-panel relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-xl shadow-2xl border border-slate-200"
           >
             <button
+              type="button"
               onClick={closeModal}
-              aria-label="Close"
-              className="absolute top-3 right-3 text-blue-300 hover:text-white transition-colors z-10 p-2"
+              aria-label="Close dialog"
+              className="t-focus absolute top-3 right-3 text-slate-500 hover:text-navy-950 p-2 rounded-lg hover:bg-slate-100 transition-colors duration-fast ease-ui-out"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5" aria-hidden="true" />
             </button>
 
-            <div className="px-6 pt-8 pb-6 text-center">
-              <p className="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2">
-                Admissions 2025-26
+            <div className="px-6 pt-7 pb-5">
+              <p className="text-brass-700 text-xs font-semibold uppercase tracking-wider mb-1.5">
+                MH-CET Law Admissions
               </p>
-              <h2 className="text-2xl font-bold text-white leading-snug mb-1">
-                CAP Round
-                <br />
-                Option Form Filling
+              <h2 id="cap-modal-title" className="text-2xl font-bold font-serif text-navy-950 leading-snug">
+                CAP Round Option Form
               </h2>
-              <p className="text-blue-200 text-sm mt-2">
-                Now live! Submit your options.
+              <p className="text-slate-600 text-sm mt-2 leading-relaxed">
+                Use the official SSNLC college choice code below when filling out your option form on the State CET Cell portal.
               </p>
             </div>
 
-            <div className="mx-6 mb-6 bg-gradient-to-b from-amber-300 to-amber-500 rounded-xl p-5 text-center shadow-inner">
-              <p className="text-blue-950 text-xs font-bold uppercase tracking-wide mb-2">
-                Official College Choice Code
+            <div className="t-border-beam mx-6 mb-6 bg-slate-50 rounded-lg p-5 text-center border border-slate-200">
+              <p className="text-slate-600 text-xs font-semibold uppercase tracking-wider mb-1.5">
+                Official Choice Code
               </p>
-              <p className="text-blue-900 text-3xl sm:text-4xl font-extrabold tracking-wider mb-3">
+              <p className="text-navy-950 font-mono text-3xl sm:text-4xl font-bold tracking-wider mb-4">
                 {COLLEGE_CODE}
               </p>
               <button
+                type="button"
                 onClick={copyCode}
-                className="inline-flex items-center gap-2 bg-blue-950 text-amber-300 text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-900 transition-colors"
+                className="t-press t-focus inline-flex items-center gap-2 bg-navy-900 text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-navy-800"
               >
                 {copied ? (
                   <>
-                    <Check className="w-4 h-4" /> Copied!
+                    <Check className="w-4 h-4 text-emerald-300" aria-hidden="true" /> Copied
                   </>
                 ) : (
                   <>
-                    <Copy className="w-4 h-4" /> Copy Code
+                    <Copy className="w-4 h-4" aria-hidden="true" /> Copy Code
                   </>
                 )}
               </button>
-              <p className="text-blue-900/80 text-xs mt-3">
-                Enter this code in your option form to secure your seat at SSNLC.
-              </p>
             </div>
 
             <div className="px-6 pb-6">
@@ -133,13 +148,13 @@ export default function AdmissionCodeAlert() {
                 href={CET_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 bg-red-700 hover:bg-red-800 transition-colors text-white font-semibold text-sm py-3 rounded-xl"
+                className="t-press t-focus w-full flex items-center justify-center gap-2 bg-brass-600 hover:bg-brass-700 text-white font-semibold text-sm py-3 rounded-lg"
               >
-                Fill Your Form Today
-                <ExternalLink className="w-4 h-4" />
+                Open State CET Portal
+                <ExternalLink className="w-4 h-4" aria-hidden="true" />
               </a>
-              <p className="text-center text-blue-300 text-xs mt-3">
-                Official CET Website: mahacet.org
+              <p className="text-center text-slate-500 text-xs mt-3">
+                Official website: mahacet.org
               </p>
             </div>
           </div>

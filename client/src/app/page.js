@@ -1,83 +1,59 @@
-"use client"
-import React, { useEffect } from 'react';
-import { CarouselCompo } from '@/components/Home/Carousel/Carousel.js'
-import AboutCard from '@/components/About/AboutCard'
-//import NoticeLine from '@/components/Home/NoticeLine/NoticeLine'
-import Gallery from '@/components/Home/Gallery/Gallery'
-import Faculty from '@/app/faculty/page.js'
-import Department from '@/components/Home/Department/Department';
-import ImportantLinks from '@/components/Home/ImportantLinks/ImportantLinks';
-import dynamic from 'next/dynamic';
-import ScrollingAnnouncements from '@/components/ScrollingAnnouncements';
-import LeadershipCards from '@/components/Home/LeadershipCards';
+import React from "react";
+import { CarouselCompo } from "@/components/Home/Carousel/Carousel";
 import AdmissionCodeAlert from "@/components/admission-code-alert";
-// Dynamically import components that are further down the page
-const LazyAccordion = dynamic(() => import('@/components/Home/Accordion/Accordion'));
-const LazyReachUsForm = dynamic(() => import('@/components/ReachUs/ReachUsForm'));
+import InstitutionalShowcase from "@/components/Home/InstitutionalShowcase";
+import AdmissionPreview from "@/components/Home/AdmissionPreview";
+import LeadershipCards from "@/components/Home/LeadershipCards";
+import AboutCard from "@/components/About/AboutCard";
+import ImportantLinks from "@/components/Home/ImportantLinks/ImportantLinks";
+import Gallery from "@/components/Home/Gallery/Gallery";
+import dynamic from "next/dynamic";
 
-// ==================== Home Page ==================== 
-export default function page() {
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: 'smooth',
-      });
-    }
-  }, [])
+const LazyReachUsForm = dynamic(() => import("@/components/ReachUs/ReachUsForm"));
 
+export default function HomePage() {
   return (
-    
-    <main className="min-h-screen bg-gradient-to-b from-white to-gray-50">
-      {/* Admission Code Alert — sticky banner + one-time modal */}
+    <div className="min-h-screen bg-slate-50">
+      {/* CAP Round Choice Code Alert */}
       <AdmissionCodeAlert />
 
-      {/* Hero Section with Carousel */}
-      <section className="relative mb-8">
-        <div className="absolute inset-0 bg-black/30 z-10" /> {/* Overlay for better text visibility */}
+      {/* Hero Section */}
+      <section className="relative bg-navy-950">
         <CarouselCompo />
       </section>
 
-      {/* Leadership Cards Section */}
-      <LeadershipCards />
+      {/* Stage Show: Animated Institutional Bento Grid */}
+      <InstitutionalShowcase />
 
-      {/* About Section with enhanced styling */}
-      <section className="py-12 bg-white">
-        <div className="container mx-auto px-4 max-w-7xl">
-          <AboutCard />
-        </div>
-      </section>
+      {/* Stage Show: Interactive Admission Preview */}
+      <AdmissionPreview />
 
-      {/* Department Section with modern card layout */}
-      <section className="py-12 bg-gray-50">
-        <div className="container mx-auto px-4 max-w-7xl">
-          <Department />
-        </div>
-      </section>
-      
-      {/* Important Links Section */}
-      <section className="py-12 bg-white">
-        <div className="container mx-auto px-4 max-w-7xl">
-          <ImportantLinks />
-        </div>
-      </section>
-      
-      {/* Gallery Section with improved layout */}
-      <section className="py-12 bg-gray-50">
-        <div className="container mx-auto px-4 max-w-7xl">
-          <Gallery />
-        </div>
+      {/* Leadership */}
+      <section className="py-14 sm:py-20 bg-white border-b border-slate-200">
+        <LeadershipCards />
       </section>
 
-      {/* Admission Enquiry Form Section with better visual appeal */}
-      <section id="admission-enquiry" className="py-12 bg-gradient-to-b from-gray-50 to-white">
-        <div className="container mx-auto px-4 max-w-7xl">
+      {/* About SSNLC */}
+      <section className="py-14 sm:py-20 bg-slate-50 border-b border-slate-200">
+        <AboutCard />
+      </section>
+
+      {/* Quick Access Important Links */}
+      <section className="py-14 sm:py-20 bg-white border-b border-slate-200">
+        <ImportantLinks />
+      </section>
+
+      {/* Photo Gallery Preview */}
+      <section className="py-14 sm:py-20 bg-slate-50 border-b border-slate-200">
+        <Gallery />
+      </section>
+
+      {/* Admission Enquiry */}
+      <section id="admission-enquiry" className="py-14 sm:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <LazyReachUsForm />
         </div>
       </section>
-
-     
-    </main>
-  )
+    </div>
+  );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import AccordionCard from "@/components/Home/Accordion/AccordionCard";
 import {
   ArrowLeft,
   Scale,
@@ -118,11 +119,11 @@ export default function LLBCourse() {
         <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-5" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
-            href="/courses"
+            href="/academics"
             className="inline-flex items-center text-blue-200 hover:text-white mb-8 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Courses
+            Back to Academics
           </Link>
 
           <div className="max-w-3xl">
@@ -168,26 +169,25 @@ export default function LLBCourse() {
                   <BookOpen className="w-8 h-8 text-blue-600 mr-3" />
                   Semester-wise Curriculum
                 </h2>
-                <div className="space-y-6">
+                <div className="space-y-3">
                   {course.semesters.map((sem, index) => (
-                    <div
-                      key={index}
-                      className="bg-gray-50 border border-gray-100 rounded-xl p-6 hover:border-blue-200 hover:shadow-md transition-all"
-                    >
-                      <h3 className="text-lg font-semibold text-gray-900 mb-4 text-blue-900">
-                        {sem.semester}
-                      </h3>
-                      <div className="flex flex-wrap gap-2">
-                        {sem.subjects.map((subject, si) => (
-                          <span
-                            key={si}
-                            className="px-3 py-1.5 bg-white border border-blue-200 text-blue-800 text-sm rounded-full hover:bg-blue-50 hover:border-blue-300 transition-colors"
-                          >
-                            {subject}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
+                    <AccordionCard
+                      key={sem.semester}
+                      title={sem.semester}
+                      defaultOpen={index === 0}
+                      description={
+                        <div className="flex flex-wrap gap-2 pt-2">
+                          {sem.subjects.map((subject, si) => (
+                            <span
+                              key={si}
+                              className="px-3 py-1 bg-slate-50 border border-slate-200 text-navy-900 text-xs sm:text-sm rounded-md"
+                            >
+                              {subject}
+                            </span>
+                          ))}
+                        </div>
+                      }
+                    />
                   ))}
                 </div>
               </div>

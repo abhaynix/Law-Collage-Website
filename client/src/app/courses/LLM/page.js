@@ -50,11 +50,11 @@ export default function LLMCourse() {
         <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-5" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
-            href="/courses"
+            href="/academics"
             className="inline-flex items-center text-blue-200 hover:text-white mb-8 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Courses
+            Back to Academics
           </Link>
 
           <div className="max-w-3xl">

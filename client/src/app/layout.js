@@ -5,6 +5,7 @@ import NextTopLoader from 'nextjs-toploader';
 import Script from 'next/script';
 import ScrollingAnnouncements from '@/components/ScrollingAnnouncements';
 import ComplaintWidget from '@/components/ComplaintWidget/ComplaintWidget';
+import MotionProvider from '@/components/Common/MotionProvider';
 
 export const metadata = {
   title: 'SSNLC - Shri Shivajirao Nagawade Law College',
@@ -69,7 +70,7 @@ export const metadata = {
 }
 
 export const viewport = {
-  themeColor: '#431d7a',
+  themeColor: '#002589',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -164,24 +165,25 @@ export default function RootLayout({ children }) {
           `}
         </Script>
       </head>
-      <body className="min-h-screen font-sans antialiased">
-        <div className="h-screen w-full fixed top-0 left-0 -z-50 bg-gradient-to-b from-white to-blue-100"></div>
-        <NextTopLoader
-          color="#431d7a"
-          initialPosition={0.08}
-          height={3}
-          crawl={true}
-          showSpinner={false}
-          easing="ease"
-          speed={200}
-        />
-        <Navbar />
-        <ScrollingAnnouncements />
-        <main className="min-h-screen overflow-x-hidden mt-2">
-          {children}
-        </main>
-        <Footer />
-        <ComplaintWidget />
+      <body className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased">
+        <MotionProvider>
+          <NextTopLoader
+            color="#ea1a14"
+            initialPosition={0.08}
+            height={3}
+            crawl={true}
+            showSpinner={false}
+            easing="cubic-bezier(0.23, 1, 0.32, 1)"
+            speed={200}
+          />
+          <Navbar />
+          <ScrollingAnnouncements />
+          <main className="min-h-screen overflow-x-clip">
+            {children}
+          </main>
+          <Footer />
+          <ComplaintWidget />
+        </MotionProvider>
 
         <Script id="service-worker" strategy="lazyOnload">
           {`

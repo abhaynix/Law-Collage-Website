@@ -1,13 +1,14 @@
 "use client";
-import { useEffect, useRef, useState } from 'react';
-import { MessageCircle, X, Loader2 } from 'lucide-react';
+
+import { useEffect, useRef, useState } from "react";
+import { MessageSquare, X, Loader2 } from "lucide-react";
 
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const ComplaintWidget = () => {
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -18,8 +19,15 @@ const ComplaintWidget = () => {
     const onMouseDown = (e) => {
       if (containerRef.current && !containerRef.current.contains(e.target)) setOpen(false);
     };
-    document.addEventListener('mousedown', onMouseDown);
-    return () => document.removeEventListener('mousedown', onMouseDown);
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onMouseDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onMouseDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
   }, [open]);
 
   const handleChange = (e) => {
@@ -30,10 +38,10 @@ const ComplaintWidget = () => {
 
   const validate = () => {
     const errs = {};
-    if (!form.name.trim()) errs.name = 'Name is required';
-    if (!form.email.trim()) errs.email = 'Email is required';
-    else if (!EMAIL_RE.test(form.email)) errs.email = 'Enter a valid email address';
-    if (!form.message.trim()) errs.message = 'Complaint is required';
+    if (!form.name.trim()) errs.name = "Name is required";
+    if (!form.email.trim()) errs.email = "Email is required";
+    else if (!EMAIL_RE.test(form.email)) errs.email = "Enter a valid email address";
+    if (!form.message.trim()) errs.message = "Message is required";
     return errs;
   };
 
@@ -46,57 +54,68 @@ const ComplaintWidget = () => {
     setLoading(true);
     setStatus(null);
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
           name: form.name,
           email: form.email,
           phone: form.phone,
           message: form.message,
-          subject: 'New Complaint - Law College Website',
+          subject: "New Grievance / Complaint - SSNLC Website",
         }),
       });
       const data = await res.json();
       if (data.success) {
-        setStatus('success');
-        setForm({ name: '', email: '', phone: '', message: '' });
-        setTimeout(() => setOpen(false), 2000);
+        setStatus("success");
+        setForm({ name: "", email: "", phone: "", message: "" });
+        setTimeout(() => setOpen(false), 1800);
       } else {
-        setStatus('error');
+        setStatus("error");
       }
     } catch {
-      setStatus('error');
+      setStatus("error");
     } finally {
       setLoading(false);
     }
   };
 
+  const inputClass =
+    "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-navy-700 focus:ring-2 focus:ring-navy-700/15 transition-colors duration-fast ease-ui-out";
+
   return (
-    <div ref={containerRef} className="fixed right-0 bottom-0 z-50 flex flex-col items-end gap-3 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pr-[calc(1rem+env(safe-area-inset-right))]">
+    <div
+      ref={containerRef}
+      className="fixed right-0 bottom-0 z-40 flex flex-col items-end gap-3 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pr-[calc(1rem+env(safe-area-inset-right))]"
+    >
       {open && (
-        <div className="flex w-[calc(100vw-2rem)] max-w-[360px] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl">
-          <div className="flex items-center justify-between bg-[#431d7a] px-4 py-3 text-white">
-            <span className="font-semibold">Report a Complaint</span>
+        <div
+          role="dialog"
+          aria-modal="false"
+          aria-label="Report a grievance or complaint"
+          className="t-modal-panel flex w-[calc(100vw-2rem)] max-w-[340px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl"
+        >
+          <div className="flex items-center justify-between bg-navy-900 px-4 py-3 text-white">
+            <span className="text-sm font-semibold">Report a Grievance</span>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close complaint panel"
-              className="rounded-full p-2 transition-colors hover:bg-white/20"
+              className="t-focus rounded-md p-1.5 transition-colors duration-fast ease-ui-out hover:bg-white/15"
             >
-              <X size={20} />
+              <X size={18} aria-hidden="true" />
             </button>
           </div>
           <form onSubmit={handleSubmit} noValidate className="flex max-h-[70vh] flex-col gap-3 overflow-y-auto p-4">
-            {status === 'success' && (
-              <p className="rounded-lg bg-green-50 px-3 py-2 text-sm text-green-700">
-                Complaint submitted successfully. Thank you!
+            {status === "success" && (
+              <p role="status" className="rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-sm text-emerald-800">
+                Submitted successfully. The college office will review it shortly.
               </p>
             )}
-            {status === 'error' && (
-              <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
-                Something went wrong. Please try again.
+            {status === "error" && (
+              <p role="alert" className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-800">
+                Unable to submit right now. Please try again or email snlawcollegeshrigonda@gmail.com.
               </p>
             )}
             <div>
@@ -106,7 +125,7 @@ const ComplaintWidget = () => {
                 value={form.name}
                 onChange={handleChange}
                 placeholder="Your Name *"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#431d7a]"
+                className={inputClass}
               />
               {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
             </div>
@@ -117,7 +136,7 @@ const ComplaintWidget = () => {
                 value={form.email}
                 onChange={handleChange}
                 placeholder="Your Email *"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#431d7a]"
+                className={inputClass}
               />
               {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
             </div>
@@ -128,7 +147,7 @@ const ComplaintWidget = () => {
                 value={form.phone}
                 onChange={handleChange}
                 placeholder="Phone (optional)"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#431d7a]"
+                className={inputClass}
               />
             </div>
             <div>
@@ -136,30 +155,31 @@ const ComplaintWidget = () => {
                 name="message"
                 value={form.message}
                 onChange={handleChange}
-                placeholder="Your Complaint / Message *"
+                placeholder="Your Grievance / Message *"
                 rows={4}
-                className="w-full resize-none rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#431d7a]"
+                className={`${inputClass} resize-none`}
               />
               {errors.message && <p className="mt-1 text-xs text-red-600">{errors.message}</p>}
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#431d7a] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#35175f] disabled:cursor-not-allowed disabled:opacity-60"
+              className="t-press t-focus flex w-full items-center justify-center gap-2 rounded-lg bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-800 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {loading && <Loader2 size={16} className="animate-spin" />}
-              {loading ? 'Submitting...' : 'Submit Complaint'}
+              {loading && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
+              {loading ? "Submitting..." : "Submit Grievance"}
             </button>
           </form>
         </div>
       )}
       <button
         type="button"
-        onClick={() => setOpen(!open)}
-        aria-label={open ? 'Close complaint panel' : 'Open complaint panel'}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#431d7a] text-white shadow-lg transition-transform hover:scale-110 sm:h-14 sm:w-14"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-label={open ? "Close grievance panel" : "Open grievance panel"}
+        aria-expanded={open}
+        className="t-press t-focus flex h-12 w-12 items-center justify-center rounded-full bg-navy-900 text-white shadow-lg border border-navy-800 hover:bg-navy-800 sm:h-13 sm:w-13"
       >
-        {open ? <X size={26} /> : <MessageCircle size={26} />}
+        {open ? <X size={22} aria-hidden="true" /> : <MessageSquare size={22} aria-hidden="true" />}
       </button>
     </div>
   );
