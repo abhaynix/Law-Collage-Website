@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Send, CheckCircle2 } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 
 const COURSES = ["LLB", "LLM", "Diploma in Cyber Law"];
 const CATEGORIES = [
@@ -18,9 +18,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^(\+91[\s-]?)?[6-9]\d{9}$/;
 
 const inputClass =
-  "w-full rounded-xl border border-gray-200 px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition";
+  "w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-navy-700 focus:ring-2 focus:ring-navy-700/15 transition-colors duration-fast ease-ui-out";
 
-const labelClass = "block text-sm font-medium text-gray-700 mb-1.5";
+const labelClass = "block text-sm font-medium text-slate-800 mb-1.5";
 
 export default function AdmissionEnquiryForm() {
   const [formData, setFormData] = useState({
@@ -119,39 +119,54 @@ export default function AdmissionEnquiryForm() {
 
   if (status === "success") {
     return (
-      <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-white/20">
-        <div className="text-center py-10">
-          <CheckCircle2
-            className="w-16 h-16 text-emerald-500 mx-auto mb-4"
-            aria-hidden="true"
-          />
-          <h2 className="text-xl font-bold text-gray-900 mb-2">
-            Enquiry Sent Successfully
-          </h2>
-          <p className="text-gray-600 max-w-md mx-auto">
-            Thank you, {formData.name}. We have received your enquiry for the{" "}
-            {formData.course} programme and will get back to you shortly.
-          </p>
-        </div>
+      <div className="t-modal-panel bg-white rounded-xl border border-slate-200 p-8 sm:p-10 text-center">
+        <CheckCircle2
+          className="w-12 h-12 text-emerald-600 mx-auto mb-4"
+          aria-hidden="true"
+        />
+        <h2 className="text-xl font-bold font-serif text-navy-950 mb-2">
+          Enquiry Sent Successfully
+        </h2>
+        <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+          Thank you, <strong className="text-navy-950">{formData.name}</strong>. Our admissions team has received your enquiry for the{" "}
+          <strong className="text-navy-950">{formData.course}</strong> programme and will contact you shortly.
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            setFormData({
+              name: "",
+              email: "",
+              phone: "",
+              category: "",
+              cetScore: "",
+              course: "",
+              sendCopy: false,
+            });
+            setStatus("idle");
+          }}
+          className="t-press t-focus mt-6 inline-flex items-center justify-center rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 px-4 py-2 text-sm font-semibold text-navy-900"
+        >
+          Send another enquiry
+        </button>
       </div>
     );
   }
 
   return (
-    <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-white/20">
-      <h2 className="text-xl font-bold text-gray-900 mb-1">
-        Admission Enquiry
+    <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-8">
+      <h2 className="text-xl font-bold font-serif text-navy-950 mb-1">
+        Send an Enquiry
       </h2>
-      <p className="text-gray-600 text-base mb-6">
-        Please fill in your details below and we&rsquo;ll get back to you
-        shortly.
+      <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+        Fill in your details below and the college office will respond with admission guidance.
       </p>
 
       <form onSubmit={handleSubmit} noValidate>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="min-w-0">
             <label htmlFor="ae-name" className={labelClass}>
-              Name <span className="text-red-500">*</span>
+              Full Name <span className="text-red-600">*</span>
             </label>
             <input
               type="text"
@@ -162,16 +177,17 @@ export default function AdmissionEnquiryForm() {
               placeholder="Your full name"
               minLength={2}
               required
+              aria-invalid={Boolean(errors.name)}
               className={inputClass}
             />
             {errors.name && (
-              <p className="mt-1 text-sm text-red-600">{errors.name}</p>
+              <p className="mt-1 text-xs text-red-700">{errors.name}</p>
             )}
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label htmlFor="ae-email" className={labelClass}>
-              Email <span className="text-red-500">*</span>
+              Email Address <span className="text-red-600">*</span>
             </label>
             <input
               type="email"
@@ -181,16 +197,17 @@ export default function AdmissionEnquiryForm() {
               onChange={handleChange}
               placeholder="you@example.com"
               required
+              aria-invalid={Boolean(errors.email)}
               className={inputClass}
             />
             {errors.email && (
-              <p className="mt-1 text-sm text-red-600">{errors.email}</p>
+              <p className="mt-1 text-xs text-red-700">{errors.email}</p>
             )}
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label htmlFor="ae-phone" className={labelClass}>
-              Mobile Number <span className="text-red-500">*</span>
+              Mobile Number <span className="text-red-600">*</span>
             </label>
             <input
               type="tel"
@@ -200,16 +217,17 @@ export default function AdmissionEnquiryForm() {
               onChange={handleChange}
               placeholder="10-digit mobile number"
               required
+              aria-invalid={Boolean(errors.phone)}
               className={inputClass}
             />
             {errors.phone && (
-              <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
+              <p className="mt-1 text-xs text-red-700">{errors.phone}</p>
             )}
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label htmlFor="ae-category" className={labelClass}>
-              Category (optional)
+              Category <span className="text-slate-400 font-normal">(optional)</span>
             </label>
             <select
               id="ae-category"
@@ -226,13 +244,13 @@ export default function AdmissionEnquiryForm() {
               ))}
             </select>
             {errors.category && (
-              <p className="mt-1 text-sm text-red-600">{errors.category}</p>
+              <p className="mt-1 text-xs text-red-700">{errors.category}</p>
             )}
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label htmlFor="ae-course" className={labelClass}>
-              Course <span className="text-red-500">*</span>
+              Programme <span className="text-red-600">*</span>
             </label>
             <select
               id="ae-course"
@@ -240,9 +258,10 @@ export default function AdmissionEnquiryForm() {
               value={formData.course}
               onChange={handleChange}
               required
+              aria-invalid={Boolean(errors.course)}
               className={inputClass}
             >
-              <option value="">Select course</option>
+              <option value="">Select programme</option>
               {COURSES.map((c) => (
                 <option key={c} value={c}>
                   {c}
@@ -250,14 +269,17 @@ export default function AdmissionEnquiryForm() {
               ))}
             </select>
             {errors.course && (
-              <p className="mt-1 text-sm text-red-600">{errors.course}</p>
+              <p className="mt-1 text-xs text-red-700">{errors.course}</p>
             )}
           </div>
 
-          {formData.course === "LLB" && (
-            <div>
+          <div
+            data-open={formData.course === "LLB" ? "true" : "false"}
+            className="t-accordion-panel min-w-0"
+          >
+            <div className="t-accordion-inner">
               <label htmlFor="ae-cet" className={labelClass}>
-                CET Score (optional)
+                MH-CET Law Score <span className="text-slate-400 font-normal">(optional)</span>
               </label>
               <input
                 type="number"
@@ -271,37 +293,41 @@ export default function AdmissionEnquiryForm() {
                 className={inputClass}
               />
               {errors.cetScore && (
-                <p className="mt-1 text-sm text-red-600">{errors.cetScore}</p>
+                <p className="mt-1 text-xs text-red-700">{errors.cetScore}</p>
               )}
             </div>
-          )}
+          </div>
         </div>
 
-        <label className="flex items-center gap-2 mt-4 text-sm text-gray-600 cursor-pointer select-none">
+        <label className="flex items-center gap-2.5 mt-5 text-sm text-slate-600 cursor-pointer select-none">
           <input
             type="checkbox"
             name="sendCopy"
             checked={formData.sendCopy}
             onChange={handleChange}
-            className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+            className="w-4 h-4 rounded border-slate-300 text-navy-900 focus:ring-navy-700"
           />
           Send a copy of this enquiry to my email
         </label>
 
         {submitError && (
-          <p className="mt-4 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg p-3">
-            {submitError}
-          </p>
+          <div
+            role="alert"
+            className="t-shake mt-4 flex items-center gap-2 text-sm text-red-800 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5"
+          >
+            <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{submitError}</span>
+          </div>
         )}
 
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="mt-6 w-full inline-flex items-center justify-center gap-2 bg-gradient-to-br from-blue-500 to-blue-700 text-white font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 transition-all duration-300"
+          className="t-press t-focus mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold px-6 py-3 rounded-lg disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {status === "submitting" ? (
             <>
-              <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+              <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
               Sending...
             </>
           ) : (
