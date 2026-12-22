@@ -1,8 +1,10 @@
 "use client";
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import AnimatedElement from "@/components/Common/Animation/AnimatedElement";
 
 const leaders = [
   {
@@ -11,7 +13,7 @@ const leaders = [
     title: "Founder (Late)",
     image: "https://ik.imagekit.io/sk67opnzi/images/founder/bapu.jpg",
     description:
-      "A visionary statesman, former Member of the Legislative Assembly (MLA), and President of the Maharashtra State Cooperative Sugar Association who recognized the importance of education in rural development.",
+      "A visionary statesman, former Member of the Legislative Assembly (MLA), and President of the Maharashtra State Cooperative Sugar Association who championed rural education.",
     link: "/academics/leadership/founder",
   },
   {
@@ -36,58 +38,55 @@ const leaders = [
 
 export default function LeadershipCards() {
   return (
-    <div className="max-w-7xl mx-auto mb-16 px-4">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        className="text-center mb-12"
-      >
-        <h2 className="text-4xl font-bold text-blue-900 mb-4">Our Leadership</h2>
-        <p className="text-lg text-gray-700 max-w-3xl mx-auto">
-          Visionary leaders guiding Shri Shivajirao Nagawade Law College towards
-          excellence.
-        </p>
-      </motion.div>
-      <div className="grid md:grid-cols-3 gap-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <AnimatedElement>
+        <div className="max-w-2xl mb-10">
+          <h2 className="text-2xl sm:text-3xl font-bold font-serif text-navy-950 tracking-tight">
+            Our Leadership
+          </h2>
+          <p className="mt-2 text-slate-600 text-[15px] sm:text-base">
+            Guiding Tuljabhavani Seva Pratishthan&apos;s Shri Shivajirao Nagawade Law College.
+          </p>
+        </div>
+      </AnimatedElement>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {leaders.map((leader, index) => (
-          <motion.div
-            key={leader.id}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 + index * 0.2 }}
-            className="flex flex-col h-full bg-white rounded-2xl border border-blue-100 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden items-center p-8"
-          >
-            <div className="flex flex-col items-center w-full flex-1">
-              <div className="relative w-36 h-36 mb-4 flex items-center justify-center">
-                <div className="absolute w-full h-full rounded-full ring-4 ring-blue-300 bg-white"></div>
-                <Image
-                  src={leader.image}
-                  alt={leader.name}
-                  fill
-                  sizes="144px"
-                  style={{ objectFit: 'cover', objectPosition: 'top ' }}
-                  className="rounded-full z-10 object-cover"
-                />
+          <AnimatedElement key={leader.id} delay={index * 40}>
+            <article className="h-full bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-4 mb-5">
+                  <div className="relative w-20 h-20 shrink-0 rounded-full overflow-hidden border border-slate-300 bg-white">
+                    <Image
+                      src={leader.image}
+                      alt={leader.name}
+                      fill
+                      sizes="80px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-base sm:text-lg font-bold text-navy-950 leading-snug break-words">
+                      {leader.name}
+                    </h3>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-brass-700 mt-1">
+                      {leader.title}
+                    </p>
+                  </div>
+                </div>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {leader.description}
+                </p>
               </div>
-              <h3 className="text-xl font-bold text-blue-900 text-center mb-1 mt-2">
-                {leader.name}
-              </h3>
-              <p className="text-blue-600 font-medium text-center mb-3">
-                {leader.title}
-              </p>
-              <p className="text-gray-600 text-sm text-center mb-6">
-                {leader.description}
-              </p>
-              <div className="flex-grow" />
               <Link
                 href={leader.link}
-                className="block text-center w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-300 shadow mt-4"
+                className="t-press t-focus mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800 hover:text-navy-950 w-fit"
               >
-                Read More
+                <span>Read profile</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
-            </div>
-          </motion.div>
+            </article>
+          </AnimatedElement>
         ))}
       </div>
     </div>
