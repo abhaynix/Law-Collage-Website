@@ -183,7 +183,7 @@ export default function RootLayout({ children }) {
         <LanguageProvider>
         <MotionProvider>
           <NextTopLoader
-            color="#ea1a14"
+            color="var(--color-crimson-600)"
             initialPosition={0.08}
             height={3}
             crawl={true}

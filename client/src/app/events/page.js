@@ -305,7 +305,7 @@ export default function EventsPage() {
             </p>
             <button 
               onClick={refreshAllThumbnails}
-              className="bg-[#233876] text-white py-2 px-4 rounded-md hover:bg-[#1a2a5a] transition-colors text-sm"
+              className="bg-navy-900 text-white py-2 px-4 rounded-md hover:bg-navy-950 transition-colors text-sm"
             >
               Refresh Images
             </button>

@@ -1,6 +1,6 @@
 .committees-container {
     padding: 4rem 2rem;
-    background-color: #f8f9fa;
+    background-color: var(--color-surface-muted);
 }
 
 .committees-header {
@@ -10,14 +10,14 @@
 
 .committees-header h1 {
     font-size: 2.5rem;
-    color: #1a237e;
+    color: var(--color-navy-900);
     margin-bottom: 1rem;
     font-weight: 600;
 }
 
 .committees-header p {
     font-size: 1.1rem;
-    color: #666;
+    color: var(--color-ink-muted);
     max-width: 800px;
     margin: 0 auto;
 }
@@ -48,14 +48,14 @@
 }
 
 .committee-card h3 {
-    color: #1a237e;
+    color: var(--color-navy-900);
     font-size: 1.3rem;
     margin-bottom: 1rem;
     font-weight: 600;
 }
 
 .committee-card p {
-    color: #666;
+    color: var(--color-ink-muted);
     line-height: 1.6;
     font-size: 0.95rem;
     margin-bottom: 1.5rem;
@@ -67,7 +67,7 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    background-color: #1a237e;
+    background-color: var(--color-navy-900);
     color: white;
     border-radius: 5px;
     text-decoration: none;
@@ -78,7 +78,7 @@
 }
 
 .learn-more-btn:hover {
-    background-color: #283593;
+    background-color: var(--color-navy-800);
     transform: translateX(5px);
 }
 

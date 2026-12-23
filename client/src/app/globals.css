@@ -3,29 +3,62 @@
 @tailwind utilities;
 
 :root {
-  /* Official SSNLC Logo Palette (#002589 Shield Blue & #ea1a14 Laurel Red) */
-  --color-navy-950: #001858;
-  --color-navy-900: #002589;
-  --color-navy-800: #0a35a3;
-  --color-navy-700: #1a47bd;
-  --color-crimson-800: #990f0b;
-  --color-crimson-700: #b9120d;
-  --color-crimson-600: #ea1a14;
-  --color-crimson-500: #ef3b36;
-  --color-crimson-200: #fecaca;
-  --color-crimson-100: #fee2e2;
-  --color-crimson-50: #fef2f2;
-  --color-brass-700: #b9120d;
-  --color-brass-600: #ea1a14;
-  --color-brass-500: #ef3b36;
-  --color-gold-600: #b8943e;
-  --color-gold-500: #c49a3a;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f8fafc;
-  --color-surface-subtle: #f1f5f9;
-  --color-border: #e2e8f0;
-  --color-ink: #0f172a;
-  --color-ink-muted: #475569;
+  /* SSNLC palette. The --rgb-* channels let Tailwind opacity modifiers work. */
+  --rgb-navy-950: 0 24 88;
+  --color-navy-950: rgb(var(--rgb-navy-950)); /* #001858 */
+  --rgb-navy-900: 0 37 137;
+  --color-navy-900: rgb(var(--rgb-navy-900)); /* #002589 */
+  --rgb-navy-800: 10 53 163;
+  --color-navy-800: rgb(var(--rgb-navy-800)); /* #0a35a3 */
+  --rgb-navy-700: 26 71 189;
+  --color-navy-700: rgb(var(--rgb-navy-700)); /* #1a47bd */
+  --rgb-navy-600: 45 91 209;
+  --color-navy-600: rgb(var(--rgb-navy-600)); /* #2d5bd1 */
+  --rgb-navy-100: 224 231 255;
+  --color-navy-100: rgb(var(--rgb-navy-100)); /* #e0e7ff */
+  --rgb-navy-50: 238 242 255;
+  --color-navy-50: rgb(var(--rgb-navy-50)); /* #eef2ff */
+  --rgb-gold-700: 143 111 40;
+  --color-gold-700: rgb(var(--rgb-gold-700)); /* #8f6f28 */
+  --rgb-gold-600: 184 148 62;
+  --color-gold-600: rgb(var(--rgb-gold-600)); /* #b8943e */
+  --rgb-gold-500: 196 154 58;
+  --color-gold-500: rgb(var(--rgb-gold-500)); /* #c49a3a */
+  --rgb-gold-50: 251 247 236;
+  --color-gold-50: rgb(var(--rgb-gold-50)); /* #fbf7ec */
+  --rgb-crimson-800: 153 15 11;
+  --color-crimson-800: rgb(var(--rgb-crimson-800)); /* #990f0b */
+  --rgb-crimson-700: 185 18 13;
+  --color-crimson-700: rgb(var(--rgb-crimson-700)); /* #b9120d */
+  --rgb-crimson-600: 234 26 20;
+  --color-crimson-600: rgb(var(--rgb-crimson-600)); /* #ea1a14 */
+  --rgb-crimson-500: 239 59 54;
+  --color-crimson-500: rgb(var(--rgb-crimson-500)); /* #ef3b36 */
+  --rgb-crimson-400: 248 113 113;
+  --color-crimson-400: rgb(var(--rgb-crimson-400)); /* #f87171 */
+  --rgb-crimson-300: 252 165 165;
+  --color-crimson-300: rgb(var(--rgb-crimson-300)); /* #fca5a5 */
+  --rgb-crimson-200: 254 202 202;
+  --color-crimson-200: rgb(var(--rgb-crimson-200)); /* #fecaca */
+  --rgb-crimson-100: 254 226 226;
+  --color-crimson-100: rgb(var(--rgb-crimson-100)); /* #fee2e2 */
+  --rgb-crimson-50: 254 242 242;
+  --color-crimson-50: rgb(var(--rgb-crimson-50)); /* #fef2f2 */
+  --rgb-surface: 255 255 255;
+  --color-surface: rgb(var(--rgb-surface)); /* #ffffff */
+  --rgb-surface-muted: 248 250 252;
+  --color-surface-muted: rgb(var(--rgb-surface-muted)); /* #f8fafc */
+  --rgb-surface-subtle: 241 245 249;
+  --color-surface-subtle: rgb(var(--rgb-surface-subtle)); /* #f1f5f9 */
+  --rgb-border: 226 232 240;
+  --color-border: rgb(var(--rgb-border)); /* #e2e8f0 */
+  --rgb-ink: 30 41 59;
+  --color-ink: rgb(var(--rgb-ink)); /* #1e293b */
+  --rgb-ink-muted: 71 85 105;
+  --color-ink-muted: rgb(var(--rgb-ink-muted)); /* #475569 */
+  --color-brass-700: var(--color-crimson-700);
+  --color-brass-600: var(--color-crimson-600);
+  --color-brass-500: var(--color-crimson-500);
 
   /* Motion Tokens (Emil baseline + transitions.dev scale) */
   --duration-stagger: 40ms;
@@ -145,9 +178,9 @@ body {
 .t-skeleton {
   background: linear-gradient(
     90deg,
-    #e2e8f0 0%,
-    #f1f5f9 45%,
-    #e2e8f0 100%
+    var(--color-border) 0%,
+    var(--color-surface-subtle) 45%,
+    var(--color-border) 100%
   );
   background-size: 200% 100%;
   animation: t-shimmer 1.5s linear infinite;
@@ -313,7 +346,7 @@ header .t-accordion-panel[data-open="true"] {
 }
 
 ::-webkit-scrollbar-track {
-  background-color: #f1f5f9;
+  background-color: var(--color-surface-subtle);
 }
 
 ::-webkit-scrollbar-thumb {
