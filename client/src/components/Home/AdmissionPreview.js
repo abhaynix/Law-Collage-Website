@@ -195,11 +195,11 @@ export default function AdmissionPreview() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                   {PROGRAM_SUMMARY.map((prog) => (
                     <div
-                      key={t(prog.name)}
+                      key={prog.name}
                       className="border border-slate-200 rounded-lg p-5 flex flex-col justify-between bg-slate-50/50"
                     >
                       <div>
-                        <h3 className="font-bold text-navy-950 text-lg">{prog.name}</h3>
+                        <h3 className="font-bold text-navy-950 text-lg">{t(prog.name)}</h3>
                         <p className="text-xs font-semibold text-brass-700 mt-1">{t(prog.intake)}</p>
                         <p className="text-sm text-slate-600 leading-relaxed mt-3">{t(prog.eligibility)}</p>
                       </div>
