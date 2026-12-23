@@ -25,7 +25,6 @@ export const NAV_LINKS = [
       { title: "nav.committees", path: "/academics/resources/committes" },
       { title: "nav.syllabus", path: "/academics/departments/syllabus" },
       { title: "nav.fees", path: "/academics/fees" },
-      { title: "nav.links", path: "/important-links" },
     ],
   },
   { title: "nav.faculty", path: "/faculty" },
@@ -39,6 +38,7 @@ export const NAV_LINKS = [
   },
   { title: "nav.notices", path: "/notice-board" },
   { title: "nav.events", path: "/events" },
+  { title: "nav.useful", path: "/important-links" },
   { title: "nav.contact", path: "/contact" },
 ];
 
