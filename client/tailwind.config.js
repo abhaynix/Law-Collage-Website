@@ -9,14 +9,22 @@ module.exports = {
   ],
   theme: {
     extend: {
-      animation: {
-        'ripple': 'ripple 0.6s linear forwards',
+      fontFamily: {
+        sans: ['var(--font-body)'],
+        serif: ['var(--font-display)'],
       },
-      keyframes: {
-        ripple: {
-          '0%': { transform: 'scale(0)', opacity: '0.5' },
-          '100%': { transform: 'scale(1)', opacity: '0' },
-        }
+      // Every UI transition stays under 300ms, including legacy duration-500/700 classes
+      transitionDuration: {
+        DEFAULT: '180ms',
+        300: '220ms',
+        500: '260ms',
+        700: '260ms',
+        1000: '260ms',
+      },
+      transitionTimingFunction: {
+        DEFAULT: 'cubic-bezier(0.23, 1, 0.32, 1)',
+        linear: 'cubic-bezier(0.23, 1, 0.32, 1)',
+        'in-out': 'cubic-bezier(0.77, 0, 0.175, 1)',
       },
     },
   },

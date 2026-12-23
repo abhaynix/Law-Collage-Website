@@ -2,10 +2,117 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --ink: #0b1f44;
+  --ink-2: #16305f;
+  --ink-muted: #4a5568;
+  --paper: #ffffff;
+  --wash: #f6f7f9;
+  --rule: #dde2ea;
+  --accent: #8a5a14;
+  --accent-wash: #faf4e8;
+  --danger: #a4262c;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --t-press: 150ms;
+  --t-exit: 160ms;
+  --t-enter: 240ms;
+
+  --font-display: Georgia, 'Cambria', 'Noto Serif', 'Noto Serif Devanagari', serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Devanagari', sans-serif;
+}
+
+@layer base {
+  body { color: var(--ink); background: var(--paper); font-family: var(--font-body); }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  /* Long names, emails and Devanagari strings must wrap, never widen the page */
+  h1, h2, h3, h4, p, li, td, th, dd, dt, a, figcaption { overflow-wrap: anywhere; }
+  img, video, iframe { max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-14 sm:py-20; }
+  .section-title { @apply text-2xl font-bold sm:text-3xl; color: var(--ink); }
+  .lede { @apply mt-3 max-w-2xl text-base leading-7; color: var(--ink-muted); }
+  .card { @apply min-w-0 rounded-lg border bg-white; border-color: var(--rule); }
+  .card-link { transition: border-color var(--t-exit) var(--ease-out), box-shadow var(--t-exit) var(--ease-out); }
+  .card-link:hover, .card-link:focus-within { border-color: var(--ink-2); box-shadow: 0 6px 20px -12px rgb(11 31 68 / 0.35); }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 py-2.5 text-center text-sm font-semibold; transition: background-color var(--t-exit) var(--ease-out), color var(--t-exit) var(--ease-out), transform var(--t-press) var(--ease-out); }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { @apply cursor-not-allowed opacity-60; }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-primary:hover { background: var(--ink-2); }
+  .btn-secondary { @apply border bg-white; border-color: var(--rule); color: var(--ink); }
+  .btn-secondary:hover { background: var(--wash); }
+  .chip { @apply min-h-[40px] rounded-full border px-4 py-2 text-sm font-medium; border-color: var(--rule); color: var(--ink); background: #fff; transition: background-color var(--t-exit) var(--ease-out), color var(--t-exit) var(--ease-out); }
+  .chip[aria-pressed='true'], .chip[aria-selected='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .field { @apply w-full min-w-0 rounded-md border bg-white px-3.5 py-2.5 text-base; border-color: #8b95a7; color: var(--ink); }
+  .field[aria-invalid='true'] { border-color: var(--danger); }
+  .eyebrow-rule { border-top: 3px solid var(--accent); width: 3rem; margin-bottom: 1rem; }
+}
+
+/* Border beam: one highlight travelling round the edge of a primary or pinned item */
+@property --beam-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.beam { position: relative; }
+.beam::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--beam-angle), transparent 0 80%, #d9a441 90%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: beam 4s linear infinite;
+}
+@keyframes beam { to { --beam-angle: 360deg; } }
+
+/* Skeletons */
+.skeleton { border-radius: 6px; background: #e6e9ef; animation: skeleton-pulse 1.4s var(--ease-in-out) infinite; }
+@keyframes skeleton-pulse { 50% { opacity: 0.55; } }
+
+/* Content that replaces a skeleton, or swaps between filters */
+.fade-in { animation: fade-in var(--t-enter) var(--ease-out) both; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* Expand / collapse without measuring height */
+.disclosure { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--t-exit) var(--ease-out), visibility var(--t-exit); }
+.disclosure > div { overflow: hidden; min-height: 0; }
+.disclosure[data-open='true'] { grid-template-rows: 1fr; visibility: visible; transition-duration: var(--t-enter); }
+
+/* Native dialog: modal, lightbox and drawer. Slower in, faster out. */
+dialog.ui-dialog { margin: auto; padding: 0; border: 0; background: transparent; max-width: calc(100vw - 2rem); max-height: calc(100dvh - 2rem); overflow: visible; color: var(--ink); }
+dialog.ui-dialog::backdrop { background: rgb(8 18 40 / 0.6); }
+dialog.ui-dialog[open] { animation: dialog-in var(--t-enter) var(--ease-out); }
+dialog.ui-dialog[open]::backdrop { animation: backdrop-in var(--t-enter) var(--ease-out); }
+dialog.ui-dialog[data-closing] { animation: dialog-out var(--t-exit) var(--ease-out) forwards; }
+dialog.ui-dialog[data-closing]::backdrop { animation: backdrop-in var(--t-exit) var(--ease-out) reverse forwards; }
+dialog.ui-drawer { margin: 0 0 0 auto; max-width: none; max-height: none; height: 100dvh; width: min(20rem, 88vw); }
+dialog.ui-drawer[open] { animation: drawer-in var(--t-enter) var(--ease-drawer); }
+dialog.ui-drawer[data-closing] { animation: drawer-out var(--t-exit) var(--ease-drawer) forwards; }
+@keyframes dialog-in { from { opacity: 0; transform: scale(0.96); } }
+@keyframes dialog-out { to { opacity: 0; transform: scale(0.98); } }
+@keyframes drawer-in { from { transform: translateX(100%); } }
+@keyframes drawer-out { to { transform: translateX(100%); } }
+@keyframes backdrop-in { from { opacity: 0; } }
+html:has(dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .beam::after { animation: none; background: #d9a441; }
 }
 
 /* Font fallback for Inter */
@@ -53,116 +160,22 @@
   size-adjust: 110%;
 }
 
-/* Header hide on scroll for mobile */
-.hide-on-scroll {
-  transform: translateY(-100%);
-}
+/* Primary navigation */
+.nav-item { position: relative; display: flex; align-items: center; gap: 0.35rem; padding: 0.8rem 0.7rem; font-size: 0.875rem; font-weight: 500; color: #fff; }
+.nav-item::after { content: ''; position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0.35rem; height: 2px; background: #d9a441; transform: scaleX(0); transition: transform var(--t-exit) var(--ease-out); }
+.nav-item:hover::after, .nav-item[data-active='true']::after { transform: scaleX(1); }
+.nav-item:focus-visible, .nav-item + .nav-menu a:focus-visible { outline-offset: -3px; }
+.nav-menu { position: absolute; left: 0; top: 100%; z-index: 50; width: 13rem; padding: 0.35rem 0; background: #fff; color: var(--ink); border: 1px solid var(--rule); border-radius: 0 0 8px 8px; box-shadow: 0 12px 28px -14px rgb(11 31 68 / 0.45); opacity: 0; visibility: hidden; transform: translateY(-4px) scale(0.98); transform-origin: top left; transition: opacity var(--t-exit) var(--ease-out), transform var(--t-exit) var(--ease-out), visibility var(--t-exit); }
+.nav-menu[data-open='true'] { opacity: 1; visibility: visible; transform: none; transition-duration: var(--t-enter); }
+.mobile-item { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 1rem; text-align: left; font-weight: 600; }
+.mobile-item[aria-current='page'] { box-shadow: inset 3px 0 0 var(--accent); background: var(--accent-wash); }
 
-/* Mobile navigation improvements */
-@media (max-width: 768px) {
-  #navbar-links {
-    padding-bottom: 20px;
-    background-color: rgba(255, 255, 255, 0.98);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-  
-  #navbar-links button {
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-    font-weight: 500;
-    color: #172554 !important; /* Strong blue-950 */
-    opacity: 1 !important;
-    text-shadow: none !important;
-  }
-  
-  #navbar-links li {
-    margin-bottom: 8px;
-  }
-  
-  /* Compact header on mobile */
-  #navbar-container {
-    font-size: 0.9rem;
-  }
-  
-  #navbar-container .container {
-    padding-top: 0;
-    padding-bottom: 0;
-  }
-
-  /* Improve dropdown menu on mobile */
-  #navbar-links .dropdown-menu {
-    background-color: rgba(249, 250, 251, 0.95);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  }
-
-  /* Improve hamburger menu button */
-  #navicon {
-    width: 32px;
-    height: 32px;
-    padding: 6px;
-  }
-
-  #navicon span {
-    height: 2px;
-    background: #1e40af;
-  }
-}
-
-/* ============================= */
-/* Scrollbar css */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 4px;
-}
-
-::-webkit-scrollbar-track {
-  background-color: antiquewhite;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-blue-950;
-}
-
-::-webkit-scrollbar-thumb :hover {
-  background-color: blanchedalmond;
-}
-
-
-/* ============================= */
-/* scroll Animation css */
-
-.scroll-watcher {
-  height: 4px;
-  position: fixed;
-  top: 0;
-  z-index: 1000;
-  /* background-color: #000944; */
-  @apply bg-blue-950;
-  width: 100%;
-  scale: 0 1;
-  transform-origin: left;
-  animation: scroll-watcher linear;
-  animation-timeline: scroll(Y);
-}
-
-@keyframes scroll-watcher {
-  to {
-    scale: 1 1;
-  }
-}
-
-/* Loader fade-in-out animation */
-@keyframes fadeInOut {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-.animate-fade-in-out {
-  animation: fadeInOut 0.5s;
+/* Committee pages: wrap long emails and names instead of widening the page */
+.committee-detail-page, .committees-page { overflow-wrap: anywhere; }
+.committee-detail-page :is(.desktop-view) { overflow-x: auto; }
+@media (max-width: 640px) {
+  .committee-detail-page { padding: 1rem !important; }
+  .committee-detail-page .committee-header { padding: 1.25rem !important; margin-bottom: 1.25rem !important; }
+  .committee-detail-page .committee-header h1 { font-size: 1.6rem !important; }
+  .committee-detail-page .committee-content section { padding: 1rem !important; }
 }

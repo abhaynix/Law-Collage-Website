@@ -1,6 +1,7 @@
 import "./globals.css";
 import Footer from "@/components/Common/Footer/Footer";
 import Navbar from "@/components/Common/NavBar/NavBar";
+import MotionProvider from '@/components/MotionProvider';
 import NextTopLoader from 'nextjs-toploader';
 import Script from 'next/script';
 import ScrollingAnnouncements from '@/components/ScrollingAnnouncements';
@@ -69,7 +70,7 @@ export const metadata = {
 }
 
 export const viewport = {
-  themeColor: '#431d7a',
+  themeColor: '#0b1f44',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -165,9 +166,9 @@ export default function RootLayout({ children }) {
         </Script>
       </head>
       <body className="min-h-screen font-sans antialiased">
-        <div className="h-screen w-full fixed top-0 left-0 -z-50 bg-gradient-to-b from-white to-blue-100"></div>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
         <NextTopLoader
-          color="#431d7a"
+          color="#8a5a14"
           initialPosition={0.08}
           height={3}
           crawl={true}
@@ -177,8 +178,8 @@ export default function RootLayout({ children }) {
         />
         <Navbar />
         <ScrollingAnnouncements />
-        <main className="min-h-screen overflow-x-hidden mt-2">
-          {children}
+        <main id="main" className="min-h-screen overflow-x-clip">
+          <MotionProvider>{children}</MotionProvider>
         </main>
         <Footer />
         <ComplaintWidget />
