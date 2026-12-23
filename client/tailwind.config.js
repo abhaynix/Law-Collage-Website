@@ -32,6 +32,10 @@ module.exports = {
           100: '#fee2e2',
           50: '#fef2f2',
         },
+        gold: {
+          600: "var(--color-gold-600)",
+          500: "var(--color-gold-500)",
+        },
         // Mapped to logo crimson for backwards compatibility across components
         brass: {
           700: '#b9120d',

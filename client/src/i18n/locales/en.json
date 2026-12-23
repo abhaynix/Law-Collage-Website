@@ -263,5 +263,20 @@
   "cat.VJNT": "VJNT",
   "cat.EWS": "EWS",
   "cat.Other": "Other",
-  "show.mootAlt": "SSNLC Moot Court Hall"
+  "show.mootAlt": "SSNLC Moot Court Hall",
+  "homeHero.line1": "Shaping Legal Minds,",
+  "homeHero.line2": "Advancing Justice",
+  "homeHero.institution": "Shri Shivajirao Nagawade Law College, Shrigonda",
+  "homeHero.tagline": "Pursue Excellence in Legal Education with our LL.B., LL.M. & Diploma Programs",
+  "homeHero.apply": "Apply for Admission",
+  "homeHero.explore": "Explore Programs",
+  "homeHero.imageAlt": "Students and staff in the college courtyard",
+  "highlight.moot.title": "Moot Court Hall",
+  "highlight.moot.text": "Practical courtroom & trial training",
+  "highlight.aid.title": "Legal Aid Clinic",
+  "highlight.aid.text": "Community outreach & legal awareness",
+  "highlight.library.title": "Rich Law Library",
+  "highlight.library.text": "Bare acts, reporters & research journals",
+  "highlight.faculty.title": "Expert Faculty",
+  "highlight.faculty.text": "Experienced scholars & practitioners"
 }
