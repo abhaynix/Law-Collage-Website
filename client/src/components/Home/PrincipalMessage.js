@@ -5,12 +5,12 @@ import { FaQuoteLeft, FaQuoteRight } from 'react-icons/fa';
 
 const PrincipalMessage = () => {
   return (
-    <section className="py-16 bg-gradient-to-b from-blue-50 to-white">
+    <section className="py-16 bg-[var(--wash)]">
       <div className="max-w-7xl mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.24 }}
           className="text-center mb-10"
         >
           <h2 className="text-4xl font-bold text-blue-900 mb-2">Principal's Message</h2>
@@ -19,7 +19,7 @@ const PrincipalMessage = () => {
 
         <div className="bg-white rounded-xl shadow-lg p-8 border border-blue-100 max-w-4xl mx-auto">
           <div className="flex justify-center mb-6">
-            <div className="w-16 h-16 rounded-full bg-gradient-to-r from-blue-700 to-blue-900 flex items-center justify-center text-white text-xl font-bold">
+            <div className="w-16 h-16 rounded-full bg-[var(--ink)] flex items-center justify-center text-white text-xl font-bold">
               AC
             </div>
           </div>

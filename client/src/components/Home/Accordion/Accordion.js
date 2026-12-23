@@ -14,12 +14,12 @@ export default function Accordion() {
         <div className='mb-10 px-4 max-w-4xl mx-auto'>
             <AnimatedElement>
                 <h1 className="mb-10 text-3xl font-extrabold text-gray-900 dark:text-white md:text-4xl lg:text-5xl text-center">
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r to-blue-700 from-blue-400"></span>
+                    <span className="text-transparent bg-clip-text bg-slate-100"></span>
                 </h1>
             </AnimatedElement>
-            <div className="space-y-4 transition-all duration-300 ease-in-out">
+            <div className="space-y-4 transition duration-300 ease-in-out">
                 {AccordionData.map((data) => (
-                    <div key={data.title} className="transform transition-all duration-300 ease-in-out hover:scale-[1.02]">
+                    <div key={data.title} className="transform transition duration-300 ease-in-out hover:scale-[1.02]">
                         <AccordionCard title={data.title} description={data.description} />
                     </div>
                 ))}

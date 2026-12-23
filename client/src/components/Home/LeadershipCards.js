@@ -40,7 +40,7 @@ export default function LeadershipCards() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
+        transition={{ duration: 0.24, delay: 0}}
         className="text-center mb-12"
       >
         <h2 className="text-4xl font-bold text-blue-900 mb-4">Our Leadership</h2>
@@ -55,8 +55,8 @@ export default function LeadershipCards() {
             key={leader.id}
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 + index * 0.2 }}
-            className="flex flex-col h-full bg-white rounded-2xl border border-blue-100 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden items-center p-8"
+            transition={{ duration: 0.24, delay: 0}}
+            className="flex flex-col h-full bg-white rounded-lg border border-blue-100 shadow-md hover:shadow-sm transition duration-300 overflow-hidden items-center p-8"
           >
             <div className="flex flex-col items-center w-full flex-1">
               <div className="relative w-36 h-36 mb-4 flex items-center justify-center">
