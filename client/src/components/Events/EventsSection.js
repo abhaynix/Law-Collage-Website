@@ -79,7 +79,7 @@ export default function EventsSection() {
     : events.filter(event => event.category === activeCategory);
 
   return (
-    <div className="bg-gradient-to-br from-blue-50 via-white to-blue-50 py-16">
+    <div className="bg-[var(--wash)] py-16">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -98,7 +98,7 @@ export default function EventsSection() {
               <button
                 key={category}
                 onClick={() => setActiveCategory(category)}
-                className={`px-6 py-2 rounded-lg text-sm font-medium transition-all duration-300
+                className={`px-6 py-2 rounded-lg text-sm font-medium transition duration-300
                   ${activeCategory === category 
                     ? 'bg-blue-600 text-white shadow-md' 
                     : 'text-gray-600 hover:text-blue-600'}`}
@@ -113,7 +113,7 @@ export default function EventsSection() {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2">
           {filteredEvents.map((event) => (
             <div key={event.id} className="group">
-              <div className="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+              <div className="bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-300 hover:shadow-md">
                 <div className="flex flex-col h-full">
                   {/* Image Container */}
                   <div className="relative h-48 w-full">

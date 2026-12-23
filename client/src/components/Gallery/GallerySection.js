@@ -41,7 +41,7 @@ export default function GallerySection() {
     : galleryImages.filter(img => img.category === activeCategory);
 
   return (
-    <div className="bg-gradient-to-br from-blue-50 via-white to-blue-50 py-16">
+    <div className="bg-[var(--wash)] py-16">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -60,7 +60,7 @@ export default function GallerySection() {
               <button
                 key={category}
                 onClick={() => setActiveCategory(category)}
-                className={`px-6 py-2 rounded-lg text-sm font-medium transition-all duration-300
+                className={`px-6 py-2 rounded-lg text-sm font-medium transition duration-300
                   ${activeCategory === category 
                     ? 'bg-blue-600 text-white shadow-md' 
                     : 'text-gray-600 hover:text-blue-600'}`}
@@ -85,7 +85,7 @@ export default function GallerySection() {
                   alt={image.alt}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover transform transition-transform duration-300 group-hover:scale-110"
+                  className="object-cover transform transition-transform duration-300 group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-blue-900 opacity-0 group-hover:opacity-30 transition-opacity duration-300"></div>
                 

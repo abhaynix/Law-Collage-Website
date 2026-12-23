@@ -1,72 +1,28 @@
-"use client"
-import React, { useState } from 'react';
-import OptimizedImage from '@/components/Common/OptimizedImage';
+"use client";
 
-const galleryImages = [
-  { src: 'https://ik.imagekit.io/sk67opnzi/images/photo1.jpg', alt: 'Gallery Image 1' },
-  { src: 'https://ik.imagekit.io/sk67opnzi/images/photo2.jpg', alt: 'Gallery Image 2' },
-  { src: 'https://ik.imagekit.io/sk67opnzi/images/photo3.jpg', alt: 'Gallery Image 3' },
-  { src: 'https://ik.imagekit.io/sk67opnzi/images/photo4.jpg', alt: 'Gallery Image 4' },
-  { src: 'https://ik.imagekit.io/sk67opnzi/images/photo5.jpg', alt: 'Gallery Image 5' }
-];
+import { useState } from "react";
+import PhotoGrid from "@/components/Gallery/PhotoGrid";
+import PageHeader from "@/components/ui/PageHeader";
+import { EmptyState } from "@/components/ui/States";
+import { GALLERY } from "@/data/gallery";
+
+const FILTERS = ["All", "Campus", "Facilities", "Events"];
 
 export default function GalleryPage() {
-  const [selectedImage, setSelectedImage] = useState(null);
+  const [filter, setFilter] = useState("All");
+  const images = GALLERY.filter((g) => filter === "All" || g.category === filter);
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto px-4 py-12">
-        <h1 className="text-4xl font-bold text-center mb-4 text-blue-900">Photo Gallery</h1>
-        <p className="text-center text-gray-600 mb-12">Explore our campus through these beautiful moments</p>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {galleryImages.map((image, index) => (
-            <div 
-              key={image.src} 
-              className="relative group overflow-hidden rounded-xl shadow-lg cursor-pointer transform transition-all duration-300 hover:scale-105"
-              onClick={() => setSelectedImage(image)}
-            >
-              <div className="aspect-w-4 aspect-h-3 relative h-0 min-h-[200px]">
-                <OptimizedImage
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-110"
-                  priority={index < 3}
-                />
-                <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300" />
-              </div>
-            </div>
+    <div className="min-h-screen">
+      <PageHeader title="Photo Gallery">Campus, facilities and student life.</PageHeader>
+      <div className="shell section">
+        <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Photo categories">
+          {FILTERS.map((f) => (
+            <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className="chip">{f}</button>
           ))}
         </div>
-
-        {/* Image Modal */}
-        {selectedImage && (
-          <div 
-            className="fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center p-4"
-            onClick={() => setSelectedImage(null)}
-          >
-            <div className="relative max-w-4xl w-full max-h-[90vh]">
-              <button 
-                className="absolute -top-12 right-0 text-white text-2xl hover:text-gray-300 w-10 h-10 flex items-center justify-center"
-                onClick={() => setSelectedImage(null)}
-              >
-                ×
-              </button>
-              <div className="relative aspect-w-16 aspect-h-9">
-                <OptimizedImage
-                  src={selectedImage.src}
-                  alt={selectedImage.alt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 80vw"
-                  className="object-contain"
-                />
-              </div>
-            </div>
-          </div>
-        )}
+        {images.length ? <PhotoGrid key={filter} images={images} /> : <EmptyState title="No photographs here yet">Choose another category.</EmptyState>}
       </div>
     </div>
   );
-} 
+}

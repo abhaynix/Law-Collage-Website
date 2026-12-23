@@ -101,7 +101,7 @@ export default function FacultyProfileLayout({ slug }) {
         {/* ── Profile card ─────────────────────────────────────────── */}
         <div className="bg-white rounded-xl shadow-md overflow-hidden">
           {/* Header */}
-          <div className="flex flex-col md:flex-row items-center gap-6 p-6 md:p-8 bg-gradient-to-br from-blue-900 to-blue-700 text-white">
+          <div className="flex flex-col md:flex-row items-center gap-6 p-6 md:p-8 bg-[var(--ink)] text-white">
             <div className="flex-shrink-0">
               <div className="relative w-40 h-40 rounded-xl overflow-hidden ring-4 ring-white/30 shadow-lg">
                 <Image
@@ -186,7 +186,7 @@ export default function FacultyProfileLayout({ slug }) {
                 <Link
                   key={other.slug}
                   href={`/faculty/staff/${other.slug}`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-blue-100 text-blue-700 text-sm font-medium hover:bg-blue-700 hover:text-white hover:border-blue-700 transition-all duration-200 shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-blue-100 text-blue-700 text-sm font-medium hover:bg-blue-700 hover:text-white hover:border-blue-700 transition duration-200 shadow-sm"
                 >
                   {other.shortName}
                 </Link>
