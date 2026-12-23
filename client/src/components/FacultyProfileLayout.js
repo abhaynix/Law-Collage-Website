@@ -161,7 +161,7 @@ export default function FacultyProfileLayout({ slug }) {
                       </span>
                     </th>
                     <td
-                      className={`px-6 py-4 align-top ${
+                      className={`px-6 py-4 align-top whitespace-pre-line ${
                         field.label === "Designation"
                           ? "text-blue-800 font-semibold"
                           : "text-gray-600"

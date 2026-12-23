@@ -129,9 +129,14 @@ function Footer() {
             <address className="not-italic text-sm text-slate-300 space-y-3">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-slate-400 mt-1 shrink-0" aria-hidden="true" />
-                <p className="leading-relaxed">
+                <a
+                  href="https://www.google.com/maps/place/SHRI.+SHIVAJIRAO+NAGAWADE+LAW+COLLEGE/@18.617426,74.7046267,21z/data=!4m12!1m5!3m4!2zMTjCsDM3JzAyLjYiTiA3NMKwNDInMTcuMSJF!8m2!3d18.61739!4d74.70476!3m5!1s0x3bc3430013fb6133:0x1e3583b91f87ce95!8m2!3d18.6173688!4d74.7047615!16s%2Fg%2F11xf3knvhs?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="t-focus leading-relaxed hover:text-white transition-colors duration-fast ease-ui-out"
+                >
                   {t("contact.address")}
-                </p>
+                </a>
               </div>
               <div className="flex items-start gap-2.5 min-w-0">
                 <Mail className="w-4 h-4 text-slate-400 mt-0.5 shrink-0" aria-hidden="true" />

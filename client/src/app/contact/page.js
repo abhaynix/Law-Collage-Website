@@ -56,10 +56,12 @@ export default function ContactPage() {
         closes: "17:00",
       },
     ],
+    hasMap:
+      "https://www.google.com/maps/place/SHRI.+SHIVAJIRAO+NAGAWADE+LAW+COLLEGE/@18.617426,74.7046267,21z/data=!4m12!1m5!3m4!2zMTjCsDM3JzAyLjYiTiA3NMKwNDInMTcuMSJF!8m2!3d18.61739!4d74.70476!3m5!1s0x3bc3430013fb6133:0x1e3583b91f87ce95!8m2!3d18.6173688!4d74.7047615!16s%2Fg%2F11xf3knvhs?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 18.61739,
-      longitude: 74.70476,
+      latitude: 18.6173688,
+      longitude: 74.7047615,
     },
   };
 
@@ -186,7 +188,7 @@ export default function ContactPage() {
                 Shrigonda, Ahilyanagar, Maharashtra 413701
               </address>
               <a
-                href="https://www.google.com/maps?q=18.61739,74.70476"
+                href="https://www.google.com/maps/place/SHRI.+SHIVAJIRAO+NAGAWADE+LAW+COLLEGE/@18.617426,74.7046267,21z/data=!4m12!1m5!3m4!2zMTjCsDM3JzAyLjYiTiA3NMKwNDInMTcuMSJF!8m2!3d18.61739!4d74.70476!3m5!1s0x3bc3430013fb6133:0x1e3583b91f87ce95!8m2!3d18.6173688!4d74.7047615!16s%2Fg%2F11xf3knvhs?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="t-press t-focus mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800 hover:text-navy-950 border border-slate-300 bg-slate-50 hover:bg-slate-100 px-3.5 py-2 rounded-lg"

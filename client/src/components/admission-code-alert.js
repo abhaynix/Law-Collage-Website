@@ -150,7 +150,7 @@ export default function AdmissionCodeAlert() {
                 href={CET_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="t-press t-focus w-full flex items-center justify-center gap-2 bg-brass-600 hover:bg-brass-700 text-white font-semibold text-sm py-3 rounded-lg"
+                className="t-press t-focus w-full flex items-center justify-center gap-2 bg-crimson-600 hover:bg-crimson-700 text-white font-semibold text-sm py-3 rounded-lg"
               >
                 {t("cap.portal")}
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />

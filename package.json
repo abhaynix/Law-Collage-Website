@@ -1,13 +1,15 @@
 {
   "dependencies": {
+    "@neon/config": "^1.18.2",
+    "@neon/env": "^2.1.31",
     "date-fns": "^4.1.0",
     "dotenv": "^17.4.2",
     "imagekit": "^6.0.0",
     "lucide-react": "^0.513.0"
   },
   "scripts": {
-    "server":"cd server && npm run dev",
-    "client":"cd client && npm run dev"
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev"
   },
   "devDependencies": {
     "stylelint": "^16.20.0",
