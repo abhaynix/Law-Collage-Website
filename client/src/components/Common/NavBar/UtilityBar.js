@@ -12,7 +12,7 @@ const focusRing =
 export default function UtilityBar() {
   const { t } = useLanguage();
   return (
-    <div className="w-full bg-navy-950 text-xs text-white">
+    <div className="w-full border-b-2 border-gold-500 bg-navy-950 text-xs text-white">
       <div className="mx-auto flex h-10 max-w-[1440px] items-center justify-center gap-2 px-2 sm:gap-4 sm:px-4 md:justify-between">
         <p className="hidden whitespace-nowrap md:block xl:hidden">
           {t("top.short")}
