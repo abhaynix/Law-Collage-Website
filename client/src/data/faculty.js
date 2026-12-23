@@ -12,7 +12,7 @@
 export const FACULTY = [
   {
     slug: "anjula-chowbe",
-    name: "Dr. Anjula Shrikrishna Chowbe",
+    name: "Dr. Chowbe A. S.",
     shortName: "Dr. Anjula Chowbe",
     role: "Principal",
     category: "teaching",
@@ -44,7 +44,7 @@ export const FACULTY = [
   },
   {
     slug: "fate-jagannath",
-    name: "Prof. Purushottam Jagannath Fate",
+    name: "Prof. Fate P. J.",
     shortName: "Prof. Fate Jagannath",
     role: "HOD & Assistant Professor",
     category: "teaching",
@@ -80,7 +80,7 @@ export const FACULTY = [
   },
   {
     slug: "DipaliJawale",
-    name: "Dr. Dipali V. Jawale (More)",
+    name: "Dr. Jawale D. V. (More)",
     shortName: "Dr. Dipali Jawale",
     role: "Assistant Professor",
     category: "teaching",
@@ -128,7 +128,7 @@ export const FACULTY = [
   },
   {
     slug: "RupaliGole",
-    name: "Adv. Rupali D. Gole",
+    name: "Adv. Gole R. D.",
     shortName: "Adv. Rupali Gole",
     role: "Assistant Professor",
     category: "teaching",
@@ -168,13 +168,65 @@ export const FACULTY = [
       },
     ],
   },
+  {
+    slug: "sandip-avachite",
+    name: "Prof. Avachite S. B.",
+    shortName: "Prof. Sandip Avachite",
+    role: "Assistant Professor (Librarian)",
+    category: "teaching",
+    image: "https://ik.imagekit.io/sk67opnzi/images/faculty/sandip-avachite.jpg",
+    specialization: "Master Library & Information Science",
+    fields: [
+      {
+        label: "Designation",
+        value: "Assistant Professor (Librarian)",
+        type: "designation",
+      },
+      {
+        label: "Additional Designation",
+        value:
+          "Head of NAAC Criteria 04 & 07; Asst. Program Officer (NSS); Member-Library Advisory, IQAC, Academic, Discipline, Grievance Redressal, Student Council & Anti-Ragging Committees",
+        type: "additional",
+      },
+      {
+        label: "Education",
+        value:
+          "SPPU-M-SET (M. Lib. & I. Sci., 2022), M. Lib. & I. Sci. (Bharati Vidyapeeth, 2014), B. Lib. & I. Sci. (Bharati Vidyapeeth, 2013), G.D.C. & A (2009), B.Com (SPPU, 2008), DTL, MSCIT",
+        type: "education",
+      },
+      {
+        label: "Specialization",
+        value: "Master Library & Information Science",
+        type: "specialization",
+      },
+      { label: "Industrial Experience", value: null, type: "industry" },
+      {
+        label: "Teaching Experience",
+        value:
+          "1. MIT-School of Government, Pune — Librarian (May 2014 – Oct 2018, 5 Years)\n2. D. G. W. P. College, Pargaon (4 Years); Shri Shivajirao Nagawade Law College, Shrigonda (from August 2026)",
+        type: "teaching",
+      },
+      {
+        label: "Contact",
+        value:
+          "sandipavachite@gmail.com | sandipavachite@yahoo.com | +91 94041-30500 / +91 94037-56700",
+        type: "contact",
+      },
+      {
+        label: "Area of Interest",
+        value:
+          "Library Acquisition, Classification (DDC, UDC, LCC), Cataloguing & Metadata (MARC21, RDA, Dublin Core), Circulation, Serial Control, OPAC / M-OPAC, Information Retrieval & Research Support, Digital Repositories (DSpace, EPrints), ILS Software (Koha, LIBSYS 10, SLIM, Auto Lib, MasterSoft ERP, vmedulife), Open Access & OER, Copyright & Legal Literacy. Member: National Library of India, NDLI, Indian Library Association. Books authored: SPPU SET II Paper of Library & Information Science; Reference Services for M. Lib. & Inf. Sci. (II Yr.)",
+        type: "interest",
+      },
+    ],
+  },
 
   /* ────────────────────────────────────────────────────────────────
      NON-TEACHING STAFF  (source: non-TEACHING_FACULTY.pdf, AY 2026-27)
      ──────────────────────────────────────────────────────────────── */
   {
     slug: "arpit-ransing",
-    name: "Mr. Arpit P. Ransing",
+    name: "Mr. Ransing A. P.",
     shortName: "Arpit Ransing",
     role: "Admin",
     category: "non-teaching",
@@ -194,7 +246,7 @@ export const FACULTY = [
   },
   {
     slug: "kshitij-shitole",
-    name: "Mr. Kshitij S. Shitole",
+    name: "Mr. Shitole K. S.",
     shortName: "Kshitij Shitole",
     role: "Admin",
     category: "non-teaching",
@@ -214,7 +266,7 @@ export const FACULTY = [
   },
   {
     slug: "ashwini-purane",
-    name: "Mrs. Ashwini B. Purane",
+    name: "Mrs. Purane A. B.",
     shortName: "Ashwini Purane",
     role: "Admin",
     category: "non-teaching",
@@ -234,7 +286,7 @@ export const FACULTY = [
   },
   {
     slug: "aditya-danave",
-    name: "Mr. Aditya S. Danave",
+    name: "Mr. Danave A. S.",
     shortName: "Aditya Danave",
     role: "Admin",
     category: "non-teaching",

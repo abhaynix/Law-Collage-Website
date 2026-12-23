@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import NavLinks from "./NavLinks";
 import Link from "next/link";
 import Image from "next/image";
+import { Phone } from "lucide-react";
 import HamburgerIcon from "./HamburgerIcon";
 import { usePathname } from "next/navigation";
 
@@ -79,50 +80,122 @@ export default function Navbar() {
       <header
         id="navbar-container"
         ref={headerRef}
-        className={`sticky top-0 z-50 w-full bg-white border-b border-slate-200 transition-transform duration-enter ease-ui-out motion-reduce:transition-none ${
+        className={`sticky top-0 z-50 w-full bg-white shadow-[0_2px_10px_rgba(11,44,107,0.08)] transition-transform duration-enter ease-ui-out motion-reduce:transition-none ${
           hideHeader ? "-translate-y-full" : "translate-y-0"
         }`}
         role="banner"
       >
-        {/* Institutional Masthead */}
-        <div className="bg-white py-2.5 md:py-3.5 px-3 sm:px-4">
-          <div className="container mx-auto max-w-7xl flex items-center justify-center relative min-w-0">
+        {/* Top Utility Bar */}
+        <div className="w-full bg-[#0B2C6B] border-b-2 border-[#C59B27] text-white">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 min-h-[38px] py-1.5 flex items-center justify-between gap-3">
+            {/* Left Accreditation Text */}
+            <p className="hidden lg:block text-[12px] text-white/90 leading-snug truncate">
+              Affiliated to Savitribai Phule Pune University
+              <span className="mx-2 text-white/40" aria-hidden="true">|</span>
+              Approved by Bar Council of India (BCI)
+              <span className="mx-2 text-white/40" aria-hidden="true">|</span>
+              Estd. 2024
+            </p>
+
+            {/* Right Utility Links */}
+            <div className="flex items-center justify-between lg:justify-end w-full lg:w-auto gap-2.5 sm:gap-3 text-[12px] whitespace-nowrap">
+              <a
+                href="tel:+919404449696"
+                className="inline-flex items-center gap-1.5 text-white/95 hover:text-white transition-colors duration-150 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+              >
+                <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>+91 94044 49696</span>
+              </a>
+
+              <span className="hidden sm:inline-block h-3.5 w-px bg-white/35" aria-hidden="true" />
+
+              <Link
+                href="/academics/Enquiry"
+                className="inline-flex items-center rounded-[5px] bg-[#C4162A] hover:bg-[#A31222] text-white font-semibold text-[11px] sm:text-[12px] px-2.5 py-1 leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 whitespace-nowrap"
+              >
+                Admissions Open 2025-26
+              </Link>
+
+              <span className="hidden sm:inline-block h-3.5 w-px bg-white/35" aria-hidden="true" />
+
+              <Link
+                href="/admin/login"
+                className="hidden sm:inline-flex items-center text-white/95 hover:text-white transition-colors duration-150 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+              >
+                Student Login
+              </Link>
+
+              <span className="hidden sm:inline-block h-3.5 w-px bg-white/35" aria-hidden="true" />
+
+              <Link
+                href="/contact"
+                className="hidden sm:inline-flex items-center text-white/95 hover:text-white transition-colors duration-150 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+              >
+                Contact Us
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Main Navigation Bar */}
+        <div className="bg-white">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 min-h-[76px] xl:min-h-[82px] py-2 flex items-center justify-between gap-4">
+            {/* Left Brand Lockup */}
             <Link
               href="/"
-              className="t-focus flex flex-col sm:flex-row items-center justify-center sm:space-x-4 group max-w-5xl mx-auto pr-11 sm:pr-0 min-w-0 rounded-lg"
-              aria-label="Shri Shivajirao Nagawade Law College home"
+              className="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2C6B] focus-visible:ring-offset-2"
+              aria-label="Shri Shivajirao Nagawade Law College, Shrigonda home"
             >
-              <div className="relative w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 shrink-0 rounded-full overflow-hidden transition-transform duration-enter ease-ui-out group-hover:scale-[1.03]">
+              <div className="relative w-11 h-11 sm:w-12 sm:h-12 xl:w-[54px] xl:h-[54px] shrink-0 overflow-hidden">
                 <Image
                   src="https://ik.imagekit.io/sk67opnzi/collegelogonew.png"
-                  alt="SSNLC Logo"
+                  alt="SSNLC Shield Logo"
                   fill
-                  className="object-contain rounded-full"
+                  className="object-contain"
                   priority={true}
-                  sizes="(max-width: 640px) 56px, (max-width: 768px) 64px, 80px"
+                  sizes="(max-width: 640px) 44px, (max-width: 1280px) 48px, 54px"
                   fetchPriority="high"
                 />
               </div>
-              <div className="flex flex-col text-center sm:text-left min-w-0 mt-1 sm:mt-0">
-                <p className="font-serif text-[11px] sm:text-xs md:text-sm text-slate-600 truncate">
-                  Tuljabhavani Seva Pratishthan (TSP&apos;s)
-                </p>
-                <p className="font-bold font-serif text-sm sm:text-base md:text-xl text-navy-900 tracking-tight leading-snug break-words">
-                  SHRI SHIVAJIRAO NAGAWADE LAW COLLEGE
-                </p>
-                <p className="font-serif text-[11px] sm:text-xs italic text-brass-700 font-medium">
-                  &ldquo;सर्वे समाजस्तम्भाः धर्माधारेण धृताः&rdquo;
-                </p>
-                <p className="hidden md:block text-xs text-slate-500 mt-0.5">
-                  Balaji Nagar, Mandavgaon Road, MH SH 55, Shrigonda, Ahilyanagar, Maharashtra 413701
-                </p>
+              <div className="flex flex-col text-left min-w-0">
+                <span className="text-[10.5px] sm:text-[11px] text-[#334155] leading-tight whitespace-nowrap">
+                  Tuljabhavani Seva Pratisthan&apos;s
+                </span>
+                <span className="text-[13px] sm:text-[15px] xl:text-[16px] font-bold uppercase text-[#0B2C6B] leading-[1.15] tracking-tight whitespace-nowrap">
+                  SHRI SHIVAJIRAO NAGAWADE
+                  <br />
+                  LAW COLLEGE, SHRIGONDA
+                </span>
+                <span className="text-[10.5px] sm:text-[11px] text-[#475569] leading-tight mt-0.5 whitespace-nowrap">
+                  Estd. 2024
+                </span>
               </div>
             </Link>
 
-            {/* Mobile menu toggle */}
+            {/* Desktop Primary Navigation (single non-wrapping row >= 1280px) */}
+            <nav
+              className="hidden xl:flex items-center min-w-0"
+              aria-label="Primary"
+            >
+              <ul className="flex flex-row items-center gap-0.5 2xl:gap-1.5">
+                <NavLinks setNavOpen={setNavOpen} />
+              </ul>
+            </nav>
+
+            {/* Far Right Primary CTA (Desktop) */}
+            <div className="hidden xl:flex items-center shrink-0">
+              <Link
+                href="/academics/Enquiry"
+                className="inline-flex items-center justify-center rounded-full bg-[#C4162A] hover:bg-[#A31222] text-white font-bold uppercase text-[13px] tracking-wide px-[22px] py-[10px] whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C4162A] focus-visible:ring-offset-2"
+              >
+                APPLY NOW
+              </Link>
+            </div>
+
+            {/* Mobile / Tablet Hamburger Toggle (< 1280px) */}
             <button
               type="button"
-              className="t-press t-focus md:hidden p-2.5 z-50 touch-manipulation absolute top-1/2 -translate-y-1/2 right-0 rounded-lg hover:bg-slate-100 active:bg-slate-200 min-w-[44px] min-h-[44px] flex items-center justify-center"
+              className="xl:hidden p-2.5 z-50 touch-manipulation rounded-lg hover:bg-slate-100 active:bg-slate-200 min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2C6B]"
               onClick={() => setNavOpen((prev) => !prev)}
               aria-expanded={navOpen}
               aria-controls="navbar-links"
@@ -134,40 +207,54 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Desktop Navigation Bar */}
-        <nav
-          className="hidden md:block bg-navy-950 border-t border-navy-900"
-          role="navigation"
-          aria-label="Primary navigation"
-        >
-          <div className="container mx-auto max-w-7xl px-4">
-            <ul className="flex flex-row items-center justify-center w-full gap-1 lg:gap-2">
-              <NavLinks setNavOpen={setNavOpen} />
-            </ul>
-          </div>
-        </nav>
-
-        {/* Mobile Drawer Navigation */}
+        {/* Mobile / Tablet Drawer Navigation (< 1280px) */}
         <nav
           id="navbar-links"
           data-open={navOpen ? "true" : "false"}
           aria-hidden={!navOpen}
-          className={`t-drawer md:hidden absolute left-0 right-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto shadow-lg z-50 ${
+          className={`t-drawer xl:hidden absolute left-0 right-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto bg-white border-t border-slate-200 shadow-lg z-50 ${
             navOpen ? "visible" : "invisible"
           }`}
-          role="navigation"
           aria-label="Mobile navigation"
         >
-          <ul className="flex flex-col w-full divide-y divide-slate-100 px-3 py-2 text-left">
-            <NavLinks setNavOpen={setNavOpen} />
-          </ul>
+          <div className="px-4 py-3 space-y-3">
+            <ul className="flex flex-col w-full divide-y divide-slate-100 text-left">
+              <NavLinks setNavOpen={setNavOpen} />
+            </ul>
+
+            <div className="pt-3 border-t border-slate-200 flex flex-col gap-2">
+              <div className="grid grid-cols-2 gap-2">
+                <Link
+                  href="/admin/login"
+                  onClick={() => setNavOpen(false)}
+                  className="flex items-center justify-center rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-medium text-[#1E293B] hover:bg-slate-50 hover:text-[#0B2C6B] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2C6B]"
+                >
+                  Student Login
+                </Link>
+                <Link
+                  href="/contact"
+                  onClick={() => setNavOpen(false)}
+                  className="flex items-center justify-center rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-medium text-[#1E293B] hover:bg-slate-50 hover:text-[#0B2C6B] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2C6B]"
+                >
+                  Contact Us
+                </Link>
+              </div>
+              <Link
+                href="/academics/Enquiry"
+                onClick={() => setNavOpen(false)}
+                className="w-full inline-flex items-center justify-center rounded-full bg-[#C4162A] hover:bg-[#A31222] text-white font-bold uppercase text-[13px] tracking-wide px-5 py-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C4162A] focus-visible:ring-offset-2"
+              >
+                APPLY NOW
+              </Link>
+            </div>
+          </div>
         </nav>
       </header>
 
       {/* Mobile Menu Backdrop */}
       {navOpen && (
         <div
-          className="t-modal-backdrop fixed inset-0 bg-slate-950/50 z-40 md:hidden"
+          className="t-modal-backdrop fixed inset-0 bg-slate-950/50 z-40 xl:hidden"
           onClick={() => setNavOpen(false)}
           aria-hidden="true"
         />

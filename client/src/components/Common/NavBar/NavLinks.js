@@ -94,22 +94,23 @@ function NavLinks({ setNavOpen }) {
       title: "Courses",
       links: [
         {
-          title: "Degree-LLM",
-          path: "/courses/LLM",
-        },
-        {
-          title: "Degree-LLB",
+          title: "LL.B. (3 Years)",
           path: "/courses/LLB",
         },
         {
-          title: "Diploma-CyberLaw",
+          title: "LL.M. (2 Years)",
+          path: "/courses/LLM",
+        },
+        {
+          title: "Diploma in Cyber Law",
           path: "/courses/CyberLaw",
         },
       ],
     },
     {
       isDropdown: true,
-      title: "Admission Enquiry",
+      title: "Admissions",
+      alignRight: true,
       links: [
         {
           title: "Admission Procedure",
@@ -122,7 +123,6 @@ function NavLinks({ setNavOpen }) {
         {
           title: "Admission Enquiry",
           path: "/academics/Enquiry",
-          //onClick: handleAdmissionClick
         },
       ],
     },
@@ -155,14 +155,19 @@ function NavLinks({ setNavOpen }) {
           {el.isDropdown ? (
             <Dropdown data={el} setNavOpen={setNavOpen} />
           ) : (
-            <li className="transition duration-300 ease-in-out">
-              <button
+            <li>
+              <Link
+                href={el.path}
                 onClick={handleLinkClick(el.path)}
                 aria-current={pathname === el.path ? "page" : undefined}
-                className={`font-medium px-3 py-3 md:py-2 block text-center md:text-left w-full focus:outline-none focus:ring-2 focus:ring-blue-400 ${pathname === el.path ? "text-blue-700 md:text-blue-200" : "text-blue-950 md:text-white hover:text-blue-600 md:hover:text-blue-200"}`}
+                className={`relative flex items-center text-[14px] xl:text-[13px] 2xl:text-[14px] font-medium px-3 xl:px-2 2xl:px-2.5 py-3 xl:py-2 min-h-[44px] xl:min-h-0 whitespace-nowrap rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2C6B] ${
+                  pathname === el.path
+                    ? "text-[#0B2C6B] font-semibold xl:after:content-[''] xl:after:absolute xl:after:left-2 xl:after:right-2 xl:after:bottom-0 xl:after:h-[2px] xl:after:bg-[#0B2C6B]"
+                    : "text-[#1E293B] hover:text-[#0B2C6B]"
+                }`}
               >
                 {el.title}
-              </button>
+              </Link>
             </li>
           )}
         </React.Fragment>

@@ -1,234 +1,154 @@
-"use client";
-import React, { useState, useEffect, useCallback } from "react";
-import Image from "next/image";
-import { FaGithub, FaInstagram, FaLinkedin, FaEnvelope } from "react-icons/fa";
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { Mail, ExternalLink, ArrowLeft } from "lucide-react";
+import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import DeveloperPhoto from "./DeveloperPhoto";
 
-const developers = [
+export const metadata = {
+  title: "Developer | Shri Shivajirao Nagawade Law College",
+  description:
+    "Meet the developer behind the Shri Shivajirao Nagawade Law College (SSNLC) website.",
+};
+
+const DEVELOPER = {
+  name: "Mr. Jadhav A. A.",
+  initials: "AJ",
+  role: "Full Stack Developer",
+  email: "abhayyy.dev@gmail.com",
+  github: "https://github.com/abhaynix",
+  linkedin: "https://www.linkedin.com/in/abhay-jadhav-56a623309/",
+  instagram: "https://www.instagram.com/dev.abhayyy/",
+  photo: "https://ik.imagekit.io/sk67opnzi/images/developers/abhay.jpg",
+  experience: "3 years",
+};
+
+const SOCIAL_LINKS = [
   {
-    name: "Tejas Chavan",
-    role: "Frontend Developer",
-    bio: "Passionate about creating beautiful and intuitive user interfaces.",
-    instagram: "https://www.instagram.com/mr_tej_s7/",
-    email: "tejas.chavan@example.com",
-    github: "https://github.com/tejasc123",
-    linkedin: "https://linkedin.com/in/tejasc123",
-    photo: "https://ik.imagekit.io/sk67opnzi/images/developers/tejas.png",
-    color: "from-blue-400 to-blue-600",
-    skills: ["React", "Tailwind", "Next.js"],
-    //experience: "2+ years",
+    key: "email",
+    label: "Email",
+    handle: DEVELOPER.email,
+    href: `mailto:${DEVELOPER.email}`,
+    icon: Mail,
+    external: false,
   },
   {
-    name: "Nikhil Nagawade",
-    role: "Backend Developer",
-    bio: "Specialized in building robust server-side applications.",
-    instagram: "https://www.instagram.com/nikhil_nagawade_2210/",
-    email: "nikhilnagawade34@gmail.com",
-    github: "https://github.com/Unlimited9696",
-    linkedin: "https://www.linkedin.com/in/nikhil-nagawade-471680366",
-    photo: "https://ik.imagekit.io/sk67opnzi/images/developers/nikhil.jpg",
-    color: "from-green-400 to-green-600",
-    skills: ["Node.js", "Express", "MongoDB"],
-    experience: "3+ years",
+    key: "github",
+    label: "GitHub",
+    handle: "github.com/abhaynix",
+    href: DEVELOPER.github,
+    icon: FaGithub,
+    external: true,
   },
   {
-    name: "Atharva Shitole",
-    role: "UI/UX Designer",
-    bio: "Creating intuitive and engaging user experiences.",
-    instagram: "https://www.instagram.com/_mr_atharva_96/",
-    email: "aatharvashitole0032@gmail.com",
-    github: "https://github.com/Atharva0032",
-    linkedin: "https://linkedin.com/in/atharva-shitole-6abb0b36a",
-    photo: "https://ik.imagekit.io/sk67opnzi/images/developers/atharva.jpg",
-    color: "from-purple-400 to-purple-600",
-    skills: ["Figma", "Illustrator", "Prototyping"],
-    experience: "2 years",
+    key: "linkedin",
+    label: "LinkedIn",
+    handle: "Mr. Jadhav A. A.",
+    href: DEVELOPER.linkedin,
+    icon: FaLinkedin,
+    external: true,
   },
   {
-    name: "Abhay Jadhav",
-    role: "Full Stack Developer",
-    bio: "Experienced in both frontend and backend technologies.",
-    instagram: "https://www.instagram.com/dev.abhayyy/",
-    email: "Jadhavabhay596@gmail.com",
-    github: "https://github.com/AbhiDevepl",
-    linkedin: "https://www.linkedin.com/in/abhay-jadhav-56a623309/",
-    photo: "https://ik.imagekit.io/sk67opnzi/images/developers/abhay.jpg",
-    color: "from-red-400 to-red-600",
-    skills: ["React", "Node.js", "SQL"],
-    experience: "3 years",
+    key: "instagram",
+    label: "Instagram",
+    handle: "@dev.abhayyy",
+    href: DEVELOPER.instagram,
+    icon: FaInstagram,
+    external: true,
   },
 ];
 
-export default function Developers() {
-  const [loading, setLoading] = useState(true);
-  const [imageErrors, setImageErrors] = useState({});
-  const [refreshCount, setRefreshCount] = useState(0);
-  const [imageKeys, setImageKeys] = useState({});
-  const [pageTitle, setPageTitle] = useState("Our Developer Team");
-
-  // Handle initial loading
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 800);
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Function to handle image errors
-  const handleImageError = (name) => {
-    setImageErrors((prev) => ({
-      ...prev,
-      [name]: true,
-    }));
-  };
-
-  // Function to refresh images periodically
-  const refreshImages = useCallback(() => {
-    // Only attempt refresh if there are errors
-    if (Object.keys(imageErrors).length > 0) {
-      // Generate new unique keys for images to force reload
-      const newKeys = {};
-      developers.forEach(dev => {
-        if (imageErrors[dev.name]) {
-          newKeys[dev.name] = Date.now() + Math.random();
-        }
-      });
-      
-      setImageKeys(prev => ({...prev, ...newKeys}));
-      setRefreshCount(prev => prev + 1);
-      
-      // Clear errors for the images we're trying to refresh
-      if (refreshCount < 5) { // Limit to 5 attempts
-        setImageErrors({});
-      }
-    }
-  }, [imageErrors, refreshCount]);
-
-  // Set up automatic refresh timer
-  useEffect(() => {
-    // Don't start refreshing until initial loading is complete
-    if (loading) return;
-    
-    // Try to refresh images every 10 seconds, but only up to 5 times
-    const refreshInterval = setInterval(() => {
-      if (refreshCount < 5) {
-        refreshImages();
-      } else {
-        clearInterval(refreshInterval);
-      }
-    }, 10000); // 10 seconds
-    
-    return () => clearInterval(refreshInterval);
-  }, [loading, refreshCount, refreshImages]);
-
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.3,
-      },
-    },
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-  };
-
+export default function DevelopersPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white py-16">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-12"
-        >
-          <h1 className="text-5xl font-bold text-blue-900 mb-4">{pageTitle}</h1>
-          <p className="text-gray-600 text-lg">Meet the creators behind this project</p>
-        </motion.div>
+    <div className="min-h-screen bg-slate-50">
+      {/* Institutional Header */}
+      <header className="bg-navy-950 text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-navy-900">
+        <div className="max-w-4xl mx-auto">
+          <h1 className="text-3xl sm:text-4xl font-bold font-serif tracking-tight">
+            Developer
+          </h1>
+          <p className="mt-2.5 text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Built and maintained for Shri Shivajirao Nagawade Law College, Shrigonda.
+          </p>
+        </div>
+      </header>
 
-        <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          {developers.map((dev) => (
-            <motion.div
-              key={dev.email}
-              variants={item}
-              whileHover={{ scale: 1.02 }}
-              className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300"
-            >
-              <div className={`bg-gradient-to-r ${dev.color} p-8 relative`}>
-                <div className="flex flex-col md:flex-row items-center gap-6">
-                  {loading ? (
-                    <div className="w-28 h-28 rounded-full bg-gray-200 animate-pulse"></div>
-                  ) : (
-                    <div className="relative w-28 h-28">
-                      <Image
-                        src={imageErrors[dev.name] 
-                          ? `/images/developers/placeholder.png?v=${imageKeys[dev.name] || ''}` 
-                          : `${dev.photo}?v=${imageKeys[dev.name] || ''}`}
-                        alt={dev.name}
-                        width={112}
-                        height={112}
-                        className="rounded-full border-4 border-white shadow-lg object-cover"
-                        onError={() => handleImageError(dev.name)}
-                        key={imageKeys[dev.name] || dev.photo}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-6">
+        {/* Profile Card */}
+        <article className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8">
+            <DeveloperPhoto
+              src={DEVELOPER.photo}
+              alt={DEVELOPER.name}
+              initials={DEVELOPER.initials}
+            />
+
+            <div className="flex-1 min-w-0">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h2 className="text-2xl sm:text-3xl font-bold font-serif text-navy-950 tracking-tight">
+                  {DEVELOPER.name}
+                </h2>
+                <span className="text-sm font-medium text-slate-600 tabular-nums">
+                  {DEVELOPER.experience} experience
+                </span>
+              </div>
+              <p className="mt-1 text-sm font-semibold text-navy-800">
+                {DEVELOPER.role}
+              </p>
+            </div>
+          </div>
+
+          {/* Contact & Links Row */}
+          <div className="border-t border-slate-200 bg-slate-50 px-6 sm:px-8 py-5">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
+              Connect
+            </h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {SOCIAL_LINKS.map(({ key, label, handle, href, icon: Icon, external }) => (
+                <li key={key}>
+                  <a
+                    href={href}
+                    {...(external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className="t-focus group flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white hover:border-navy-700/40 hover:bg-navy-50/40 px-3.5 py-2.5 transition-colors duration-fast ease-ui-out"
+                  >
+                    <span className="flex items-center gap-3 min-w-0">
+                      <Icon
+                        className="w-4 h-4 text-navy-800 shrink-0"
+                        aria-hidden="true"
                       />
-                    </div>
-                  )}
-                  <div className="text-white text-center md:text-left">
-                    <h3 className="text-2xl font-bold mb-1">{dev.name}</h3>
-                    <p className="text-lg opacity-90 font-medium">{dev.role}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-6">
-                <p className="text-gray-700 mb-4">{dev.bio}</p>
-
-                <div className="mb-4">
-                  <h4 className="font-semibold text-gray-800 mb-2">Skills:</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {dev.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="bg-blue-100 text-blue-800 text-xs font-medium px-3 py-1 rounded-full"
-                      >
-                        {skill}
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold text-navy-950 leading-tight">
+                          {label}
+                        </span>
+                        <span className="block text-xs text-slate-600 truncate mt-0.5">
+                          {handle}
+                        </span>
                       </span>
-                    ))}
-                  </div>
-                </div>
+                    </span>
+                    {external && (
+                      <ExternalLink
+                        className="w-3.5 h-3.5 text-slate-400 group-hover:text-navy-800 shrink-0 transition-colors duration-fast ease-ui-out"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
 
-                <div className="mb-4">
-                  <h4 className="font-semibold text-gray-800 mb-2">Experience:</h4>
-                  <p className="text-gray-600">{dev.experience}</p>
-                </div>
-
-                <div className="flex justify-center space-x-5 text-2xl mt-6">
-                  {dev.email && (
-                    <a href={`mailto:${dev.email}`} className="hover:text-red-500 transition transform hover:scale-110">
-                      <FaEnvelope />
-                    </a>
-                  )}
-                  {dev.github && (
-                    <a href={dev.github} target="_blank" rel="noopener noreferrer" className="hover:text-gray-800 transition transform hover:scale-110">
-                      <FaGithub />
-                    </a>
-                  )}
-                  {dev.instagram && (
-                    <a href={dev.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-pink-500 transition transform hover:scale-110">
-                      <FaInstagram />
-                    </a>
-                  )}
-                  {dev.linkedin && (
-                    <a href={dev.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition transform hover:scale-110">
-                      <FaLinkedin />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+        {/* Project Attribution & Back Link */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2 text-sm text-slate-600">
+          <p>Computer Dept. (SGP), Batch 2024–25</p>
+          <Link
+            href="/"
+            className="t-focus t-press inline-flex items-center gap-1.5 font-medium text-navy-800 hover:text-navy-950 w-fit rounded-md py-1"
+          >
+            <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Back to Home</span>
+          </Link>
+        </div>
       </div>
     </div>
   );

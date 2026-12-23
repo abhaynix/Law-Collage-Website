@@ -10,35 +10,57 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Official SSNLC Logo Blue (#002589)
+        // Primary Navy Blue (#0B3275)
         navy: {
-          950: '#001858',
-          900: '#002589',
-          800: '#0a35a3',
-          700: '#1a47bd',
-          600: '#2d5bd1',
-          100: '#e0e7ff',
-          50: '#eef2ff',
+          950: '#072252',
+          900: '#0B3275',
+          800: '#13418F',
+          700: '#1E52A8',
+          600: '#2D66C4',
+          100: '#DCE6F7',
+          50: '#EEF3FC',
         },
-        // Official SSNLC Logo Red (#ea1a14)
+        // Primary Crimson Red (#C91D1D)
         crimson: {
-          800: '#990f0b',
-          700: '#b9120d',
-          600: '#ea1a14',
-          500: '#ef3b36',
-          400: '#f87171',
-          300: '#fca5a5',
-          200: '#fecaca',
-          100: '#fee2e2',
-          50: '#fef2f2',
+          800: '#8F1212',
+          700: '#A81717',
+          600: '#C91D1D',
+          500: '#DC3535',
+          400: '#E86363',
+          300: '#F29B9B',
+          200: '#F9C5C5',
+          100: '#FCE4E4',
+          50: '#FEF3F3',
         },
-        // Mapped to logo crimson for backwards compatibility across components
+        // Accent Antique Gold (#C59B27) — 700 darkened for WCAG AA text on white
         brass: {
-          700: '#b9120d',
-          600: '#ea1a14',
-          500: '#ef3b36',
-          100: '#fee2e2',
-          50: '#fef2f2',
+          700: '#8A6914',
+          600: '#C59B27',
+          500: '#D4AE40',
+          400: '#E0C264',
+          300: '#EBD48B',
+          100: '#F8F0D6',
+          50: '#FCF8EC',
+        },
+        gold: {
+          700: '#8A6914',
+          600: '#C59B27',
+          500: '#D4AE40',
+          400: '#E0C264',
+          300: '#EBD48B',
+          100: '#F8F0D6',
+          50: '#FCF8EC',
+        },
+        // Light Surface Neutral (#F4F6F9) & White / Pure Surface (#FFFFFF)
+        surface: {
+          DEFAULT: '#FFFFFF',
+          muted: '#F4F6F9',
+          subtle: '#E8ECF2',
+        },
+        // Dark Text Neutral (#1A202C)
+        ink: {
+          DEFAULT: '#1A202C',
+          muted: '#4A5568',
         },
       },
       transitionTimingFunction: {

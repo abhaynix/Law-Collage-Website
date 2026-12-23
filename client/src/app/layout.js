@@ -70,7 +70,7 @@ export const metadata = {
 }
 
 export const viewport = {
-  themeColor: '#002589',
+  themeColor: '#0B3275',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -146,29 +146,16 @@ export default function RootLayout({ children }) {
         <link rel="apple-touch-icon" href="https://ik.imagekit.io/sk67opnzi/logo.jpeg" />
         <link rel="apple-touch-startup-image" href="/images/splash.png" />
 
-        <Script
+        <script
           id="structured-data"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: safeJsonLd(structuredData) }}
         />
-
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');
-          `}
-        </Script>
       </head>
-      <body className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased">
+      <body className="min-h-screen bg-surface-muted text-ink font-sans antialiased">
         <MotionProvider>
           <NextTopLoader
-            color="#ea1a14"
+            color="#C91D1D"
             initialPosition={0.08}
             height={3}
             crawl={true}
@@ -185,6 +172,18 @@ export default function RootLayout({ children }) {
           <ComplaintWidget />
         </MotionProvider>
 
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');
+          `}
+        </Script>
         <Script id="service-worker" strategy="lazyOnload">
           {`
             if ('serviceWorker' in navigator) {

@@ -65,12 +65,12 @@ function Dropdown({ data, setNavOpen }) {
       className="relative"
       ref={dropdownRef}
       onMouseEnter={() => {
-        if (typeof window !== "undefined" && window.innerWidth >= 768) {
+        if (typeof window !== "undefined" && window.innerWidth >= 1280) {
           setDropDownOpen(true);
         }
       }}
       onMouseLeave={() => {
-        if (typeof window !== "undefined" && window.innerWidth >= 768) {
+        if (typeof window !== "undefined" && window.innerWidth >= 1280) {
           setDropDownOpen(false);
         }
       }}
@@ -78,17 +78,17 @@ function Dropdown({ data, setNavOpen }) {
       <button
         type="button"
         onClick={handleDropdownToggle}
-        className={`t-press t-focus flex items-center justify-between w-full md:w-auto gap-1.5 text-sm font-medium px-3 py-3 md:py-2.5 min-h-[44px] md:min-h-0 whitespace-nowrap transition-colors duration-fast ease-ui-out ${
+        className={`relative flex items-center justify-between w-full xl:w-auto gap-1 text-[14px] xl:text-[13px] 2xl:text-[14px] font-medium px-3 xl:px-2 2xl:px-2.5 py-3 xl:py-2 min-h-[44px] xl:min-h-0 whitespace-nowrap rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2C6B] ${
           isActive
-            ? "text-navy-900 md:text-crimson-300"
-            : "text-navy-900 md:text-slate-100 hover:text-navy-700 md:hover:text-white"
+            ? "text-[#0B2C6B] font-semibold xl:after:content-[''] xl:after:absolute xl:after:left-2 xl:after:right-2 xl:after:bottom-0 xl:after:h-[2px] xl:after:bg-[#0B2C6B]"
+            : "text-[#1E293B] hover:text-[#0B2C6B]"
         }`}
         aria-expanded={dropDownOpen}
         aria-haspopup="menu"
       >
         <span>{data.title}</span>
         <ChevronDown
-          className={`w-4 h-4 shrink-0 transition-transform duration-fast ease-ui-out ${
+          className={`w-3.5 h-3.5 shrink-0 text-[#475569] transition-transform duration-150 ${
             dropDownOpen ? "rotate-180" : ""
           }`}
           aria-hidden="true"
@@ -99,16 +99,18 @@ function Dropdown({ data, setNavOpen }) {
       <div
         data-open={dropDownOpen ? "true" : "false"}
         role="menu"
-        className="t-dropdown hidden md:block absolute top-full left-0 pt-1 w-56 z-50"
+        className={`t-dropdown hidden xl:block absolute top-full pt-2 w-56 z-50 ${
+          data.alignRight ? "right-0 origin-top-right" : "left-0"
+        }`}
       >
-        <ul className="bg-white border border-slate-200 rounded-lg shadow-lg py-1.5 text-sm">
+        <ul className="bg-white border border-slate-200 border-t-2 border-t-[#C59B27] rounded-lg shadow-lg py-1.5 text-sm">
           {data.links.map((el) => (
             <li key={el.path || el.title} role="none">
               <button
                 type="button"
                 role="menuitem"
                 onClick={handleLinkClick(el.path, el.onClick)}
-                className="t-focus block w-full text-left px-4 py-2 text-slate-700 hover:bg-slate-50 hover:text-navy-900 font-medium transition-colors duration-fast ease-ui-out"
+                className="block w-full text-left px-4 py-2 text-[#1E293B] hover:bg-slate-50 hover:text-[#0B2C6B] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B2C6B]"
               >
                 {el.title}
               </button>
@@ -117,10 +119,10 @@ function Dropdown({ data, setNavOpen }) {
         </ul>
       </div>
 
-      {/* Mobile smooth accordion disclosure */}
+      {/* Mobile / Tablet smooth accordion disclosure */}
       <div
         data-open={dropDownOpen ? "true" : "false"}
-        className="t-accordion-panel md:hidden"
+        className="t-accordion-panel xl:hidden"
       >
         <div className="t-accordion-inner">
           <ul className="bg-slate-50 rounded-lg mb-2 py-1 px-2 space-y-0.5 text-sm">
