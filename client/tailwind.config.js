@@ -9,6 +9,11 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['var(--font-inter)', '"Noto Sans Devanagari"', 'Inter Fallback', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-playfair)', 'var(--font-noto-serif-devanagari)', '"Tiro Devanagari Marathi"', 'Georgia', 'serif'],
+        devanagari: ['"Noto Sans Devanagari"', 'var(--font-noto-serif-devanagari)', 'sans-serif'],
+      },
       colors: (() => {
         // Values live in src/app/globals.css.
         const token = (name) => `rgb(var(--rgb-${name}) / <alpha-value>)`;

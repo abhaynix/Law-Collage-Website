@@ -1,7 +1,6 @@
 import React from "react";
 import Hero from "@/components/Home/Hero";
 import HighlightStrip from "@/components/Home/HighlightStrip";
-import AdmissionCodeAlert from "@/components/admission-code-alert";
 import InstitutionalShowcase from "@/components/Home/InstitutionalShowcase";
 import AdmissionPreview from "@/components/Home/AdmissionPreview";
 import LeadershipCards from "@/components/Home/LeadershipCards";
@@ -15,9 +14,6 @@ const LazyReachUsForm = dynamic(() => import("@/components/ReachUs/ReachUsForm")
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-slate-50">
-      {/* CAP Round Choice Code Alert */}
-      <AdmissionCodeAlert />
-
       {/* Hero Section */}
       <Hero />
       <HighlightStrip />
