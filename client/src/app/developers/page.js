@@ -124,23 +124,23 @@ export default function Developers() {
     show: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.3,
+        staggerChildren: 0.03,
       },
     },
   };
 
   const item = {
     hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+    show: { opacity: 1, y: 0, transition: { duration: 0.24 } },
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white py-16">
+    <div className="min-h-screen bg-[var(--wash)] py-16">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.24 }}
           className="text-center mb-12"
         >
           <h1 className="text-5xl font-bold text-blue-900 mb-4">{pageTitle}</h1>
@@ -153,7 +153,7 @@ export default function Developers() {
               key={dev.email}
               variants={item}
               whileHover={{ scale: 1.02 }}
-              className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300"
+              className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-sm transition duration-300"
             >
               <div className={`bg-gradient-to-r ${dev.color} p-8 relative`}>
                 <div className="flex flex-col md:flex-row items-center gap-6">
@@ -205,22 +205,22 @@ export default function Developers() {
 
                 <div className="flex justify-center space-x-5 text-2xl mt-6">
                   {dev.email && (
-                    <a href={`mailto:${dev.email}`} className="hover:text-red-500 transition transform hover:scale-110">
+                    <a href={`mailto:${dev.email}`} className="hover:text-red-500 transition transform">
                       <FaEnvelope />
                     </a>
                   )}
                   {dev.github && (
-                    <a href={dev.github} target="_blank" rel="noopener noreferrer" className="hover:text-gray-800 transition transform hover:scale-110">
+                    <a href={dev.github} target="_blank" rel="noopener noreferrer" className="hover:text-gray-800 transition transform">
                       <FaGithub />
                     </a>
                   )}
                   {dev.instagram && (
-                    <a href={dev.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-pink-500 transition transform hover:scale-110">
+                    <a href={dev.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-pink-500 transition transform">
                       <FaInstagram />
                     </a>
                   )}
                   {dev.linkedin && (
-                    <a href={dev.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition transform hover:scale-110">
+                    <a href={dev.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition transform">
                       <FaLinkedin />
                     </a>
                   )}

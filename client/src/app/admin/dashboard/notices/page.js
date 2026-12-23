@@ -139,7 +139,7 @@ export default function ManageNoticesPage() {
         {error && <p role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
         {success && <p role="status" className="mb-4 rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-800">{success}</p>}
 
-        <form onSubmit={handleSubmit} className="mb-8 space-y-4 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:p-6">
+        <form onSubmit={handleSubmit} className="mb-8 space-y-4 rounded-lg border border-blue-100 bg-white p-5 shadow-sm sm:p-6">
           <h2 className="text-xl font-semibold text-blue-950">{editingId ? "Edit notice" : "Create a notice"}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block text-sm font-medium text-gray-700 sm:col-span-2">Title
@@ -169,7 +169,7 @@ export default function ManageNoticesPage() {
           </div>
         </form>
 
-        <section aria-labelledby="notice-list-heading" className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+        <section aria-labelledby="notice-list-heading" className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
           <h2 id="notice-list-heading" className="mb-4 text-xl font-semibold text-blue-950">Published notices</h2>
           {loading ? <p role="status" className="py-8 text-center text-gray-600">Loading notices…</p> : notices.length === 0 ? <p className="py-8 text-center text-gray-600">No notices have been published.</p> : (
             <ul className="divide-y divide-gray-100">

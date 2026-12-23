@@ -20,7 +20,7 @@ export default function DepartmentSection() {
   ];
 
   return (
-    <div className="bg-gradient-to-br from-blue-50 via-white to-blue-50 py-16">
+    <div className="bg-[var(--wash)] py-16">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -37,7 +37,7 @@ export default function DepartmentSection() {
           {departments.map((dept) => (
             <div key={dept.link} className="group">
               <Link href={dept.link}>
-                <div className="bg-white rounded-2xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+                <div className="bg-white rounded-lg shadow-lg overflow-hidden transform transition duration-300 hover:shadow-md">
                   <div className="flex flex-col md:flex-row">
                     {/* Image Section */}
                     <div className="md:w-1/3 relative h-64 md:h-auto">
