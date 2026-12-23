@@ -17,7 +17,7 @@ const DEVELOPER = {
   github: "https://github.com/abhaynix",
   linkedin: "https://www.linkedin.com/in/abhay-jadhav-56a623309/",
   instagram: "https://www.instagram.com/dev.abhayyy/",
-  photo: "https://ik.imagekit.io/sk67opnzi/images/developers/abhay.jpg",
+  photo: "https://ik.imagekit.io/sk67opnzi/images/developers/abhay.jpg?v=20261223",
   experience: "3 years",
 };
 
