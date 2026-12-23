@@ -6,6 +6,8 @@ import {
   ADMISSION_PROCEDURES,
   getProcedureBySlug,
 } from "@/data/admission-procedures";
+import PdfDocument from "@/components/ui/PdfDocument";
+import PageHeader from "@/components/ui/PageHeader";
 
 export default function AdmissionProcedure() {
   const searchParams = useSearchParams();
@@ -48,31 +50,24 @@ export default function AdmissionProcedure() {
   );
 
   return (
-    <div className="bg-gray-50 py-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Page Header */}
-        <div className="text-center mb-10">
-          <h1 className="text-3xl font-bold tracking-tight text-blue-900 sm:text-4xl">
-            Admission Procedure
-          </h1>
-          <div className="h-1 w-24 bg-blue-600 mx-auto my-4"></div>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Complete guide to the admission process at Shri Shivajirao Nagawade
-            Law College
-          </p>
-        </div>
-
+    <>
+      <PageHeader title="Admission procedure">
+        The admission process at Shri Shivajirao Nagawade Law College.
+      </PageHeader>
+      <div className="section">
+      <div className="shell">
         {/* Programme Tabs */}
         <div className="mb-8 border-b border-gray-200">
           <nav
             className="flex flex-wrap -mb-px gap-1"
+            role="tablist"
             aria-label="Programme selection"
           >
             {ADMISSION_PROCEDURES.map((proc) => (
               <button
                 key={proc.slug}
                 onClick={() => handleTabChange(proc)}
-                className={`px-5 py-3 text-sm font-semibold border-b-2 transition-all duration-200 rounded-t-lg
+                className={`px-5 py-3 text-sm font-semibold border-b-2 transition-colors rounded-t-lg
                   ${
                     activeProc.slug === proc.slug
                       ? "border-blue-600 text-blue-700 bg-blue-50"
@@ -90,7 +85,7 @@ export default function AdmissionProcedure() {
         {/* Content Container */}
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Sidebar Navigation */}
-          <aside className="lg:w-1/4 bg-white p-6 rounded-lg shadow-md h-fit lg:sticky lg:top-24">
+          <aside className="lg:w-1/4 bg-white p-6 rounded-lg shadow-md h-fit lg:sticky lg:top-20">
             <h3 className="text-xl font-bold text-gray-900 mb-4 border-b pb-2">
               Quick Navigation
             </h3>
@@ -106,23 +101,13 @@ export default function AdmissionProcedure() {
               ))}
             </nav>
 
-            {/* Download PDF Button - changes per programme */}
-            {activeProc.pdfPath && (
-              <a
-                href={activeProc.pdfPath}
-                download
-                className="mt-6 inline-block bg-blue-700 text-white text-center px-4 py-2 rounded-lg hover:bg-blue-800 transition w-full"
-              >
-                📄 {activeProc.pdfLabel}
-              </a>
-            )}
-            {!activeProc.pdfPath && (
-              <div className="mt-6 p-4 bg-gray-50 rounded-lg border border-gray-200 text-center">
-                <p className="text-sm text-gray-600">
-                  PDF not yet available for {activeProc.label}.
-                </p>
-              </div>
-            )}
+            <div className="mt-6">
+              {activeProc.pdfPath ? (
+                <PdfDocument key={activeProc.slug} href={activeProc.pdfPath} label={activeProc.pdfLabel} />
+              ) : (
+                <p className="text-sm text-slate-600">PDF not yet available for {activeProc.label}.</p>
+              )}
+            </div>
           </aside>
 
           {/* Main Content */}
@@ -233,6 +218,7 @@ export default function AdmissionProcedure() {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

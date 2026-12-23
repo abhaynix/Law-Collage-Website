@@ -4,9 +4,9 @@ import Image from 'next/image';
 
 export default function GoverningBody() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50">
+    <div className="min-h-screen bg-[var(--wash)]">
       {/* Hero Section */}
-      <div className="relative bg-gradient-to-r from-blue-600 to-blue-800 py-16">
+      <div className="relative bg-[var(--ink)] py-16">
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-blue-900 opacity-75"></div>
         </div>
@@ -55,7 +55,7 @@ export default function GoverningBody() {
           <h3 className="text-2xl font-bold text-blue-900 mb-6">GOVERNING COUNCIL OF SSNLC 2025–2026</h3>
           <div className="overflow-x-auto">
             <table className="min-w-full border-collapse bg-white rounded-lg overflow-hidden">
-              <thead className="bg-gradient-to-r from-blue-600 to-blue-700">
+              <thead className="bg-[var(--ink)]">
                 <tr>
                   <th className="px-6 py-4 text-left text-sm font-semibold text-white">Sr. No.</th>
                   <th className="px-6 py-4 text-left text-sm font-semibold text-white">Designation</th>

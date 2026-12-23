@@ -22,7 +22,7 @@ export default function PrincipalPage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.24 }}
           className="text-center mb-12"
         >
           <h1 className="text-4xl font-bold text-blue-900 mb-2">From the Principal's Desk</h1>

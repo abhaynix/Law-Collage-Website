@@ -46,7 +46,7 @@ const EqualOpportunity = () => {
                             </thead>
                             <tbody>
                                 {activeMembers.map((member) => (
-                                    <tr key={`-`}>
+                                    <tr key={member.sr ?? member.email ?? member.name}>
                                         <td data-label="Sr No.">{member.sr}</td>
                                         <td data-label="Member Name">{member.name}</td>
                                         <td data-label="Designation">{member.designation}</td>
@@ -59,7 +59,7 @@ const EqualOpportunity = () => {
                     <div className="mobile-view">
                         <div className="member-cards">
                             {activeMembers.map((member) => (
-                                <div className="member-card" key={`-`}>
+                                <div className="member-card" key={member.sr ?? member.email ?? member.name}>
                                     <div className="card-row">
                                         <div className="card-label">Sr No.</div>
                                         <div className="card-value">{member.sr}</div>
@@ -88,14 +88,13 @@ const EqualOpportunity = () => {
                     min-height: 100vh;
                     background-color: #f8f9fa;
                     padding: 2rem;
-                    font-family: Arial, sans-serif;
                 }
 
                 .committee-header {
                     text-align: center;
                     margin-bottom: 3rem;
                     padding: 2rem;
-                    background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+                    background: #0b1f44;
                     color: white;
                     border-radius: 10px;
                     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -105,7 +104,6 @@ const EqualOpportunity = () => {
                     font-size: 2.5rem;
                     margin: 0;
                     font-weight: 600;
-                    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
                 }
 
                 .committee-content {
@@ -121,7 +119,7 @@ const EqualOpportunity = () => {
                 }
 
                 .members h2 {
-                    color: #1a237e;
+                    color: #0b1f44;
                     margin-bottom: 1.5rem;
                     font-size: 1.8rem;
                     position: relative;
@@ -134,7 +132,7 @@ const EqualOpportunity = () => {
                     left: 0;
                     width: 50px;
                     height: 3px;
-                    background-color: #1a237e;
+                    background-color: #0b1f44;
                     border-radius: 2px;
                 }
 
@@ -156,7 +154,7 @@ const EqualOpportunity = () => {
                 }
 
                 .members-table th {
-                    background-color: #1a237e;
+                    background-color: #0b1f44;
                     color: white;
                     font-weight: 600;
                 }
@@ -210,7 +208,7 @@ const EqualOpportunity = () => {
                         padding-right: 1rem;
                         font-weight: bold;
                         text-align: left;
-                        color: #1a237e;
+                        color: #0b1f44;
                     }
                 }
             `}</style>

@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import Image from 'next/image';
+import SmartImage from '@/components/ui/SmartImage';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { FaQuoteLeft, FaQuoteRight } from 'react-icons/fa';
@@ -34,16 +34,16 @@ export default function Leadership() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
+    <div className="min-h-screen bg-[var(--wash)]">
       {/* Hero Section */}
       <div className="relative h-[40vh] md:h-[50vh] overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-900 to-blue-800 opacity-90"></div>
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-900 to-blue-800 opacity-20"></div>
+        <div className="absolute inset-0 bg-[var(--ink)] opacity-90"></div>
+        <div className="absolute inset-0 bg-[var(--ink)] opacity-20"></div>
         <div className="container mx-auto px-4 h-full flex flex-col justify-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.24 }}
             className="text-center"
           >
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
@@ -63,7 +63,7 @@ export default function Leadership() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.24, delay: 0}}
             className="text-center mb-16"
           >
             <h2 className="text-3xl font-bold text-blue-900 mb-6">Guiding the Path to Excellence</h2>
@@ -79,19 +79,19 @@ export default function Leadership() {
                 key={leader.id}
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 + (index * 0.2) }}
-                className="flex flex-col h-full bg-white rounded-2xl border border-blue-100 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden items-center p-8"
+                transition={{ duration: 0.24, delay: 0}}
+                className="flex flex-col h-full bg-white rounded-lg border border-blue-100 shadow-md hover:shadow-sm transition duration-300 overflow-hidden items-center p-8"
               >
                 <div className="flex flex-col items-center w-full flex-1">
                   <div className="relative w-36 h-36 mb-4 flex items-center justify-center">
                     <div className="absolute w-full h-full rounded-full ring-4 ring-blue-300 bg-white"></div>
-                    <Image
+                    <SmartImage
                       src={leader.image}
                       alt={leader.name}
                       fill
                       sizes="144px"
                       style={{ objectFit: 'cover', objectPosition: 'top' }}
-                      className="rounded-full z-10 object-cover"
+                      className="rounded-full z-10 object-cover object-top"
                     />
                   </div>
                   <h3 className="text-xl font-bold text-blue-900 text-center mb-1 mt-2">
@@ -119,13 +119,13 @@ export default function Leadership() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.0 }}
-            className="bg-gradient-to-r from-blue-600 to-blue-800 rounded-lg shadow-xl p-8 text-white mb-16"
+            transition={{ duration: 0.24, delay: 0}}
+            className="bg-[var(--ink)] rounded-lg shadow-sm p-8 text-white mb-16"
           >
             <div className="flex flex-col md:flex-row items-center gap-8">
               <div className="md:w-1/3">
                 <div className="relative h-64 w-64 mx-auto border-4 border-blue-300 shadow-lg">
-                  <Image
+                  <SmartImage
                     src="https://ik.imagekit.io/sk67opnzi/images/logo.png"
                     alt="SSNLC Logo"
                     fill
@@ -151,7 +151,7 @@ export default function Leadership() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.2 }}
+            transition={{ duration: 0.24, delay: 0}}
             className="mb-16"
           >
             <h2 className="text-3xl font-bold text-blue-900 mb-8 text-center">Principal's Message</h2>
@@ -159,7 +159,7 @@ export default function Leadership() {
             <div className="bg-white rounded-xl shadow-lg p-8 border border-blue-100">
               <div className="flex flex-col md:flex-row items-center md:items-start gap-8 mb-6">
                 <div className="relative w-40 h-48 shadow-lg border-4 border-blue-100">
-                  <Image
+                  <SmartImage
                     src="https://ik.imagekit.io/sk67opnzi/images/founder/cabin.jpg"
                     alt="Dr. Anjula S. Chowbe"
                     fill

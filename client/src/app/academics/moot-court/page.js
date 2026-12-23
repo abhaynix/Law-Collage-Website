@@ -12,19 +12,19 @@ export default function MootCourtPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[var(--wash)] py-12 px-4 sm:px-6 lg:px-8">
       {/* Hero Section */}
       <motion.div
   initial={{ opacity: 0 }}
   animate={{ opacity: 1 }}
-  transition={{ duration: 0.5 }}
-  className="relative z-10 px-4 py-3 sm:px-6 sm:py-5 md:py-6 text-center h-full flex flex-col justify-center backdrop-blur-sm rounded-2xl shadow-lg"
+  transition={{ duration: 0.24 }}
+  className="relative z-10 px-4 py-3 sm:px-6 sm:py-5 md:py-6 text-center h-full flex flex-col justify-center backdrop-blur-sm rounded-lg shadow-lg"
   style={{ backgroundColor: '#233763' }}
 >
   <motion.h1
     initial={{ y: -30, opacity: 0 }}
     animate={isLoaded ? { y: 0, opacity: 1 } : {}}
-    transition={{ delay: 0.2, duration: 0.8 }}
+    transition={{ delay: 0, duration: 0.24 }}
     className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-2"
   >
     ⚖️ Moot Court Society
@@ -33,7 +33,7 @@ export default function MootCourtPage() {
   <motion.div
     initial={{ y: 30, opacity: 0 }}
     animate={isLoaded ? { y: 0, opacity: 1 } : {}}
-    transition={{ delay: 0.4, duration: 0.8 }}
+    transition={{ delay: 0, duration: 0.24 }}
     className="text-sm sm:text-base md:text-lg text-blue-100 max-w-3xl mx-auto"
   >
     <p>
@@ -50,10 +50,10 @@ export default function MootCourtPage() {
           <motion.div
             initial={{ x: -50, opacity: 0 }}
             animate={isLoaded ? { x: 0, opacity: 1 } : {}}
-            transition={{ delay: 0.7, duration: 0.8 }}
+            transition={{ delay: 0, duration: 0.24 }}
             className="lg:col-span-2 space-y-8"
           >
-            <div className="bg-white rounded-2xl shadow-xl p-8">
+            <div className="bg-white rounded-lg shadow-sm p-8">
               <h2 className="text-3xl font-bold text-blue-900 mb-6 border-b border-blue-100 pb-3">About Our Moot Court Society</h2>
               <div className="space-y-4 text-gray-700">
                 <p>
@@ -72,7 +72,7 @@ export default function MootCourtPage() {
             </div>
 
             {/* Second Image */}
-            <div className="relative h-[600px] rounded-2xl overflow-hidden shadow-xl">
+            <div className="relative h-[600px] rounded-lg overflow-hidden shadow-sm">
               <OptimizedImage
                 src="https://ik.imagekit.io/sk67opnzi/images/moot-court/1.jpg"
                 alt="Students participating in moot court competition"
@@ -86,11 +86,11 @@ export default function MootCourtPage() {
           <motion.div
             initial={{ x: 50, opacity: 0 }}
             animate={isLoaded ? { x: 0, opacity: 1 } : {}}
-            transition={{ delay: 0.9, duration: 0.8 }}
+            transition={{ delay: 0, duration: 0.24 }}
             className="space-y-8"
           >
             {/* Key Features */}
-            <div className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl shadow-xl p-8 text-white">
+            <div className="bg-[var(--ink)] rounded-lg shadow-sm p-8 text-white">
               <h3 className="text-2xl font-bold mb-6">Key Features</h3>
               <ul className="space-y-4">
                 {[
@@ -115,7 +115,7 @@ export default function MootCourtPage() {
 
             
             {/* Contact */}
-            <div className="bg-gradient-to-br from-indigo-100 to-blue-100 rounded-2xl shadow-xl p-8">
+            <div className="bg-slate-100 rounded-lg shadow-sm p-8">
               <h3 className="text-2xl font-bold text-blue-900 mb-4">Join the Society</h3>
               <p className="text-gray-700 mb-6">Interested in joining our Moot Court Society? Contact the faculty coordinator for more information.</p>
               <a href="mailto:mootcourt@ssnlc.edu" className="block w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg text-center transition-colors duration-300">
@@ -129,8 +129,8 @@ export default function MootCourtPage() {
         <motion.div
           initial={{ y: 50, opacity: 0 }}
           animate={isLoaded ? { y: 0, opacity: 1 } : {}}
-          transition={{ delay: 1.1, duration: 0.8 }}
-          className="bg-white rounded-2xl shadow-xl p-8 mb-16"
+          transition={{ delay: 0, duration: 0.24 }}
+          className="bg-white rounded-lg shadow-sm p-8 mb-16"
         >
           <h2 className="text-3xl font-bold text-blue-900 mb-8 text-center">Student Experiences</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Disclosure from "@/components/ui/Disclosure";
 import {
   ArrowLeft,
   Scale,
@@ -114,22 +115,21 @@ export default function LLBCourse() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 text-white py-20 lg:py-32">
-        <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-5" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative bg-[var(--ink)] text-white py-10 sm:py-16">
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
-            href="/courses"
+            href="/"
             className="inline-flex items-center text-blue-200 hover:text-white mb-8 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Courses
+            Back to Home
           </Link>
 
           <div className="max-w-3xl">
             <span className="inline-block bg-blue-600/20 text-blue-100 text-sm font-medium px-3 py-1 rounded-full mb-4">
               Undergraduate Degree Program • Bar Council of India Approved
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 leading-tight">
               {course.title}
             </h1>
             <p className="text-xl text-blue-200 mb-8 leading-relaxed">
@@ -140,15 +140,15 @@ export default function LLBCourse() {
             </p>
 
             <div className="flex flex-wrap gap-4 text-sm text-blue-100">
-              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg backdrop-blur">
+              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg">
                 <GraduationCap className="w-4 h-4 mr-2" />
                 {course.duration}
               </span>
-              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg backdrop-blur">
+              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg">
                 <Award className="w-4 h-4 mr-2" />
                 {course.eligibility}
               </span>
-              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg backdrop-blur">
+              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg">
                 <Users className="w-4 h-4 mr-2" />
                 {course.intake}
               </span>
@@ -158,25 +158,19 @@ export default function LLBCourse() {
       </section>
 
       {/* Course Details */}
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="py-10 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Semesters & Highlights */}
             <div className="lg:col-span-2 space-y-8">
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6 flex items-center">
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 flex items-center">
                   <BookOpen className="w-8 h-8 text-blue-600 mr-3" />
                   Semester-wise Curriculum
                 </h2>
-                <div className="space-y-6">
+                <div className="space-y-3">
                   {course.semesters.map((sem, index) => (
-                    <div
-                      key={index}
-                      className="bg-gray-50 border border-gray-100 rounded-xl p-6 hover:border-blue-200 hover:shadow-md transition-all"
-                    >
-                      <h3 className="text-lg font-semibold text-gray-900 mb-4 text-blue-900">
-                        {sem.semester}
-                      </h3>
+                    <Disclosure key={index} defaultOpen={index === 0} summary={sem.semester}>
                       <div className="flex flex-wrap gap-2">
                         {sem.subjects.map((subject, si) => (
                           <span
@@ -187,14 +181,14 @@ export default function LLBCourse() {
                           </span>
                         ))}
                       </div>
-                    </div>
+                    </Disclosure>
                   ))}
                 </div>
               </div>
 
               {/* Program Highlights */}
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6 flex items-center">
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 flex items-center">
                   <Award className="w-8 h-8 text-blue-600 mr-3" />
                   Program Highlights
                 </h2>
@@ -217,7 +211,7 @@ export default function LLBCourse() {
             {/* Sidebar */}
             <div className="space-y-6">
               {/* Admission Card */}
-              <div className="bg-blue-950 rounded-2xl p-6 text-white sticky top-24">
+              <div className="bg-blue-950 rounded-lg p-6 text-white sticky top-24">
                 <h3 className="text-xl font-bold mb-4 flex items-center">
                   <GraduationCap className="w-5 h-5 mr-2" />
                   Admission Open 2024-25
@@ -252,7 +246,7 @@ export default function LLBCourse() {
               </div>
 
               {/* Career Prospects */}
-              <div className="bg-gray-50 rounded-2xl p-6">
+              <div className="bg-gray-50 rounded-lg p-6">
                 <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center">
                   <Briefcase className="w-5 h-5 text-blue-600 mr-2" />
                   Career Opportunities
@@ -268,7 +262,7 @@ export default function LLBCourse() {
               </div>
 
               {/* BCI Approved Badge */}
-              <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6">
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
                 <h3 className="text-lg font-bold text-blue-900 mb-2 flex items-center">
                   <Shield className="w-5 h-5 mr-2" />
                   Bar Council of India Approved
@@ -285,7 +279,7 @@ export default function LLBCourse() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-blue-950 text-white py-16 lg:py-24">
+      <section className="bg-blue-950 text-white py-10 sm:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold mb-6">
             Start Your Legal Career with SSNLC

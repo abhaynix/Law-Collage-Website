@@ -53,7 +53,7 @@ const IQAC = () => {
               </thead>
               <tbody>
                 {activeMembers.map((member) => (
-                  <tr key={`-`}>
+                  <tr key={member.sr ?? member.email ?? member.name}>
                     <td data-label="Sr No.">{member.sr}</td>
                     <td data-label="Member Name">{member.name}</td>
                     <td data-label="Designation">{member.designation}</td>
@@ -66,7 +66,7 @@ const IQAC = () => {
           <div className="mobile-view">
             <div className="member-cards">
               {activeMembers.map((member) => (
-                <div className="member-card" key={`-`}>
+                <div className="member-card" key={member.sr ?? member.email ?? member.name}>
                   <div className="card-row">
                     <div className="card-label">Sr No.</div>
                     <div className="card-value">{member.sr}</div>
@@ -95,14 +95,13 @@ const IQAC = () => {
           min-height: 100vh;
           background-color: #f8f9fa;
           padding: 2rem;
-          font-family: Arial, sans-serif;
         }
 
         .committee-header {
           text-align: center;
           margin-bottom: 3rem;
           padding: 2rem;
-          background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+          background: #0b1f44;
           color: white;
           border-radius: 10px;
           box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -112,7 +111,6 @@ const IQAC = () => {
           font-size: 2.5rem;
           margin: 0;
           font-weight: 600;
-          text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
         }
 
         .committee-content {
@@ -128,7 +126,7 @@ const IQAC = () => {
         }
 
         .members h2 {
-          color: #1a237e;
+          color: #0b1f44;
           margin-bottom: 1.5rem;
           font-size: 1.8rem;
           position: relative;
@@ -141,7 +139,7 @@ const IQAC = () => {
           left: 0;
           width: 50px;
           height: 3px;
-          background-color: #1a237e;
+          background-color: #0b1f44;
           border-radius: 2px;
         }
 
@@ -153,9 +151,9 @@ const IQAC = () => {
 
         .year-tabs button {
           padding: 0.6rem 1.5rem;
-          border: 1px solid #1a237e;
+          border: 1px solid #0b1f44;
           background: white;
-          color: #1a237e;
+          color: #0b1f44;
           border-radius: 6px;
           cursor: pointer;
           font-size: 1rem;
@@ -168,7 +166,7 @@ const IQAC = () => {
         }
 
         .year-tabs button.active {
-          background: #1a237e;
+          background: #0b1f44;
           color: white;
         }
 
@@ -190,7 +188,7 @@ const IQAC = () => {
         }
 
         .members-table th {
-          background-color: #1a237e;
+          background-color: #0b1f44;
           color: white;
           font-weight: 600;
         }
@@ -241,7 +239,7 @@ const IQAC = () => {
           padding: 0.75rem;
           background-color: #f6f8fc;
           font-weight: bold;
-          color: #1a237e;
+          color: #0b1f44;
           border-right: 1px solid #e0e0e0;
         }
 

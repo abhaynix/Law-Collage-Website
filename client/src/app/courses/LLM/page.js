@@ -46,22 +46,21 @@ export default function LLMCourse() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 text-white py-20 lg:py-32">
-        <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-5" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative bg-[var(--ink)] text-white py-10 sm:py-16">
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
-            href="/courses"
+            href="/"
             className="inline-flex items-center text-blue-200 hover:text-white mb-8 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Courses
+            Back to Home
           </Link>
 
           <div className="max-w-3xl">
             <span className="inline-block bg-blue-600/20 text-blue-100 text-sm font-medium px-3 py-1 rounded-full mb-4">
               Postgraduate Degree Program
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 leading-tight">
               {course.title}
             </h1>
             <p className="text-xl text-blue-200 mb-8 leading-relaxed">
@@ -71,15 +70,15 @@ export default function LLMCourse() {
             </p>
 
             <div className="flex flex-wrap gap-4 text-sm text-blue-100">
-              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg backdrop-blur">
+              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg">
                 <GraduationCap className="w-4 h-4 mr-2" />
                 {course.duration}
               </span>
-              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg backdrop-blur">
+              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg">
                 <Award className="w-4 h-4 mr-2" />
                 {course.eligibility}
               </span>
-              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg backdrop-blur">
+              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg">
                 <Scale className="w-4 h-4 mr-2" />
                 {course.intake}
               </span>
@@ -89,13 +88,13 @@ export default function LLMCourse() {
       </section>
 
       {/* Course Details */}
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="py-10 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Specializations */}
             <div className="lg:col-span-2 space-y-8">
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6 flex items-center">
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 flex items-center">
                   <BookOpen className="w-8 h-8 text-blue-600 mr-3" />
                   Specializations Offered
                 </h2>
@@ -103,7 +102,7 @@ export default function LLMCourse() {
                   {course.specialization.map((spec, index) => (
                     <div
                       key={index}
-                      className="bg-blue-50 border border-blue-100 rounded-xl p-5 hover:border-blue-300 hover:shadow-md transition-all"
+                      className="bg-blue-50 border border-blue-100 rounded-xl p-5 hover:border-blue-300 hover:shadow-md transition"
                     >
                       <h3 className="font-semibold text-gray-900">{spec}</h3>
                     </div>
@@ -113,7 +112,7 @@ export default function LLMCourse() {
 
               {/* Course Highlights */}
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6 flex items-center">
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 flex items-center">
                   <Award className="w-8 h-8 text-blue-600 mr-3" />
                   Program Highlights
                 </h2>
@@ -136,7 +135,7 @@ export default function LLMCourse() {
             {/* Sidebar */}
             <div className="space-y-6">
               {/* Admission Card */}
-              <div className="bg-blue-950 rounded-2xl p-6 text-white sticky top-24">
+              <div className="bg-blue-950 rounded-lg p-6 text-white sticky top-24">
                 <h3 className="text-xl font-bold mb-4 flex items-center">
                   <GraduationCap className="w-5 h-5 mr-2" />
                   Admission Open
@@ -171,7 +170,7 @@ export default function LLMCourse() {
               </div>
 
               {/* Career Prospects */}
-              <div className="bg-gray-50 rounded-2xl p-6">
+              <div className="bg-gray-50 rounded-lg p-6">
                 <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center">
                   <Briefcase className="w-5 h-5 text-blue-600 mr-2" />
                   Career Opportunities
@@ -191,7 +190,7 @@ export default function LLMCourse() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-blue-950 text-white py-16 lg:py-24">
+      <section className="bg-blue-950 text-white py-10 sm:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold mb-6">
             Ready to Advance Your Legal Career?

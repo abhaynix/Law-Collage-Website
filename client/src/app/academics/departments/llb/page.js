@@ -8,7 +8,6 @@ import {
   Award,
   Briefcase,
   FileText,
-  Download,
   CheckCircle2,
   GraduationCap,
   Gavel,
@@ -22,6 +21,7 @@ import {
   Clock,
   ChevronDown,
 } from "lucide-react";
+import PdfDocument from "@/components/ui/PdfDocument";
 
 const quickNav = [
   { label: "Overview", href: "#overview" },
@@ -176,7 +176,7 @@ export default function LLBDepartmentPage() {
   const [openSem, setOpenSem] = useState(0);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white pb-12">
+    <div className="min-h-screen bg-[var(--wash)] pb-12">
       {/* Hero Section */}
       <div className="relative h-72 md:h-96 w-full">
         <Image
@@ -187,7 +187,7 @@ export default function LLBDepartmentPage() {
           className="object-cover object-center brightness-75"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-blue-950/80 via-blue-900/50 to-blue-900/30 flex flex-col justify-center items-center text-center px-4">
+        <div className="absolute inset-0 bg-[var(--ink)] flex flex-col justify-center items-center text-center px-4">
           <span className="inline-flex items-center gap-2 bg-white/10 backdrop-blur px-4 py-1.5 rounded-full text-blue-100 text-sm font-medium mb-4 border border-white/20">
             <GraduationCap className="w-4 h-4" />
             3-Year Degree Programme &middot; Est. 2023
@@ -223,7 +223,7 @@ export default function LLBDepartmentPage() {
           {highlights.map(({ icon: Icon, label }) => (
             <div
               key={label}
-              className="bg-white rounded-xl shadow-sm border border-blue-100 p-4 flex flex-col items-center text-center gap-2 hover:shadow-md hover:-translate-y-0.5 transition-all"
+              className="bg-white rounded-xl shadow-sm border border-blue-100 p-4 flex flex-col items-center text-center gap-2 hover:shadow-md transition"
             >
               <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
                 <Icon className="w-5 h-5 text-blue-700" />
@@ -235,7 +235,7 @@ export default function LLBDepartmentPage() {
       </div>
 
       {/* Overview */}
-      <section id="overview" className="max-w-4xl mx-auto bg-white rounded-2xl shadow-md p-8 mb-8 scroll-mt-20">
+      <section id="overview" className="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-8 mb-8 scroll-mt-20">
         <h2 className="text-2xl font-bold text-blue-900 mb-4 flex items-center gap-2">
           <Scale className="w-6 h-6 text-blue-700" />
           About the Department
@@ -258,7 +258,7 @@ export default function LLBDepartmentPage() {
 
       {/* Vision & Mission */}
       <section id="vision" className="max-w-4xl mx-auto grid md:grid-cols-2 gap-6 mb-8 scroll-mt-20">
-        <div className="bg-white rounded-2xl shadow-md p-8 border-t-4 border-blue-500">
+        <div className="bg-white rounded-lg shadow-md p-8 border-t-4 border-blue-500">
           <h2 className="text-xl font-bold text-blue-900 mb-3 flex items-center gap-2">
             <Eye className="w-5 h-5 text-blue-700" />
             Our Vision
@@ -271,7 +271,7 @@ export default function LLBDepartmentPage() {
             digital realities.
           </p>
         </div>
-        <div className="bg-white rounded-2xl shadow-md p-8 border-t-4 border-amber-400">
+        <div className="bg-white rounded-lg shadow-md p-8 border-t-4 border-amber-400">
           <h2 className="text-xl font-bold text-blue-900 mb-3 flex items-center gap-2">
             <Target className="w-5 h-5 text-blue-700" />
             Our Mission
@@ -288,7 +288,7 @@ export default function LLBDepartmentPage() {
       </section>
 
       {/* Curriculum */}
-      <section id="curriculum" className="max-w-4xl mx-auto bg-white rounded-2xl shadow-md p-8 mb-8 scroll-mt-20">
+      <section id="curriculum" className="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-8 mb-8 scroll-mt-20">
         <h2 className="text-2xl font-bold text-blue-900 mb-2 flex items-center gap-2">
           <Award className="w-6 h-6 text-blue-700" />
           Curriculum — LL.B. (3-Year) 2023 Pattern (CBCS)
@@ -324,7 +324,7 @@ export default function LLBDepartmentPage() {
       </section>
 
       {/* Faculty */}
-      <section id="faculty" className="max-w-4xl mx-auto bg-white rounded-2xl shadow-md p-8 mb-8 scroll-mt-20">
+      <section id="faculty" className="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-8 mb-8 scroll-mt-20">
         <h2 className="text-2xl font-bold text-blue-900 mb-6 flex items-center gap-2">
           <Users className="w-6 h-6 text-blue-700" />
           Our Faculty
@@ -345,7 +345,7 @@ export default function LLBDepartmentPage() {
 
       {/* Facilities: Moot Court + Library + Infrastructure */}
       <section id="facilities" className="max-w-4xl mx-auto grid md:grid-cols-3 gap-4 mb-8 scroll-mt-20">
-        <div className="bg-white rounded-2xl shadow-md p-6">
+        <div className="bg-white rounded-lg shadow-md p-6">
           <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mb-3">
             <Gavel className="w-5 h-5 text-blue-700" />
           </div>
@@ -356,7 +356,7 @@ export default function LLBDepartmentPage() {
             them for state, national, and international-level competitions.
           </p>
         </div>
-        <div className="bg-white rounded-2xl shadow-md p-6">
+        <div className="bg-white rounded-lg shadow-md p-6">
           <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mb-3">
             <Library className="w-5 h-5 text-blue-700" />
           </div>
@@ -367,7 +367,7 @@ export default function LLBDepartmentPage() {
             university curriculum, in a serene reading environment.
           </p>
         </div>
-        <div className="bg-white rounded-2xl shadow-md p-6">
+        <div className="bg-white rounded-lg shadow-md p-6">
           <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mb-3">
             <Building2 className="w-5 h-5 text-blue-700" />
           </div>
@@ -380,7 +380,7 @@ export default function LLBDepartmentPage() {
       </section>
 
       {/* Careers */}
-      <section id="careers" className="max-w-4xl mx-auto bg-white rounded-2xl shadow-md p-8 mb-8 scroll-mt-20">
+      <section id="careers" className="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-8 mb-8 scroll-mt-20">
         <h2 className="text-2xl font-bold text-blue-900 mb-4 flex items-center gap-2">
           <Briefcase className="w-6 h-6 text-blue-700" />
           Career Opportunities
@@ -403,40 +403,16 @@ export default function LLBDepartmentPage() {
       </section>
 
       {/* Prospectus 2025 */}
-      <section id="prospectus" className="max-w-4xl mx-auto bg-white rounded-2xl shadow-md p-8 mb-8 scroll-mt-20">
-        <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
-          <h2 className="text-2xl font-bold text-blue-900 flex items-center gap-2">
-            <FileText className="w-6 h-6 text-blue-700" />
-            Prospectus 2025-26
-          </h2>
-          <a
-            href="/pdfs/prospectus-2025.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium shadow-sm"
-          >
-            <Download className="w-4 h-4" />
-            Download PDF
-          </a>
-        </div>
-        <div
-          className="w-full border border-blue-100 rounded-xl overflow-hidden shadow-inner bg-gray-50"
-          style={{ height: "80vh", minHeight: 600 }}
-        >
-          <iframe
-            src="/pdfs/prospectus-2025.pdf"
-            title="LL.B. Prospectus 2025 PDF Preview"
-            width="100%"
-            height="100%"
-            className="w-full h-full border-none"
-            style={{ minHeight: 600 }}
-            allowFullScreen
-          ></iframe>
-        </div>
+      <section id="prospectus" className="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-5 sm:p-8 mb-8 scroll-mt-20">
+        <h2 className="text-2xl font-bold text-blue-900 mb-4 flex items-center gap-2">
+          <FileText className="w-6 h-6 text-blue-700" />
+          Prospectus 2025-26
+        </h2>
+        <PdfDocument href="/pdfs/prospectus-2025.pdf" label="Prospectus 2025-26" preview />
       </section>
 
       {/* Admission Procedure */}
-      <section id="admission" className="max-w-4xl mx-auto bg-white rounded-2xl shadow-md p-8 mb-8 scroll-mt-20">
+      <section id="admission" className="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-8 mb-8 scroll-mt-20">
         <h2 className="text-2xl font-bold text-blue-900 mb-6 flex items-center gap-2">
           <GraduationCap className="w-6 h-6 text-blue-700" />
           Admission Procedure
@@ -487,7 +463,7 @@ export default function LLBDepartmentPage() {
       </section>
 
       {/* Contact / Useful Info */}
-      <section id="contact" className="max-w-4xl mx-auto bg-blue-900 rounded-2xl shadow-md p-8 text-white scroll-mt-20">
+      <section id="contact" className="max-w-4xl mx-auto bg-blue-900 rounded-lg shadow-md p-8 text-white scroll-mt-20">
         <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
           <Phone className="w-6 h-6" />
           Useful Information

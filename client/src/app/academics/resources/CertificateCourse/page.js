@@ -22,7 +22,7 @@ export default function CertificateCoursePage() {
             className="text-3xl font-extrabold text-gray-900 sm:text-4xl"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.24 }}
           >
             Certificate Courses
           </motion.h1>
@@ -30,7 +30,7 @@ export default function CertificateCoursePage() {
             className="mt-4 text-xl text-gray-500"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            transition={{ duration: 0.24, delay: 0}}
           >
             Enhance your legal expertise with our specialized certificate courses
           </motion.p>
@@ -38,7 +38,7 @@ export default function CertificateCoursePage() {
             className="mt-6 flex justify-center"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
+            transition={{ duration: 0.24, delay: 0}}
           >
             <span className="inline-flex items-center px-4 py-2 rounded-md text-lg font-medium bg-yellow-100 text-yellow-800">
               Coming Soon
@@ -50,7 +50,7 @@ export default function CertificateCoursePage() {
           className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
+          transition={{ duration: 0.24, delay: 0}}
         >
           {certificateCourses.map((course, index) => (
             <motion.div
@@ -58,7 +58,7 @@ export default function CertificateCoursePage() {
               className="bg-white overflow-hidden shadow-lg rounded-lg border border-gray-200"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.1 * index }}
+              transition={{ duration: 0.24, delay: 0}}
             >
               <div className="p-6">
                 <div className="flex items-center justify-between mb-4">

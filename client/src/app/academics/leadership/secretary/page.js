@@ -6,16 +6,16 @@ import { motion } from 'framer-motion';
 
 export default function Secretary() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
+    <div className="min-h-screen bg-[var(--wash)]">
       {/* Hero Section */}
       <div className="relative h-[40vh] md:h-[50vh] overflow-hidden">
         <div className="absolute inset-0 bg-blue-700 opacity-80"></div>
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-600 to-blue-700 opacity-20"></div>
+        <div className="absolute inset-0 bg-[var(--ink)] opacity-20"></div>
         <div className="container mx-auto px-4 h-full flex flex-col justify-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.24 }}
             className="text-center"
           >
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
@@ -36,10 +36,10 @@ export default function Secretary() {
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              transition={{ duration: 0.24, delay: 0}}
               className="md:w-1/3"
             >
-              <div className="relative h-[400px] md:h-[500px] rounded-lg overflow-hidden shadow-xl">
+              <div className="relative h-[400px] md:h-[500px] rounded-lg overflow-hidden shadow-sm">
                 <Image
                   src="https://ik.imagekit.io/sk67opnzi/images/founder/vahini.jpg"
                   alt="Mrs. Anuradha (Tai) Nagawade"
@@ -58,7 +58,7 @@ export default function Secretary() {
             <motion.div
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
+              transition={{ duration: 0.24, delay: 0}}
               className="md:w-2/3"
             >
               <div className="bg-white rounded-lg shadow-lg p-8 border-l-4 border-blue-600 h-full">
@@ -89,7 +89,7 @@ export default function Secretary() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            transition={{ duration: 0.24, delay: 0}}
             className="mb-16"
           >
             <div className="bg-white rounded-lg shadow-lg p-8 border-t border-blue-100">
@@ -120,10 +120,10 @@ export default function Secretary() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
+            transition={{ duration: 0.24, delay: 0}}
             className="mb-16"
           >
-            <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg shadow-xl p-10 text-center">
+            <div className="bg-[var(--ink)] rounded-lg shadow-sm p-10 text-center">
               <div className="text-5xl text-blue-300 mb-4">"</div>
               <p className="text-xl md:text-2xl text-white font-serif italic mb-6">
                 True education is not just about knowledge, but about nurturing values that build a just and compassionate society.
@@ -137,7 +137,7 @@ export default function Secretary() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.0 }}
+            transition={{ duration: 0.24, delay: 0}}
             className="mb-16"
           >
             <div className="bg-white rounded-lg shadow-lg p-8">
@@ -187,7 +187,7 @@ export default function Secretary() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.2 }}
+            transition={{ duration: 0.24, delay: 0}}
             className="mb-16"
           >
             <div className="bg-blue-50 rounded-lg shadow-lg p-8">

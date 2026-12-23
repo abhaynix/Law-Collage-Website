@@ -1,6 +1,6 @@
 "use client"
 import React from 'react';
-import Image from 'next/image';
+import SmartImage from "@/components/ui/SmartImage";
 import { motion } from 'framer-motion';
 
 export default function AboutSSNLC() {
@@ -8,8 +8,8 @@ export default function AboutSSNLC() {
     <motion.div 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className="relative bg-gradient-to-br from-blue-50 via-white to-blue-50 py-16 min-h-screen"
+      transition={{ duration: 0.24 }}
+      className="relative bg-[var(--wash)] py-16 min-h-screen"
     >
       {/* Hero Section with Pattern Background */}
       <div className="absolute inset-0 pointer-events-none select-none opacity-10">
@@ -27,18 +27,12 @@ export default function AboutSSNLC() {
         <motion.div 
           initial={{ y: -50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2, duration: 0.8 }}
+          transition={{ delay: 0, duration: 0.24 }}
           className="text-center mb-16"
         >
           <div className="flex justify-center mb-8">
-            <div className="bg-white shadow-xl p-4 border-4 border-blue-100">
-            <Image
-              src="https://ik.imagekit.io/sk67opnzi/collegelogonew.png"
-                alt="SSNLC Logo"
-                width={120}
-                height={120}
-                className="object-contain"
-              />
+            <div className="bg-white shadow-sm p-4 border-4 border-blue-100">
+            <div className="relative h-[120px] w-[120px]"><SmartImage src="https://ik.imagekit.io/sk67opnzi/collegelogonew.png" alt="SSNLC Logo" sizes="120px" className="object-contain" /></div>
             </div>
           </div>
           <h1 className="text-4xl font-bold text-blue-900 mb-4">
@@ -58,8 +52,8 @@ export default function AboutSSNLC() {
           <motion.div 
             initial={{ x: -50, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 border border-blue-100"
+            transition={{ delay: 0, duration: 0.24 }}
+            className="bg-white rounded-xl shadow-lg p-6 hover:shadow-sm transition-shadow duration-300 border border-blue-100"
           >
             <div className="flex items-center mb-4">
               <div className="p-2 bg-blue-100 rounded-lg mr-4">
@@ -79,8 +73,8 @@ export default function AboutSSNLC() {
           <motion.div 
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.6, duration: 0.8 }}
-            className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 border border-blue-100"
+            transition={{ delay: 0, duration: 0.24 }}
+            className="bg-white rounded-xl shadow-lg p-6 hover:shadow-sm transition-shadow duration-300 border border-blue-100"
           >
             <div className="flex items-center mb-4">
               <div className="p-2 bg-blue-100 rounded-lg mr-4">
@@ -103,8 +97,8 @@ export default function AboutSSNLC() {
           <motion.div 
             initial={{ x: 50, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
-            transition={{ delay: 0.8, duration: 0.8 }}
-            className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 border border-blue-100"
+            transition={{ delay: 0, duration: 0.24 }}
+            className="bg-white rounded-xl shadow-lg p-6 hover:shadow-sm transition-shadow duration-300 border border-blue-100"
           >
             <div className="flex items-center mb-4">
               <div className="p-2 bg-blue-100 rounded-lg mr-4">
@@ -126,7 +120,7 @@ export default function AboutSSNLC() {
           <motion.div 
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 1.0, duration: 0.8 }}
+            transition={{ delay: 0, duration: 0.24 }}
             className="bg-white rounded-xl shadow-lg p-8 border border-blue-100"
           >
             <h2 className="text-2xl font-bold text-blue-900 mb-6 flex items-center">
@@ -160,7 +154,7 @@ export default function AboutSSNLC() {
             <motion.div 
               initial={{ x: -50, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
-              transition={{ delay: 1.2, duration: 0.8 }}
+              transition={{ delay: 0, duration: 0.24 }}
               className="bg-white rounded-xl shadow-lg p-8 border border-blue-100"
             >
               <h3 className="text-xl font-bold text-blue-900 mb-6 flex items-center">
@@ -197,7 +191,7 @@ export default function AboutSSNLC() {
             <motion.div 
               initial={{ x: 50, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
-              transition={{ delay: 1.4, duration: 0.8 }}
+              transition={{ delay: 0, duration: 0.24 }}
               className="bg-white rounded-xl shadow-lg p-8 border border-blue-100"
             >
               <h3 className="text-xl font-bold text-blue-900 mb-6 flex items-center">
@@ -235,8 +229,8 @@ export default function AboutSSNLC() {
           <motion.div 
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 1.6, duration: 0.8 }}
-            className="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-xl shadow-lg p-8 border border-blue-100"
+            transition={{ delay: 0, duration: 0.24 }}
+            className="bg-[var(--ink)] rounded-lg p-8"
           >
             <p className="text-white text-center italic font-medium text-lg">
               Shri Shivajirao Nagawade Law College continues to evolve as a center of legal learning and social empowerment, inspiring students to uphold the rule of law and become catalysts for positive change in India's legal and social framework.

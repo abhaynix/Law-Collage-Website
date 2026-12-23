@@ -60,7 +60,7 @@ const Divyang = () => {
                             </thead>
                             <tbody>
                                 {activeMembers.map((member) => (
-                                    <tr key={`-`}>
+                                    <tr key={member.sr ?? member.email ?? member.name}>
                                         <td data-label="Sr No.">{member.sr}</td>
                                         <td data-label="Member Name">{member.name}</td>
                                         <td data-label="Designation">{member.designation}</td>
@@ -73,7 +73,7 @@ const Divyang = () => {
                     <div className="mobile-view">
                         <div className="member-cards">
                             {activeMembers.map((member) => (
-                                <div className="member-card" key={`-`}>
+                                <div className="member-card" key={member.sr ?? member.email ?? member.name}>
                                     <div className="card-row">
                                         <div className="card-label">Sr No.</div>
                                         <div className="card-value">{member.sr}</div>

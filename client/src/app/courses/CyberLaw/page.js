@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Disclosure from "@/components/ui/Disclosure";
 import {
   ArrowLeft,
   Scale,
@@ -9,8 +10,6 @@ import {
   Briefcase,
   Award,
   Shield,
-  Lock,
-  Globe,
   Cpu,
   Users,
 } from "lucide-react";
@@ -95,22 +94,21 @@ export default function CyberLawCourse() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-800 text-white py-20 lg:py-32">
-        <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-5" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative bg-[var(--ink)] text-white py-10 sm:py-16">
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
-            href="/courses"
+            href="/"
             className="inline-flex items-center text-blue-200 hover:text-white mb-8 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Courses
+            Back to Home
           </Link>
 
           <div className="max-w-3xl">
             <span className="inline-block bg-indigo-600/20 text-indigo-100 text-sm font-medium px-3 py-1 rounded-full mb-4">
               Professional Diploma Program • 1 Year
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 leading-tight">
               {course.title}
             </h1>
             <p className="text-xl text-blue-200 mb-8 leading-relaxed">
@@ -121,15 +119,15 @@ export default function CyberLawCourse() {
             </p>
 
             <div className="flex flex-wrap gap-4 text-sm text-blue-100">
-              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg backdrop-blur">
+              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg">
                 <GraduationCap className="w-4 h-4 mr-2" />
                 {course.duration}
               </span>
-              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg backdrop-blur">
+              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg">
                 <Award className="w-4 h-4 mr-2" />
                 {course.eligibility}
               </span>
-              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg backdrop-blur">
+              <span className="flex items-center bg-white/10 px-4 py-2 rounded-lg">
                 <Users className="w-4 h-4 mr-2" />
                 {course.intake}
               </span>
@@ -139,59 +137,32 @@ export default function CyberLawCourse() {
       </section>
 
       {/* Course Modules */}
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="py-10 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Modules */}
             <div className="lg:col-span-2 space-y-8">
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6 flex items-center">
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 flex items-center">
                   <BookOpen className="w-8 h-8 text-blue-600 mr-3" />
                   Course Modules
                 </h2>
-                <div className="space-y-6">
+                <div className="space-y-3">
                   {course.modules.map((module, index) => (
-                    <div
-                      key={index}
-                      className="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition-shadow border border-gray-100"
-                    >
-                      <div className="flex items-center mb-4">
-                        <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
-                          {index === 0 && (
-                            <Lock className="w-6 h-6 text-blue-600" />
-                          )}
-                          {index === 1 && (
-                            <Shield className="w-6 h-6 text-blue-600" />
-                          )}
-                          {index === 2 && (
-                            <Cpu className="w-6 h-6 text-blue-600" />
-                          )}
-                          {index === 3 && (
-                            <Globe className="w-6 h-6 text-blue-600" />
-                          )}
-                        </div>
-                        <h3 className="text-xl font-semibold text-gray-900">
-                          {module.title}
-                        </h3>
-                      </div>
-                      <div className="grid sm:grid-cols-2 gap-2 ml-16">
-                        {module.topics.map((topic, ti) => (
-                          <span
-                            key={ti}
-                            className="px-3 py-1.5 bg-white border border-blue-200 text-blue-800 text-sm rounded-full hover:bg-blue-50 hover:border-blue-300 transition-colors"
-                          >
-                            {topic}
-                          </span>
+                    <Disclosure key={index} defaultOpen={index === 0} summary={module.title}>
+                      <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+                        {module.topics.map((topic) => (
+                          <li key={topic} className="text-sm text-gray-700">{topic}</li>
                         ))}
-                      </div>
-                    </div>
+                      </ul>
+                    </Disclosure>
                   ))}
                 </div>
               </div>
 
               {/* Program Highlights */}
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6 flex items-center">
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 flex items-center">
                   <Award className="w-8 h-8 text-blue-600 mr-3" />
                   Program Highlights
                 </h2>
@@ -199,7 +170,7 @@ export default function CyberLawCourse() {
                   {course.highlights.map((highlight, index) => (
                     <div
                       key={index}
-                      className="flex items-start p-4 bg-indigo-50 border border-indigo-100 rounded-xl hover:border-indigo-300 hover:shadow-md transition-all"
+                      className="flex items-start p-4 bg-indigo-50 border border-indigo-100 rounded-xl hover:border-indigo-300 hover:shadow-md transition"
                     >
                       <div className="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0 mr-4">
                         <Award className="w-5 h-5 text-indigo-600" />
@@ -214,7 +185,7 @@ export default function CyberLawCourse() {
             {/* Sidebar */}
             <div className="space-y-6">
               {/* Admission Card */}
-              <div className="bg-indigo-950 rounded-2xl p-6 text-white sticky top-24">
+              <div className="bg-indigo-950 rounded-lg p-6 text-white sticky top-24">
                 <h3 className="text-xl font-bold mb-4 flex items-center">
                   <GraduationCap className="w-5 h-5 mr-2" />
                   Admission Open 2024-25
@@ -249,7 +220,7 @@ export default function CyberLawCourse() {
               </div>
 
               {/* Career Prospects */}
-              <div className="bg-gray-50 rounded-2xl p-6">
+              <div className="bg-gray-50 rounded-lg p-6">
                 <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center">
                   <Briefcase className="w-5 h-5 text-blue-600 mr-2" />
                   Career Opportunities
@@ -265,7 +236,7 @@ export default function CyberLawCourse() {
               </div>
 
               {/* Why Cyber Law */}
-              <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6">
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
                 <h3 className="text-lg font-bold text-blue-900 mb-2 flex items-center">
                   <Cpu className="w-5 h-5 mr-2" />
                   Why Cyber Law Now?
@@ -282,7 +253,7 @@ export default function CyberLawCourse() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-indigo-950 text-white py-16 lg:py-24">
+      <section className="bg-indigo-950 text-white py-10 sm:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold mb-6">
             Secure Your Future in Digital Law

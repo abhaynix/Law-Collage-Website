@@ -39,14 +39,14 @@ export default function LibraryPage() {
     <motion.div 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.24 }}
       style={{ opacity }}
-      className="min-h-screen bg-gradient-to-br from-sky-50 to-indigo-100 py-6 px-3 sm:py-10 sm:px-6"
+      className="min-h-screen bg-[var(--wash)] py-6 px-3 sm:py-10 sm:px-6"
     >
       {/* Hero Section */}
       <motion.div 
         style={{ scale }}
-        className="relative overflow-hidden rounded-2xl sm:rounded-3xl max-w-7xl mx-auto mb-8 sm:mb-12 bg-blue-900 text-white h-[250px] sm:h-[300px] md:h-[300px]"
+        className="relative overflow-hidden rounded-lg sm:rounded-lg max-w-7xl mx-auto mb-8 sm:mb-12 bg-blue-900 text-white h-[250px] sm:h-[300px] md:h-[300px]"
       >
        
         
@@ -54,7 +54,7 @@ export default function LibraryPage() {
           <motion.h1 
             initial={{ y: -30, opacity: 1 }}
             animate={isLoaded ? { y: 0, opacity: 1 } : {}}
-            transition={{ delay: 0.2, duration: 0.8 }}
+            transition={{ delay: 0, duration: 0.24 }}
             className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6"
           >
             📚 Library at a Glance
@@ -62,7 +62,7 @@ export default function LibraryPage() {
           <motion.div
             initial={{ y: 30, opacity: 0 }}
             animate={isLoaded ? { y: 0, opacity: 1 } : {}}
-            transition={{ delay: 0.4, duration: 0.8 }}
+            transition={{ delay: 0, duration: 0.24 }}
             className="text-base sm:text-lg md:text-xl max-w-3xl mx-auto"
           >
             <p className="font-serif italic mb-2 sm:mb-4">"A Treasury of Legal Knowledge"</p>
@@ -79,8 +79,8 @@ export default function LibraryPage() {
         <motion.div
           initial={{ y: 30, opacity: 0 }}
           animate={isLoaded ? { y: 0, opacity: 1 } : {}}
-          transition={{ delay: 0.6, duration: 0.8 }}
-          className="bg-white/80 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl mb-8 sm:mb-10"
+          transition={{ delay: 0, duration: 0.24 }}
+          className="bg-white/80 backdrop-blur-sm rounded-lg sm:rounded-lg p-5 sm:p-8 shadow-sm mb-8 sm:mb-10"
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center">
             <div>
@@ -105,8 +105,8 @@ export default function LibraryPage() {
         <motion.div
           initial={{ y: 30, opacity: 0 }}
           animate={isLoaded ? { y: 0, opacity: 1 } : {}}
-          transition={{ delay: 0.7, duration: 0.8 }}
-          className="relative h-[300px] sm:h-[350px] md:h-[400px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl mb-8 sm:mb-10"
+          transition={{ delay: 0, duration: 0.24 }}
+          className="relative h-[300px] sm:h-[350px] md:h-[400px] rounded-lg sm:rounded-lg overflow-hidden shadow-sm mb-8 sm:mb-10"
         >
           <OptimizedImage
             src="https://ik.imagekit.io/sk67opnzi/images/library/book-collection.jpg"
@@ -130,8 +130,8 @@ export default function LibraryPage() {
           <motion.div 
             initial={{ x: -30, opacity: 0 }}
             animate={isLoaded ? { x: 0, opacity: 1 } : {}}
-            transition={{ delay: 0.8, duration: 0.8 }}
-            className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl h-full"
+            transition={{ delay: 0, duration: 0.24 }}
+            className="bg-white rounded-lg sm:rounded-lg p-5 sm:p-8 shadow-sm h-full"
           >
             <div className="flex items-center mb-4 sm:mb-6">
               <span className="text-2xl sm:text-3xl mr-3">📖</span>
@@ -156,8 +156,8 @@ export default function LibraryPage() {
           <motion.div 
             initial={{ x: 30, opacity: 0 }}
             animate={isLoaded ? { x: 0, opacity: 1 } : {}}
-            transition={{ delay: 1.0, duration: 0.8 }}
-            className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl h-full"
+            transition={{ delay: 0, duration: 0.24 }}
+            className="bg-white rounded-lg sm:rounded-lg p-5 sm:p-8 shadow-sm h-full"
           >
             <div className="flex items-center mb-4 sm:mb-6">
               <span className="text-2xl sm:text-3xl mr-3">🔁</span>
@@ -188,12 +188,12 @@ export default function LibraryPage() {
         <motion.div
           initial={{ y: 30, opacity: 0 }}
           animate={isLoaded ? { y: 0, opacity: 1 } : {}}
-          transition={{ delay: 1.2, duration: 0.8 }}
+          transition={{ delay: 0, duration: 0.24 }}
           className="mb-10 sm:mb-16"
         >
           <h2 className="text-2xl sm:text-3xl font-bold text-center mb-6 sm:mb-10 text-indigo-800">Library Features</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
-            <div className="bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-xl sm:rounded-2xl p-5 sm:p-8 text-white shadow-lg transform transition-all duration-300 hover:scale-102 active:scale-98">
+            <div className="bg-[var(--ink)] rounded-lg p-5 sm:p-8 text-white shadow-lg transform transition duration-300 hover:scale-102 active:scale-98">
               <div className="flex items-center mb-3 sm:mb-4">
                 <span className="text-2xl sm:text-3xl mr-3">📚</span>
                 <h3 className="text-lg sm:text-xl font-bold">Extensive Collection</h3>
@@ -203,7 +203,7 @@ export default function LibraryPage() {
               </p>
             </div>
             
-            <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl sm:rounded-2xl p-5 sm:p-8 text-white shadow-lg transform transition-all duration-300 hover:scale-102 active:scale-98">
+            <div className="bg-[var(--ink)] rounded-lg p-5 sm:p-8 text-white shadow-lg transform transition duration-300 hover:scale-102 active:scale-98">
               <div className="flex items-center mb-3 sm:mb-4">
                 <span className="text-2xl sm:text-3xl mr-3">💻</span>
                 <h3 className="text-lg sm:text-xl font-bold">Digital Resources</h3>
@@ -213,7 +213,7 @@ export default function LibraryPage() {
               </p>
             </div>
             
-            <div className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl sm:rounded-2xl p-5 sm:p-8 text-white shadow-lg transform transition-all duration-300 hover:scale-102 active:scale-98">
+            <div className="bg-[var(--ink)] rounded-lg p-5 sm:p-8 text-white shadow-lg transform transition duration-300 hover:scale-102 active:scale-98">
               <div className="flex items-center mb-3 sm:mb-4">
                 <span className="text-2xl sm:text-3xl mr-3">🔍</span>
                 <h3 className="text-lg sm:text-xl font-bold">Research Support</h3>
@@ -229,8 +229,8 @@ export default function LibraryPage() {
         <motion.div
           initial={{ y: 30, opacity: 0 }}
           animate={isLoaded ? { y: 0, opacity: 1 } : {}}
-          transition={{ delay: 1.4, duration: 0.8 }}
-          className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl mb-10 sm:mb-16"
+          transition={{ delay: 0, duration: 0.24 }}
+          className="bg-white rounded-lg sm:rounded-lg p-5 sm:p-8 shadow-sm mb-10 sm:mb-16"
         >
           <h2 className="text-xl sm:text-2xl font-bold text-indigo-800 mb-4 sm:mb-6">Reading Environment</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
@@ -286,7 +286,7 @@ export default function LibraryPage() {
         <motion.div 
           initial={{ y: 30, opacity: 0 }}
           animate={isLoaded ? { y: 0, opacity: 1 } : {}}
-          transition={{ delay: 1.6, duration: 0.8 }}
+          transition={{ delay: 0, duration: 0.24 }}
           className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 mb-10 sm:mb-16"
         >
           {[
@@ -295,7 +295,7 @@ export default function LibraryPage() {
             { number: "24/7", label: "Digital Access" },
             { number: "100+", label: "Research Papers" }
           ].map((stat) => (
-            <div key={stat.label} className="bg-gradient-to-br from-indigo-600 to-blue-700 rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center text-white shadow-lg transform transition-all duration-300 hover:scale-102 active:scale-98">
+            <div key={stat.label} className="bg-[var(--ink)] rounded-xl sm:rounded-lg p-4 sm:p-6 text-center text-white shadow-lg transform transition duration-300 hover:scale-102 active:scale-98">
               <p className="text-2xl sm:text-3xl md:text-4xl font-bold">{stat.number}</p>
               <p className="text-indigo-100 text-sm sm:text-base">{stat.label}</p>
             </div>
@@ -309,7 +309,7 @@ export default function LibraryPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           onClick={scrollToTop}
-          className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 bg-indigo-600 text-white w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-indigo-700 active:bg-indigo-800 active:scale-95 transition-all z-50"
+          className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 bg-indigo-600 text-white w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-indigo-700 active:bg-indigo-800 active:scale-95 transition z-50"
           aria-label="Back to top"
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">

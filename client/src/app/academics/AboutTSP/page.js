@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 export default function AboutTSP() {
   return (
-    <div className="relative bg-gradient-to-br from-blue-50 via-white to-blue-50 py-16 min-h-screen">
+    <div className="relative bg-[var(--wash)] py-16 min-h-screen">
       {/* Hero Section with Pattern Background */}
       <div className="absolute inset-0 pointer-events-none select-none opacity-10">
         <svg width="100%" height="100%">
@@ -20,7 +20,7 @@ export default function AboutTSP() {
         {/* Header Section */}
         <div className="text-center mb-16">
           <div className="flex justify-center mb-8">
-            <div className="bg-white shadow-xl p-4 border-4 border-blue-100 w-32 h-32 flex items-center justify-center">
+            <div className="bg-white shadow-sm p-4 border-4 border-blue-100 w-32 h-32 flex items-center justify-center">
               <Image
                 src="https://ik.imagekit.io/sk67opnzi/images/TSP.jpeg"
                 alt="TSP"
@@ -45,7 +45,7 @@ export default function AboutTSP() {
         {/* Vision Mission Values Cards */}
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mb-12">
           {/* Vision Card */}
-          <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 border border-blue-100">
+          <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-sm transition-shadow duration-300 border border-blue-100">
             <div className="flex items-center mb-4">
               <div className="p-2 bg-blue-100 rounded-lg mr-4">
                 <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -61,7 +61,7 @@ export default function AboutTSP() {
           </div>
 
           {/* Mission Card */}
-          <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 border border-blue-100">
+          <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-sm transition-shadow duration-300 border border-blue-100">
             <div className="flex items-center mb-4">
               <div className="p-2 bg-blue-100 rounded-lg mr-4">
                 <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -76,7 +76,7 @@ export default function AboutTSP() {
           </div>
 
           {/* Values Card */}
-          <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 border border-blue-100">
+          <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-sm transition-shadow duration-300 border border-blue-100">
             <div className="flex items-center mb-4">
               <div className="p-2 bg-blue-100 rounded-lg mr-4">
                 <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -120,7 +120,7 @@ export default function AboutTSP() {
                 { year: 2018, name: "Shivajirao Nagawade Daffodils School" },
                 { year: 2023, name: "Shri Shivajirao Nagawade Law College" }
               ].map((institution, index) => (
-                <div key={`-`} className="relative pl-8">
+                <div key={institution.year} className="relative pl-8">
                   <div className="absolute left-0 top-0 h-full w-0.5 bg-blue-200">
                     <div className="absolute -left-1.5 top-2 h-4 w-4 rounded-full bg-blue-600"></div>
                   </div>
