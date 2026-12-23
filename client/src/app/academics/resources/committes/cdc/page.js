@@ -99,7 +99,7 @@ const CDC = () => {
             <style jsx>{`
                 .committee-detail-page {
                     min-height: 100vh;
-                    background-color: #f8f9fa;
+                    background-color: var(--color-surface-muted);
                     padding: 2rem;
                     font-family: Arial, sans-serif;
                 }
@@ -108,7 +108,7 @@ const CDC = () => {
                     text-align: center;
                     margin-bottom: 3rem;
                     padding: 2rem;
-                    background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+                    background: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-800) 100%);
                     color: white;
                     border-radius: 10px;
                     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -134,7 +134,7 @@ const CDC = () => {
                 }
 
                 .members h2 {
-                    color: #1a237e;
+                    color: var(--color-navy-900);
                     margin-bottom: 1.5rem;
                     font-size: 1.8rem;
                     position: relative;
@@ -147,7 +147,7 @@ const CDC = () => {
                     left: 0;
                     width: 50px;
                     height: 3px;
-                    background-color: #1a237e;
+                    background-color: var(--color-navy-900);
                     border-radius: 2px;
                 }
 
@@ -159,9 +159,9 @@ const CDC = () => {
 
                 .year-tabs button {
                     padding: 0.6rem 1.5rem;
-                    border: 1px solid #1a237e;
+                    border: 1px solid var(--color-navy-900);
                     background: white;
-                    color: #1a237e;
+                    color: var(--color-navy-900);
                     border-radius: 6px;
                     cursor: pointer;
                     font-size: 1rem;
@@ -170,11 +170,11 @@ const CDC = () => {
                 }
 
                 .year-tabs button:hover {
-                    background: #e8eaf6;
+                    background: var(--color-navy-50);
                 }
 
                 .year-tabs button.active {
-                    background: #1a237e;
+                    background: var(--color-navy-900);
                     color: white;
                 }
 
@@ -192,26 +192,26 @@ const CDC = () => {
                 .members-table td {
                     padding: 1rem 1.2rem;
                     text-align: left;
-                    color: #333;
+                    color: var(--color-ink);
                 }
 
                 .members-table th {
-                    background-color: #1a237e;
+                    background-color: var(--color-navy-900);
                     color: white;
                     font-weight: 600;
                 }
 
                 .members-table td {
                     background-color: #fff;
-                    border-top: 1px solid #e0e0e0;
+                    border-top: 1px solid var(--color-border);
                 }
 
                 .members-table tr:nth-child(even) td {
-                    background-color: #f6f8fc;
+                    background-color: var(--color-surface-muted);
                 }
 
                 .members-table tr:hover td {
-                    background-color: #e8eaf6;
+                    background-color: var(--color-navy-50);
                     transition: background-color 0.3s ease;
                 }
 
@@ -226,7 +226,7 @@ const CDC = () => {
                 }
 
                 .member-card {
-                    border: 1px solid #e0e0e0;
+                    border: 1px solid var(--color-border);
                     border-radius: 8px;
                     overflow: hidden;
                     background-color: white;
@@ -235,7 +235,7 @@ const CDC = () => {
 
                 .card-row {
                     display: flex;
-                    border-bottom: 1px solid #f0f0f0;
+                    border-bottom: 1px solid var(--color-surface-subtle);
                 }
 
                 .card-row:last-child {
@@ -245,10 +245,10 @@ const CDC = () => {
                 .card-label {
                     width: 40%;
                     padding: 0.75rem;
-                    background-color: #f6f8fc;
+                    background-color: var(--color-surface-muted);
                     font-weight: bold;
-                    color: #1a237e;
-                    border-right: 1px solid #e0e0e0;
+                    color: var(--color-navy-900);
+                    border-right: 1px solid var(--color-border);
                 }
 
                 .card-value {

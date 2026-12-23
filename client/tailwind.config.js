@@ -9,38 +9,31 @@ module.exports = {
   ],
   theme: {
     extend: {
-      colors: {
-        // Official SSNLC Logo Blue (#002589)
-        navy: {
-          950: '#001858',
-          900: '#002589',
-          800: '#0a35a3',
-          700: '#1a47bd',
-          600: '#2d5bd1',
-          100: '#e0e7ff',
-          50: '#eef2ff',
-        },
-        // Official SSNLC Logo Red (#ea1a14)
-        crimson: {
-          800: '#990f0b',
-          700: '#b9120d',
-          600: '#ea1a14',
-          500: '#ef3b36',
-          400: '#f87171',
-          300: '#fca5a5',
-          200: '#fecaca',
-          100: '#fee2e2',
-          50: '#fef2f2',
-        },
-        // Mapped to logo crimson for backwards compatibility across components
-        brass: {
-          700: '#b9120d',
-          600: '#ea1a14',
-          500: '#ef3b36',
-          100: '#fee2e2',
-          50: '#fef2f2',
-        },
-      },
+      colors: (() => {
+        // Values live in src/app/globals.css.
+        const token = (name) => `rgb(var(--rgb-${name}) / <alpha-value>)`;
+        const scale = (name, shades) => Object.fromEntries(shades.map((s) => [s, token(`${name}-${s}`)]));
+        return {
+          navy: scale("navy", [950, 900, 800, 700, 600, 100, 50]),
+          gold: scale("gold", [700, 600, 500, 50]),
+          crimson: scale("crimson", [800, 700, 600, 500, 400, 300, 200, 100, 50]),
+          // Kept for older class names.
+          brass: {
+            700: token("crimson-700"),
+            600: token("crimson-600"),
+            500: token("crimson-500"),
+            100: token("crimson-100"),
+            50: token("crimson-50"),
+          },
+          surface: {
+            DEFAULT: token("surface"),
+            muted: token("surface-muted"),
+            subtle: token("surface-subtle"),
+          },
+          border: token("border"),
+          ink: { DEFAULT: token("ink"), muted: token("ink-muted") },
+        };
+      })(),
       transitionTimingFunction: {
         'ui-out': 'cubic-bezier(0.23, 1, 0.32, 1)',
         'ui-smooth': 'cubic-bezier(0.22, 1, 0.36, 1)',
