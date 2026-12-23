@@ -71,7 +71,7 @@ export default function ReachUsForm() {
   };
 
   return (
-    <div className="bg-gradient-to-br from-blue-50 via-white to-blue-50 py-16">
+    <div className="bg-[var(--wash)] py-16">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         <div className="max-w-4xl mx-auto">
           {/* Section Header */}
@@ -85,7 +85,7 @@ export default function ReachUsForm() {
           </div>
 
           {/* Contact Form Card */}
-          <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+          <div className="bg-white rounded-lg shadow-sm p-8 md:p-12">
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Name and Email Row */}
               <div className="grid md:grid-cols-2 gap-6">
@@ -184,7 +184,7 @@ export default function ReachUsForm() {
                 <button
                   type="submit"
                   disabled={submitStatus === 'sending'}
-                  className={`px-8 py-3 rounded-lg text-white font-medium transition-all duration-300
+                  className={`px-8 py-3 rounded-lg text-white font-medium transition duration-300
                     ${submitStatus === 'sending'
                       ? 'bg-blue-400 cursor-not-allowed'
                       : 'bg-blue-600 hover:bg-blue-700 hover:shadow-lg'

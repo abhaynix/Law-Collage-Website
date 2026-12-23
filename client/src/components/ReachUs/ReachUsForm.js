@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^(\+91[\-\s]?)?[6-9]\d{9}$/;
@@ -26,7 +25,6 @@ export default function ReachUsForm() {
     branch: "",
     category: "",
     cetScore: "",
-    code: "",
   });
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -91,7 +89,7 @@ export default function ReachUsForm() {
     setSubmitStatus("");
 
     if (!validate()) {
-      setSubmitStatus("error");
+      setSubmitStatus("invalid");
       return;
     }
 
@@ -124,7 +122,6 @@ export default function ReachUsForm() {
           branch: "",
           category: "",
           cetScore: "",
-          code: "",
         });
         setErrors({});
       } else {
@@ -137,39 +134,17 @@ export default function ReachUsForm() {
     setIsSubmitting(false);
   };
 
-  const inputClass = (field) =>
-    `mt-1 block w-full rounded-md shadow-sm transition duration-300 ease-in-out focus:ring-blue-500 ${
-      errors[field]
-        ? "border-red-400 focus:border-red-500"
-        : "border-gray-300 focus:border-blue-500 hover:border-blue-400"
-    }`;
+  const inputClass = () => "field mt-1 block";
 
   return (
-    <div id="admission-enquiry" className="py-12 bg-gray-50">
-      <div className="lg:text-center mb-12"></div>
-      <div className="container mx-auto px-4">
+    <div id="admission-enquiry" className="section scroll-mt-16 bg-[var(--wash)]">
+      <div className="shell">
         <div
-          className="max-w-3xl mx-auto bg-white rounded-lg shadow-lg p-8 transition-all duration-300 hover:shadow-xl"
+          className="card mx-auto max-w-3xl p-5 sm:p-8"
           role="form"
           aria-labelledby="enquiry-title"
         >
-          <h2
-            id="enquiry-title"
-            className="text-3xl font-bold text-center mb-8 text-gray-800 relative"
-          >
-            <div className="flex justify-center mb-6">
-              <Image
-                src="https://ik.imagekit.io/sk67opnzi/images/logo.png"
-                alt="College Logo"
-                width={150}
-                height={150}
-              />
-            </div>
-            <span className="relative inline-block">
-              Admission Enquiry
-              <span className="absolute bottom-0 left-0 w-full h-1 bg-blue-500 transform origin-left transition-transform duration-300"></span>
-            </span>
-          </h2>
+          <h2 id="enquiry-title" className="section-title text-center">Admission Enquiry</h2>
           <form onSubmit={handleSubmit} noValidate className="space-y-6">
             <p className="text-gray-600 text-center mb-6">
               Please fill in your details below and we'll get back to you
@@ -365,74 +340,21 @@ export default function ReachUsForm() {
               </select>
             </div>
 
-            {/* 8. Verification code / captcha */}
-            <div>
-              <label
-                htmlFor="code"
-                className="block text-sm font-medium text-gray-700"
-              >
-                CET Score <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                id="code"
-                name="code"
-                value={formData.code}
-                onChange={handleChange}
-                placeholder="Enter your MH-CET Law score, if available"
-                className={inputClass("code")}
-                required
-              />
-              <p className="mt-1 text-xs text-gray-500">
-                For verification purposes, please enter the code shown above.
-              </p>
-            </div>
-
             <div className="text-center">
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className={`inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white ${isSubmitting ? "bg-gray-400" : "bg-blue-600 hover:bg-blue-700"} focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500`}
-              >
+              <button type="submit" disabled={isSubmitting} className="btn btn-primary w-full sm:w-auto">
                 {isSubmitting ? "Sending..." : "Send Enquiry"}
               </button>
             </div>
 
             {submitStatus === "success" && (
-              <div className="text-center text-green-600 bg-green-50 p-4 rounded-md border border-green-200 animate-fade-in">
-                <svg
-                  className="w-6 h-6 inline mr-2"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                Form submitted successfully! We'll contact you soon.
-              </div>
+              <p role="status" className="fade-in rounded-md border border-green-300 bg-green-50 p-4 text-center text-sm text-green-800">
+                Enquiry sent. The college will contact you soon.
+              </p>
             )}
-            {submitStatus === "error" && (
-              <div className="text-center text-red-600 bg-red-50 p-4 rounded-md border border-red-200 animate-fade-in">
-                <svg
-                  className="w-6 h-6 inline mr-2"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-                Please fix the highlighted fields and try again.
-              </div>
+            {(submitStatus === "error" || submitStatus === "invalid") && (
+              <p role="alert" className="fade-in rounded-md border border-red-300 bg-red-50 p-4 text-center text-sm text-red-800">
+                {submitStatus === "invalid" ? "Please fix the highlighted fields and try again." : "The enquiry could not be sent. Check your connection and try again, or call the college office."}
+              </p>
             )}
           </form>
         </div>

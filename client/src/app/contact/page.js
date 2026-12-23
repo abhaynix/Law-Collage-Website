@@ -1,4 +1,5 @@
 import { Phone, MapPin } from "lucide-react";
+import PageHeader from "@/components/ui/PageHeader";
 import AdmissionEnquiryForm from "@/components/Contact/AdmissionEnquiryForm";
 
 // Move to a shared config/constants file if reused elsewhere (footer, faculty page, etc.)
@@ -60,184 +61,55 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="relative bg-[#0a2a52] min-h-screen py-16 sm:py-24 overflow-hidden">
+    <div className="min-h-screen">
       {/* eslint-disable-next-line react/no-danger */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Background layers */}
-      <div className="absolute inset-0" aria-hidden="true">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 50% at 20% -10%, rgba(59,130,246,0.15), transparent)," +
-              "radial-gradient(ellipse 60% 40% at 90% 90%, rgba(30,58,138,0.25), transparent)," +
-              "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(14,165,233,0.08), transparent)",
-          }}
-        />
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E\")",
-          }}
-        />
-        <div
-          className="absolute top-0 left-0 right-0 h-32"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(10,42,82,0) 0%, rgba(10,42,82,1) 100%)",
-          }}
-        />
-        <div
-          className="absolute bottom-0 left-0 right-0 h-32"
-          style={{
-            background:
-              "linear-gradient(0deg, rgba(10,42,82,0) 0%, rgba(10,42,82,1) 100%)",
-          }}
-        />
-        <div
-          className="absolute top-0 left-0 right-0 h-1"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent, rgba(59,130,246,0.25), transparent)",
-          }}
-        />
-      </div>
+      <PageHeader title="Contact Us">
+        Call, visit or send an admission enquiry. Office hours: Monday to Saturday, 10:00 AM to 5:00 PM. Closed on Sundays and public holidays.
+      </PageHeader>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 sm:mb-16">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 tracking-tight">
-            Contact Us
-          </h1>
-          <p className="text-blue-200 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
-            Have questions? We'd love to hear from you. Reach out through any
-            of the channels below.
-          </p>
+      <div className="shell section grid gap-8 lg:grid-cols-2">
+        <div className="order-2 min-w-0 lg:order-1">
+          <AdmissionEnquiryForm />
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
-          <div className="lg:w-1/2 order-2 lg:order-1 flex flex-col gap-6">
-            {/* Admission Enquiry — structured form, posts to /api/enquiry */}
-            <AdmissionEnquiryForm />
-
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-blue-200 uppercase tracking-wider">
-                Phone Contacts
-              </h3>
-
-              {phoneContacts.map((contact) => (
-                <a
-                  key={contact.number}
-                  href={`tel:${contact.number.replace(/\s+/g, "")}`}
-                  className="group relative bg-white/95 backdrop-blur-sm rounded-2xl shadow-xl p-5 hover:shadow-2xl hover:-translate-y-1 focus-visible:ring-4 focus-visible:ring-amber-400 transition-all duration-300 border border-white/20 block"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="relative flex-shrink-0">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                        <Phone className="w-6 h-6 text-white" aria-hidden="true" />
-                      </div>
-                    </div>
-
-                    <div className="flex-1 min-w-0 pt-0.5">
-                      <div className="flex items-center gap-2 flex-wrap mb-1">
-                        <h2 className="text-base sm:text-lg font-bold text-gray-900">
-                          {contact.label}
-                        </h2>
-                        <span className="text-xs text-gray-600 bg-gray-100 px-2 py-0.5 rounded-full font-medium">
-                          {contact.role}
-                        </span>
-                      </div>
-                      <p className="text-gray-600 text-base font-mono group-hover:text-amber-700 transition-colors">
-                        {contact.number}
-                      </p>
-                    </div>
-                  </div>
-                </a>
-              ))}
-            </div>
-
-            <a
-              href="https://www.google.com/maps?q=18.61739,74.70476"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative bg-white/95 backdrop-blur-sm rounded-2xl shadow-xl p-6 hover:shadow-2xl hover:-translate-y-1 focus-visible:ring-4 focus-visible:ring-emerald-400 transition-all duration-300 border border-white/20 block"
-            >
-              <div className="flex items-start gap-4">
-                <div className="relative flex-shrink-0">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <MapPin className="w-7 h-7 text-white" aria-hidden="true" />
-                  </div>
-                </div>
-
-                <div className="flex-1 min-w-0 pt-1">
-                  <h2 className="text-xl font-bold text-gray-900 mb-2">
-                    Visit Us
-                  </h2>
-                  <address className="text-gray-600 text-base leading-relaxed not-italic">
-                    Balaji Nagar, Mandavgaon Road,
-                    <br />
-                    MH SH 55, Shrigonda,
-                    <br />
-                    Ahilyanagar, Maharashtra 413701
-                  </address>
-                </div>
-              </div>
+        <div className="order-1 flex min-w-0 flex-col gap-4 lg:order-2">
+          {phoneContacts.map((contact) => (
+            <a key={contact.number} href={`tel:${contact.number.replace(/\s+/g, "")}`} className="card card-link flex items-center gap-4 p-4">
+              <Phone className="h-5 w-5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+              <span className="min-w-0">
+                <span className="block font-bold">{contact.label}</span>
+                <span className="block text-sm text-slate-600">{contact.role}</span>
+              </span>
+              <span className="ml-auto whitespace-nowrap text-sm font-semibold tabular-nums">{contact.number}</span>
             </a>
-          </div>
+          ))}
 
-          <div className="lg:w-1/2 order-1 lg:order-2">
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-white">
-              <div className="absolute top-0 left-0 right-0 z-10 px-4 py-3 bg-gradient-to-r from-blue-900/95 to-blue-700/95 backdrop-blur-sm text-white">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <MapPin className="w-5 h-5" aria-hidden="true" />
-                    <span className="font-semibold text-sm">Our Location</span>
-                  </div>
-                  <span className="text-xs text-blue-200">Drag to explore</span>
-                </div>
-              </div>
+          <a href="https://www.google.com/maps?q=18.61739,74.70476" target="_blank" rel="noopener noreferrer" className="card card-link flex items-start gap-4 p-4">
+            <MapPin className="mt-1 h-5 w-5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+            <span className="min-w-0">
+              <span className="block font-bold">Visit us (opens Google Maps)</span>
+              <address className="text-sm not-italic leading-6 text-slate-600">
+                Balaji Nagar, Mandavgaon Road, MH SH 55, Shrigonda, Ahilyanagar, Maharashtra 413701
+              </address>
+            </span>
+          </a>
 
-              <div className="relative h-[400px] sm:h-[450px] lg:h-[500px]">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2924.3960710016295!2d74.70476099999999!3d18.61739!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTjCsDM3JzAyLjYiTiA3NMKwNDInMTcuMSJF!5e1!3m2!1sen!2sin!4v1750003835201!5m2!1sen!2sin"
-                  width="100%"
-                  height="100%"
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="w-full h-full"
-                  title="SSNLC Location Map - Shri Shivajirao Nagawade Law College, Shrigonda"
-                  style={{ border: 0 }}
-                />
-                <div className="absolute bottom-0 right-0 w-24 h-24 bg-gradient-to-tr from-transparent via-blue-500/10 to-blue-500/20 rounded-bl-2xl pointer-events-none" />
-              </div>
-
-              <div className="absolute bottom-0 left-0 right-0 px-4 py-4 bg-gradient-to-t from-blue-900/95 to-transparent text-white">
-                <p className="text-center text-sm opacity-90">
-                  Balaji Nagar, Mandavgaon Road, Shrigonda, Maharashtra 413701
-                </p>
-              </div>
-            </div>
+          <div className="card h-80 overflow-hidden bg-slate-100 lg:h-[28rem]">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2924.3960710016295!2d74.70476099999999!3d18.61739!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTjCsDM3JzAyLjYiTiA3NMKwNDInMTcuMSJF!5e1!3m2!1sen!2sin!4v1750003835201!5m2!1sen!2sin"
+              width="100%"
+              height="100%"
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              title="SSNLC location map"
+              style={{ border: 0 }}
+            />
           </div>
         </div>
-
-    <div className="mt-16 text-center">
-      <div className="inline-flex items-center gap-3 px-6 py-3 bg-white/10 backdrop-blur-sm rounded-full border border-white/20">
-        <span className="text-blue-200 text-sm">Office Hours:</span>
-        <span className="text-white font-medium text-sm">
-          Mon–Sat • 10:00 AM – 5:00 PM
-        </span>
-        <span className="text-blue-200 text-sm">|</span>
-        <span className="text-blue-200 text-sm">
-          Closed Sundays & Public Holidays
-        </span>
       </div>
     </div>
-      </div>
-    </main>
   );
 }

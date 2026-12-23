@@ -17,8 +17,7 @@ const CATEGORIES = [
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^(\+91[\s-]?)?[6-9]\d{9}$/;
 
-const inputClass =
-  "w-full rounded-xl border border-gray-200 px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition";
+const inputClass = "field";
 
 const labelClass = "block text-sm font-medium text-gray-700 mb-1.5";
 
@@ -119,7 +118,7 @@ export default function AdmissionEnquiryForm() {
 
   if (status === "success") {
     return (
-      <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-white/20">
+      <div className="card p-5 sm:p-6">
         <div className="text-center py-10">
           <CheckCircle2
             className="w-16 h-16 text-emerald-500 mx-auto mb-4"
@@ -138,7 +137,7 @@ export default function AdmissionEnquiryForm() {
   }
 
   return (
-    <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-white/20">
+    <div className="card p-5 sm:p-6">
       <h2 className="text-xl font-bold text-gray-900 mb-1">
         Admission Enquiry
       </h2>
@@ -157,6 +156,7 @@ export default function AdmissionEnquiryForm() {
               type="text"
               id="ae-name"
               name="name"
+              aria-invalid={Boolean(errors.name)}
               value={formData.name}
               onChange={handleChange}
               placeholder="Your full name"
@@ -177,6 +177,7 @@ export default function AdmissionEnquiryForm() {
               type="email"
               id="ae-email"
               name="email"
+              aria-invalid={Boolean(errors.email)}
               value={formData.email}
               onChange={handleChange}
               placeholder="you@example.com"
@@ -196,6 +197,7 @@ export default function AdmissionEnquiryForm() {
               type="tel"
               id="ae-phone"
               name="phone"
+              aria-invalid={Boolean(errors.phone)}
               value={formData.phone}
               onChange={handleChange}
               placeholder="10-digit mobile number"
@@ -214,6 +216,7 @@ export default function AdmissionEnquiryForm() {
             <select
               id="ae-category"
               name="category"
+              aria-invalid={Boolean(errors.category)}
               value={formData.category}
               onChange={handleChange}
               className={inputClass}
@@ -237,6 +240,7 @@ export default function AdmissionEnquiryForm() {
             <select
               id="ae-course"
               name="course"
+              aria-invalid={Boolean(errors.course)}
               value={formData.course}
               onChange={handleChange}
               required
@@ -263,6 +267,7 @@ export default function AdmissionEnquiryForm() {
                 type="number"
                 id="ae-cet"
                 name="cetScore"
+              aria-invalid={Boolean(errors.cetScore)}
                 value={formData.cetScore}
                 onChange={handleChange}
                 placeholder="e.g. 120"
@@ -297,7 +302,7 @@ export default function AdmissionEnquiryForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="mt-6 w-full inline-flex items-center justify-center gap-2 bg-gradient-to-br from-blue-500 to-blue-700 text-white font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 transition-all duration-300"
+          className="btn btn-primary mt-6 w-full font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-sm hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 transition duration-300"
         >
           {status === "submitting" ? (
             <>
