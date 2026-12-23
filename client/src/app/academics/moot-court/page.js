@@ -19,7 +19,7 @@ export default function MootCourtPage() {
   animate={{ opacity: 1 }}
   transition={{ duration: 0.5 }}
   className="relative z-10 px-4 py-3 sm:px-6 sm:py-5 md:py-6 text-center h-full flex flex-col justify-center backdrop-blur-sm rounded-2xl shadow-lg"
-  style={{ backgroundColor: '#233763' }}
+  style={{ backgroundColor: 'var(--color-navy-950)' }}
 >
   <motion.h1
     initial={{ y: -30, opacity: 0 }}

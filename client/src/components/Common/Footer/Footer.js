@@ -4,26 +4,28 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Mail, Phone, ChevronRight } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 const QUICK_LINKS = [
-  { href: "/academics/AboutSSNLC", label: "About SSNLC" },
-  { href: "/courses/LLB", label: "LL.B. (3 Years)" },
-  { href: "/courses/LLM", label: "LL.M. (2 Years)" },
-  { href: "/academics/resources/library", label: "Law Library" },
-  { href: "/academics/moot-court", label: "Moot Court Hall" },
-  { href: "/academics/resources/committes", label: "Committees" },
+  { href: "/academics/AboutSSNLC", label: "footer.aboutSsnlc" },
+  { href: "/courses/LLB", label: "nav.llb" },
+  { href: "/courses/LLM", label: "nav.llm" },
+  { href: "/academics/resources/library", label: "footer.lawLibrary" },
+  { href: "/academics/moot-court", label: "footer.mootHall" },
+  { href: "/academics/resources/committes", label: "nav.committees" },
 ];
 
 const RESOURCE_LINKS = [
-  { href: "/notice-board", label: "Notice Board" },
-  { href: "/academics/AdmissionProcedure", label: "Admission Procedure" },
-  { href: "/academics/fees", label: "Fees Structure" },
-  { href: "/important-links", label: "Important Links" },
-  { href: "/events", label: "Events" },
-  { href: "/faculty", label: "Faculty Directory" },
+  { href: "/notice-board", label: "nav.notices" },
+  { href: "/academics/AdmissionProcedure", label: "nav.procedure" },
+  { href: "/academics/fees", label: "nav.fees" },
+  { href: "/important-links", label: "nav.links" },
+  { href: "/events", label: "nav.events" },
+  { href: "/faculty", label: "footer.facultyDir" },
 ];
 
 function Footer() {
+  const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -35,18 +37,18 @@ function Footer() {
             <Link href="/" className="t-focus flex items-center gap-3 mb-4 rounded-lg">
               <Image
                 src="https://ik.imagekit.io/sk67opnzi/images/logo.png"
-                alt="SSNLC Logo"
+                alt={t("brand.logo")}
                 width={52}
                 height={52}
                 className="rounded-full shrink-0"
               />
               <div>
                 <div className="text-lg font-bold text-white tracking-tight">SSNLC</div>
-                <div className="text-xs text-slate-400">Shrigonda, Ahilyanagar</div>
+                <div className="text-xs text-slate-400">{t("footer.place")}</div>
               </div>
             </Link>
             <p className="text-sm text-slate-300 leading-relaxed mb-5 max-w-xs">
-              Shri Shivajirao Nagawade Law College is affiliated with Savitribai Phule Pune University and recognized by the Bar Council of India.
+              {t("footer.about")}
             </p>
             <div className="flex items-center gap-3">
               <a
@@ -78,9 +80,9 @@ function Footer() {
           {/* Academics */}
           <div className="min-w-0">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-crimson-300 mb-4 pb-2 border-b border-navy-800">
-              Academics
+              {t("nav.academics")}
             </h2>
-            <nav aria-label="Quick links navigation">
+            <nav aria-label={t("footer.quickNav")}>
               <ul className="space-y-2 text-sm">
                 {QUICK_LINKS.map((item) => (
                   <li key={item.href}>
@@ -89,7 +91,7 @@ function Footer() {
                       className="t-focus text-slate-300 hover:text-white transition-colors duration-fast ease-ui-out inline-flex items-center gap-1.5 py-0.5"
                     >
                       <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" aria-hidden="true" />
-                      <span>{item.label}</span>
+                      <span>{t(item.label)}</span>
                     </Link>
                   </li>
                 ))}
@@ -100,9 +102,9 @@ function Footer() {
           {/* Student Resources */}
           <div className="min-w-0">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-crimson-300 mb-4 pb-2 border-b border-navy-800">
-              Resources
+              {t("footer.resources")}
             </h2>
-            <nav aria-label="Important resources navigation">
+            <nav aria-label={t("footer.resourcesNav")}>
               <ul className="space-y-2 text-sm">
                 {RESOURCE_LINKS.map((item) => (
                   <li key={item.href}>
@@ -111,7 +113,7 @@ function Footer() {
                       className="t-focus text-slate-300 hover:text-white transition-colors duration-fast ease-ui-out inline-flex items-center gap-1.5 py-0.5"
                     >
                       <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" aria-hidden="true" />
-                      <span>{item.label}</span>
+                      <span>{t(item.label)}</span>
                     </Link>
                   </li>
                 ))}
@@ -122,7 +124,7 @@ function Footer() {
           {/* Contact */}
           <div className="min-w-0">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-crimson-300 mb-4 pb-2 border-b border-navy-800">
-              Contact Us
+              {t("top.contactUs")}
             </h2>
             <address className="not-italic text-sm text-slate-300 space-y-3">
               <div className="flex items-start gap-2.5">
@@ -133,7 +135,7 @@ function Footer() {
                   rel="noopener noreferrer"
                   className="t-focus leading-relaxed hover:text-white transition-colors duration-fast ease-ui-out"
                 >
-                  Balaji Nagar, Mandavgaon Road, MH SH 55, Shrigonda, Ahilyanagar, Maharashtra 413701
+                  {t("contact.address")}
                 </a>
               </div>
               <div className="flex items-start gap-2.5 min-w-0">
@@ -159,7 +161,7 @@ function Footer() {
                   href="/contact"
                   className="t-press t-focus inline-flex items-center justify-center bg-navy-800 hover:bg-navy-700 border border-navy-700 text-white text-sm font-medium px-4 py-2 rounded-lg"
                 >
-                  Contact &amp; Directions
+                  {t("footer.directions")}
                 </Link>
               </div>
             </address>
@@ -169,21 +171,21 @@ function Footer() {
         {/* Bottom Legal Bar */}
         <div className="border-t border-navy-900 pt-6 flex flex-col md:flex-row md:justify-between md:items-center gap-3 text-xs sm:text-sm text-slate-400">
           <p className="text-center md:text-left">
-            &copy; {currentYear} Shri Shivajirao Nagawade Law College. All rights reserved.
+            &copy; {currentYear} {t("footer.rights")}
           </p>
           <div className="flex items-center justify-center gap-4">
             <Link href="/privacy-policy" className="t-focus hover:text-white transition-colors duration-fast ease-ui-out">
-              Privacy Policy
+              {t("footer.privacy")}
             </Link>
             <span className="text-navy-700" aria-hidden="true">|</span>
             <Link href="/terms-of-service" className="t-focus hover:text-white transition-colors duration-fast ease-ui-out">
-              Terms of Service
+              {t("footer.terms")}
             </Link>
           </div>
           <p className="text-center md:text-right">
-            Developed by{" "}
+            {t("footer.developedBy")}{" "}
             <Link href="/developers" className="t-focus text-slate-200 font-medium hover:text-white transition-colors duration-fast ease-ui-out">
-              Mr. Jadhav A. A.
+              {t("footer.devTeam")}
             </Link>
           </p>
         </div>

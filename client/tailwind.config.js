@@ -9,60 +9,31 @@ module.exports = {
   ],
   theme: {
     extend: {
-      colors: {
-        // Primary Navy Blue (#0B3275)
-        navy: {
-          950: '#072252',
-          900: '#0B3275',
-          800: '#13418F',
-          700: '#1E52A8',
-          600: '#2D66C4',
-          100: '#DCE6F7',
-          50: '#EEF3FC',
-        },
-        // Primary Crimson Red (#C91D1D)
-        crimson: {
-          800: '#8F1212',
-          700: '#A81717',
-          600: '#C91D1D',
-          500: '#DC3535',
-          400: '#E86363',
-          300: '#F29B9B',
-          200: '#F9C5C5',
-          100: '#FCE4E4',
-          50: '#FEF3F3',
-        },
-        // Accent Antique Gold (#C59B27) — 700 darkened for WCAG AA text on white
-        brass: {
-          700: '#8A6914',
-          600: '#C59B27',
-          500: '#D4AE40',
-          400: '#E0C264',
-          300: '#EBD48B',
-          100: '#F8F0D6',
-          50: '#FCF8EC',
-        },
-        gold: {
-          700: '#8A6914',
-          600: '#C59B27',
-          500: '#D4AE40',
-          400: '#E0C264',
-          300: '#EBD48B',
-          100: '#F8F0D6',
-          50: '#FCF8EC',
-        },
-        // Light Surface Neutral (#F4F6F9) & White / Pure Surface (#FFFFFF)
-        surface: {
-          DEFAULT: '#FFFFFF',
-          muted: '#F4F6F9',
-          subtle: '#E8ECF2',
-        },
-        // Dark Text Neutral (#1A202C)
-        ink: {
-          DEFAULT: '#1A202C',
-          muted: '#4A5568',
-        },
-      },
+      colors: (() => {
+        // Values live in src/app/globals.css.
+        const token = (name) => `rgb(var(--rgb-${name}) / <alpha-value>)`;
+        const scale = (name, shades) => Object.fromEntries(shades.map((s) => [s, token(`${name}-${s}`)]));
+        return {
+          navy: scale("navy", [950, 900, 800, 700, 600, 100, 50]),
+          gold: scale("gold", [700, 600, 500, 50]),
+          crimson: scale("crimson", [800, 700, 600, 500, 400, 300, 200, 100, 50]),
+          // Kept for older class names.
+          brass: {
+            700: token("crimson-700"),
+            600: token("crimson-600"),
+            500: token("crimson-500"),
+            100: token("crimson-100"),
+            50: token("crimson-50"),
+          },
+          surface: {
+            DEFAULT: token("surface"),
+            muted: token("surface-muted"),
+            subtle: token("surface-subtle"),
+          },
+          border: token("border"),
+          ink: { DEFAULT: token("ink"), muted: token("ink-muted") },
+        };
+      })(),
       transitionTimingFunction: {
         'ui-out': 'cubic-bezier(0.23, 1, 0.32, 1)',
         'ui-smooth': 'cubic-bezier(0.22, 1, 0.36, 1)',

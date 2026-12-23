@@ -26,7 +26,6 @@ export default function ReachUsForm() {
     branch: "",
     category: "",
     cetScore: "",
-    code: "",
   });
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -124,7 +123,6 @@ export default function ReachUsForm() {
           branch: "",
           category: "",
           cetScore: "",
-          code: "",
         });
         setErrors({});
       } else {
@@ -363,29 +361,6 @@ export default function ReachUsForm() {
                   </option>
                 ))}
               </select>
-            </div>
-
-            {/* 8. Verification code / captcha */}
-            <div>
-              <label
-                htmlFor="code"
-                className="block text-sm font-medium text-gray-700"
-              >
-                CET Score <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                id="code"
-                name="code"
-                value={formData.code}
-                onChange={handleChange}
-                placeholder="Enter your MH-CET Law score, if available"
-                className={inputClass("code")}
-                required
-              />
-              <p className="mt-1 text-xs text-gray-500">
-                For verification purposes, please enter the code shown above.
-              </p>
             </div>
 
             <div className="text-center">

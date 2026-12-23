@@ -3,19 +3,21 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ExternalLink, FileText, ArrowRight, AlertCircle, RotateCcw } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "/api";
 
 const fallbackLinks = [
-  { _id: "1", title: "Academic Calendar", url: "/documents/academic-calendar.pdf", isExternal: false },
-  { _id: "2", title: "Document for Admission Form", url: "/documents/admission-form-document.pdf", isExternal: false },
-  { _id: "3", title: "Academic Bank of Credits", url: "https://www.abc.gov.in", isExternal: true },
-  { _id: "4", title: "University Exam Form", url: "https://exam.unipune.ac.in", isExternal: true },
-  { _id: "5", title: "University Exam Timetables", url: "https://timetable.unipune.ac.in", isExternal: true },
-  { _id: "6", title: "Ph. D. Interview Result", url: "/documents/phd-interview-result.pdf", isExternal: false },
+  { _id: "1", title: "link.calendar", url: "/documents/academic-calendar.pdf", isExternal: false },
+  { _id: "2", title: "link.admDoc", url: "/documents/admission-form-document.pdf", isExternal: false },
+  { _id: "3", title: "link.abc", url: "https://www.abc.gov.in", isExternal: true },
+  { _id: "4", title: "link.examForm", url: "https://exam.unipune.ac.in", isExternal: true },
+  { _id: "5", title: "link.timetable", url: "https://timetable.unipune.ac.in", isExternal: true },
+  { _id: "6", title: "link.phd", url: "/documents/phd-interview-result.pdf", isExternal: false },
 ];
 
 export default function ImportantLinks() {
+  const { t, localized } = useLanguage();
   const [links, setLinks] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -29,7 +31,7 @@ export default function ImportantLinks() {
       const data = await response.json();
       setLinks(Array.isArray(data.links) ? data.links : []);
     } catch {
-      setError("Unable to load live important links right now.");
+      setError("link.error");
     } finally {
       setIsLoading(false);
     }
@@ -46,17 +48,17 @@ export default function ImportantLinks() {
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
         <div>
           <h2 className="text-2xl sm:text-3xl font-bold font-serif text-navy-950 tracking-tight">
-            Important Links
+            {t("nav.links")}
           </h2>
           <p className="mt-2 text-slate-600 text-[15px] max-w-2xl">
-            Official university portals, examination forms, timetables, and downloadable student documents.
+            {t("link.intro")}
           </p>
         </div>
         <Link
           href="/important-links"
           className="t-focus inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800 hover:text-navy-950 shrink-0"
         >
-          <span>All links</span>
+          <span>{t("link.all")}</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </Link>
       </div>
@@ -68,7 +70,7 @@ export default function ImportantLinks() {
         >
           <span className="inline-flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-            {error} Showing standard reference links below.
+            {t(error)} {t("link.showing")}
           </span>
           <button
             type="button"
@@ -76,14 +78,14 @@ export default function ImportantLinks() {
             className="t-press t-focus inline-flex items-center gap-1.5 font-semibold underline underline-offset-2"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            Retry
+            {t("link.retry")}
           </button>
         </div>
       )}
 
       {isLoading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" role="status" aria-label="Loading important links">
-          <span className="sr-only">Loading important links</span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" role="status" aria-label={t("link.loading")}>
+          <span className="sr-only">{t("link.loading")}</span>
           {[1, 2, 3, 4, 5, 6].map((n) => (
             <div key={n} className="t-skeleton h-20 rounded-xl border border-slate-200" aria-hidden="true" />
           ))}
@@ -108,10 +110,10 @@ export default function ImportantLinks() {
                   </span>
                   <div className="min-w-0">
                     <p className="font-semibold text-sm sm:text-[15px] text-navy-950 group-hover:text-navy-800 leading-snug break-words">
-                      {link.title}
+                      {t(localized(link, "title"))}
                     </p>
                     <p className="text-xs text-slate-500 mt-1">
-                      {link.isExternal ? "External portal" : isPdf ? "PDF document" : "Campus page"}
+                      {t(link.isExternal ? "link.external" : isPdf ? "link.pdf" : "link.page")}
                     </p>
                   </div>
                 </div>

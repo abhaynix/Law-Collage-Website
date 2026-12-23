@@ -4,7 +4,7 @@ export default function NonTeachingStaffPage() {
   const staff = FACULTY.filter((f) => f.category === "non-teaching");
 
   return (
-    <div className="relative bg-[#0a2a52] py-24 min-h-screen overflow-hidden">
+    <div className="relative bg-navy-950 py-24 min-h-screen overflow-hidden">
       {/* Background layers */}
       <div className="absolute inset-0" aria-hidden="true">
         {/* Gradient mesh - directional light using brand blues */}
@@ -61,7 +61,7 @@ export default function NonTeachingStaffPage() {
         <div className="bg-white rounded-xl shadow-md overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left">
-              <thead className="bg-[#0a2a52] text-white">
+              <thead className="bg-navy-950 text-white">
                 <tr>
                   <th className="px-6 py-3 text-sm font-semibold">Sr. No.</th>
                   <th className="px-6 py-3 text-sm font-semibold">Name</th>

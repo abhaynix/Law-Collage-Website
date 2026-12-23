@@ -86,7 +86,7 @@ const EqualOpportunity = () => {
             <style jsx>{`
                 .committee-detail-page {
                     min-height: 100vh;
-                    background-color: #f8f9fa;
+                    background-color: var(--color-surface-muted);
                     padding: 2rem;
                     font-family: Arial, sans-serif;
                 }
@@ -95,7 +95,7 @@ const EqualOpportunity = () => {
                     text-align: center;
                     margin-bottom: 3rem;
                     padding: 2rem;
-                    background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+                    background: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-800) 100%);
                     color: white;
                     border-radius: 10px;
                     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -121,7 +121,7 @@ const EqualOpportunity = () => {
                 }
 
                 .members h2 {
-                    color: #1a237e;
+                    color: var(--color-navy-900);
                     margin-bottom: 1.5rem;
                     font-size: 1.8rem;
                     position: relative;
@@ -134,7 +134,7 @@ const EqualOpportunity = () => {
                     left: 0;
                     width: 50px;
                     height: 3px;
-                    background-color: #1a237e;
+                    background-color: var(--color-navy-900);
                     border-radius: 2px;
                 }
 
@@ -152,26 +152,26 @@ const EqualOpportunity = () => {
                 .members-table td {
                     padding: 1rem 1.2rem;
                     text-align: left;
-                    color: #333;
+                    color: var(--color-ink);
                 }
 
                 .members-table th {
-                    background-color: #1a237e;
+                    background-color: var(--color-navy-900);
                     color: white;
                     font-weight: 600;
                 }
 
                 .members-table td {
                     background-color: #fff;
-                    border-top: 1px solid #e0e0e0;
+                    border-top: 1px solid var(--color-border);
                 }
 
                 .members-table tr:nth-child(even) td {
-                    background-color: #f6f8fc;
+                    background-color: var(--color-surface-muted);
                 }
 
                 .members-table tr:hover td {
-                    background-color: #e8eaf6;
+                    background-color: var(--color-navy-50);
                     transition: background-color 0.3s ease;
                 }
 
@@ -210,7 +210,7 @@ const EqualOpportunity = () => {
                         padding-right: 1rem;
                         font-weight: bold;
                         text-align: left;
-                        color: #1a237e;
+                        color: var(--color-navy-900);
                     }
                 }
             `}</style>

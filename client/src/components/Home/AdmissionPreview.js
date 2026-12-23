@@ -3,60 +3,62 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, CheckCircle2, FileText, GraduationCap, ReceiptText } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "/api";
 
 const TABS = [
-  { id: "timeline", label: "Admission Steps", icon: CheckCircle2 },
-  { id: "eligibility", label: "Eligibility & Intake", icon: GraduationCap },
-  { id: "notices", label: "Latest Notices", icon: FileText },
+  { id: "timeline", label: "adm.tabSteps", icon: CheckCircle2 },
+  { id: "eligibility", label: "adm.tabElig", icon: GraduationCap },
+  { id: "notices", label: "adm.tabNotices", icon: FileText },
 ];
 
 const ADMISSION_STEPS = [
   {
     step: "1",
-    title: "Appear for MH-CET Law",
-    detail: "Register and complete the Maharashtra State CET Cell entrance examination for your chosen law programme.",
+    title: "adm.s1",
+    detail: "adm.s1d",
   },
   {
     step: "2",
-    title: "CAP Round Option Form",
-    detail: "Select Shri Shivajirao Nagawade Law College using official choice code 2603010812 during preference filling.",
+    title: "cap.title",
+    detail: "adm.s2d",
   },
   {
     step: "3",
-    title: "Document Verification",
-    detail: "Visit the Shrigonda campus office with original marksheets, CET scorecard, transfer certificate, and category documents.",
+    title: "adm.s3",
+    detail: "adm.s3d",
   },
   {
     step: "4",
-    title: "Confirm Admission",
-    detail: "Complete fee formalities at the college office to finalize enrollment for the academic year.",
+    title: "adm.s4",
+    detail: "adm.s4d",
   },
 ];
 
 const PROGRAM_SUMMARY = [
   {
-    name: "LL.B. (3 Years)",
-    intake: "120 Seats",
-    eligibility: "Graduation in any discipline with min. 45% (40% reserved).",
+    name: "nav.llb",
+    intake: "adm.llbSeats",
+    eligibility: "adm.llbElig",
     href: "/courses/LLB",
   },
   {
-    name: "LL.M. (2 Years)",
-    intake: "30 Seats",
-    eligibility: "LL.B. degree with min. 50% (45% reserved).",
+    name: "nav.llm",
+    intake: "adm.llmSeats",
+    eligibility: "adm.llmElig",
     href: "/courses/LLM",
   },
   {
-    name: "Diploma in Cyber Law",
-    intake: "Certificate / Diploma",
-    eligibility: "Open to eligible graduates and law students per university norms.",
+    name: "nav.cyber",
+    intake: "adm.cyberSeats",
+    eligibility: "adm.cyberElig",
     href: "/courses/CyberLaw",
   },
 ];
 
 export default function AdmissionPreview() {
+  const { t, localized, locale } = useLanguage();
   const [activeTab, setActiveTab] = useState("timeline");
   const [notices, setNotices] = useState([]);
   const [loadingNotices, setLoadingNotices] = useState(false);
@@ -82,8 +84,9 @@ export default function AdmissionPreview() {
         ]
           .map((item, idx) => ({
             id: item.id || item._id || `n-${idx}`,
-            title: item.title || item.text || "College Notice",
-            category: item.category || "Notice",
+            title: item.title || item.text || "adm.noticeDefault",
+            title_mr: item.title_mr || item.text_mr || "",
+            category: item.category || "adm.notice",
             createdAt: item.createdAt || null,
             important: Boolean(item.important || item.isImportant),
           }))
@@ -115,10 +118,10 @@ export default function AdmissionPreview() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-8">
           <h2 className="text-2xl sm:text-3xl font-bold font-serif text-navy-950 tracking-tight">
-            Admissions at a Glance
+            {t("adm.title")}
           </h2>
           <p className="mt-2 text-slate-600 text-[15px] sm:text-base leading-relaxed">
-            Switch between admission steps, programme eligibility, and recent notices before submitting an enquiry.
+            {t("adm.intro")}
           </p>
         </div>
 
@@ -127,7 +130,7 @@ export default function AdmissionPreview() {
           <div
             className="flex flex-wrap border-b border-slate-200 bg-slate-50/70 px-2 pt-2 gap-1"
             role="tablist"
-            aria-label="Admissions overview"
+            aria-label={t("adm.overview")}
           >
             {TABS.map((tab) => {
               const Icon = tab.icon;
@@ -146,7 +149,7 @@ export default function AdmissionPreview() {
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>{tab.label}</span>
+                  <span>{t(tab.label)}</span>
                 </button>
               );
             })}
@@ -164,8 +167,8 @@ export default function AdmissionPreview() {
                         </span>
                         <span className="h-px flex-1 bg-slate-200 hidden sm:block" aria-hidden="true" />
                       </div>
-                      <h3 className="font-semibold text-navy-950 text-base mb-1.5">{item.title}</h3>
-                      <p className="text-sm text-slate-600 leading-relaxed">{item.detail}</p>
+                      <h3 className="font-semibold text-navy-950 text-base mb-1.5">{t(item.title)}</h3>
+                      <p className="text-sm text-slate-600 leading-relaxed">{t(item.detail)}</p>
                     </li>
                   ))}
                 </ol>
@@ -174,14 +177,14 @@ export default function AdmissionPreview() {
                     href="/academics/AdmissionProcedure"
                     className="t-press t-focus inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold px-4 py-2.5 rounded-lg"
                   >
-                    <span>Full Admission Procedure</span>
+                    <span>{t("adm.full")}</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                   <Link
                     href="/academics/Enquiry"
                     className="t-press t-focus inline-flex items-center gap-2 bg-white hover:bg-slate-50 border border-slate-300 text-navy-900 text-sm font-semibold px-4 py-2.5 rounded-lg"
                   >
-                    <span>Make an Enquiry</span>
+                    <span>{t("adm.enquire")}</span>
                   </Link>
                 </div>
               </div>
@@ -196,15 +199,15 @@ export default function AdmissionPreview() {
                       className="border border-slate-200 rounded-lg p-5 flex flex-col justify-between bg-slate-50/50"
                     >
                       <div>
-                        <h3 className="font-bold text-navy-950 text-lg">{prog.name}</h3>
-                        <p className="text-xs font-semibold text-brass-700 mt-1">{prog.intake}</p>
-                        <p className="text-sm text-slate-600 leading-relaxed mt-3">{prog.eligibility}</p>
+                        <h3 className="font-bold text-navy-950 text-lg">{t(prog.name)}</h3>
+                        <p className="text-xs font-semibold text-brass-700 mt-1">{t(prog.intake)}</p>
+                        <p className="text-sm text-slate-600 leading-relaxed mt-3">{t(prog.eligibility)}</p>
                       </div>
                       <Link
                         href={prog.href}
                         className="t-focus mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800 hover:text-navy-950"
                       >
-                        <span>Programme details</span>
+                        <span>{t("adm.details")}</span>
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </Link>
                     </div>
@@ -212,14 +215,14 @@ export default function AdmissionPreview() {
                 </div>
                 <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                   <p className="text-sm text-slate-600">
-                    Check category-wise fee estimates on the interactive fees page.
+                    {t("adm.feesNote")}
                   </p>
                   <Link
                     href="/academics/fees"
                     className="t-press t-focus inline-flex items-center gap-2 border border-slate-300 bg-white hover:bg-slate-50 text-navy-900 text-sm font-semibold px-4 py-2 rounded-lg"
                   >
                     <ReceiptText className="w-4 h-4" aria-hidden="true" />
-                    <span>View Fees Structure</span>
+                    <span>{t("adm.feesCta")}</span>
                   </Link>
                 </div>
               </div>
@@ -228,18 +231,18 @@ export default function AdmissionPreview() {
             {activeTab === "notices" && (
               <div>
                 {loadingNotices ? (
-                  <div className="space-y-3" role="status" aria-label="Loading latest notices">
+                  <div className="space-y-3" role="status" aria-label={t("adm.loading")}>
                     {[1, 2, 3].map((n) => (
                       <div key={n} className="t-skeleton h-16 rounded-lg" aria-hidden="true" />
                     ))}
                   </div>
                 ) : noticeError ? (
                   <div className="rounded-lg border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
-                    Unable to fetch live notices right now. Please open the full Notice Board to check updates.
+                    {t("adm.fetchError")}
                   </div>
                 ) : notices.length === 0 ? (
                   <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-slate-600">
-                    No active notices posted yet. Check back soon or visit the Notice Board.
+                    {t("adm.empty")}
                   </div>
                 ) : (
                   <ul className="divide-y divide-slate-200">
@@ -248,27 +251,27 @@ export default function AdmissionPreview() {
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap mb-1">
                             <span className="text-xs font-medium text-navy-800 bg-slate-100 px-2 py-0.5 rounded">
-                              {notice.category}
+                              {t(notice.category)}
                             </span>
                             {notice.important && (
                               <span className="text-xs font-semibold text-red-700 bg-red-50 px-2 py-0.5 rounded">
-                                Important
+                                {t("adm.important")}
                               </span>
                             )}
                           </div>
                           <p className="text-sm sm:text-[15px] font-medium text-navy-950 break-words">
-                            {notice.title}
+                            {t(localized(notice, "title"))}
                           </p>
                         </div>
                         <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 shrink-0">
                           <CalendarDays className="w-3.5 h-3.5" aria-hidden="true" />
                           {notice.createdAt && !Number.isNaN(new Date(notice.createdAt).getTime())
-                            ? new Date(notice.createdAt).toLocaleDateString("en-IN", {
+                            ? new Date(notice.createdAt).toLocaleDateString(locale, {
                                 day: "numeric",
                                 month: "short",
                                 year: "numeric",
                               })
-                            : "Recent"}
+                            : t("adm.recent")}
                         </span>
                       </li>
                     ))}
@@ -279,7 +282,7 @@ export default function AdmissionPreview() {
                     href="/notice-board"
                     className="t-press t-focus inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold px-4 py-2.5 rounded-lg"
                   >
-                    <span>Open Full Notice Board</span>
+                    <span>{t("adm.openBoard")}</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                 </div>

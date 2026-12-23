@@ -1,6 +1,6 @@
 .committees-page {
     min-height: 100vh;
-    background-color: #f8f9fa;
+    background-color: var(--color-surface-muted);
     padding: 2rem 1rem;
 }
 

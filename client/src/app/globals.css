@@ -3,27 +3,62 @@
 @tailwind utilities;
 
 :root {
-  /* Institutional Palette: Navy #0B3275, Crimson #C91D1D, Antique Gold #C59B27 */
-  --color-navy-950: #072252;
-  --color-navy-900: #0B3275;
-  --color-navy-800: #13418F;
-  --color-navy-700: #1E52A8;
-  --color-crimson-800: #8F1212;
-  --color-crimson-700: #A81717;
-  --color-crimson-600: #C91D1D;
-  --color-crimson-500: #DC3535;
-  --color-crimson-200: #F9C5C5;
-  --color-crimson-100: #FCE4E4;
-  --color-crimson-50: #FEF3F3;
-  --color-brass-700: #8A6914;
-  --color-brass-600: #C59B27;
-  --color-brass-500: #D4AE40;
-  --color-surface: #FFFFFF;
-  --color-surface-muted: #F4F6F9;
-  --color-surface-subtle: #E8ECF2;
-  --color-border: #E2E8F0;
-  --color-ink: #1A202C;
-  --color-ink-muted: #4A5568;
+  /* SSNLC palette. The --rgb-* channels let Tailwind opacity modifiers work. */
+  --rgb-navy-950: 0 24 88;
+  --color-navy-950: rgb(var(--rgb-navy-950)); /* #001858 */
+  --rgb-navy-900: 0 37 137;
+  --color-navy-900: rgb(var(--rgb-navy-900)); /* #002589 */
+  --rgb-navy-800: 10 53 163;
+  --color-navy-800: rgb(var(--rgb-navy-800)); /* #0a35a3 */
+  --rgb-navy-700: 26 71 189;
+  --color-navy-700: rgb(var(--rgb-navy-700)); /* #1a47bd */
+  --rgb-navy-600: 45 91 209;
+  --color-navy-600: rgb(var(--rgb-navy-600)); /* #2d5bd1 */
+  --rgb-navy-100: 224 231 255;
+  --color-navy-100: rgb(var(--rgb-navy-100)); /* #e0e7ff */
+  --rgb-navy-50: 238 242 255;
+  --color-navy-50: rgb(var(--rgb-navy-50)); /* #eef2ff */
+  --rgb-gold-700: 143 111 40;
+  --color-gold-700: rgb(var(--rgb-gold-700)); /* #8f6f28 */
+  --rgb-gold-600: 184 148 62;
+  --color-gold-600: rgb(var(--rgb-gold-600)); /* #b8943e */
+  --rgb-gold-500: 196 154 58;
+  --color-gold-500: rgb(var(--rgb-gold-500)); /* #c49a3a */
+  --rgb-gold-50: 251 247 236;
+  --color-gold-50: rgb(var(--rgb-gold-50)); /* #fbf7ec */
+  --rgb-crimson-800: 153 15 11;
+  --color-crimson-800: rgb(var(--rgb-crimson-800)); /* #990f0b */
+  --rgb-crimson-700: 185 18 13;
+  --color-crimson-700: rgb(var(--rgb-crimson-700)); /* #b9120d */
+  --rgb-crimson-600: 234 26 20;
+  --color-crimson-600: rgb(var(--rgb-crimson-600)); /* #ea1a14 */
+  --rgb-crimson-500: 239 59 54;
+  --color-crimson-500: rgb(var(--rgb-crimson-500)); /* #ef3b36 */
+  --rgb-crimson-400: 248 113 113;
+  --color-crimson-400: rgb(var(--rgb-crimson-400)); /* #f87171 */
+  --rgb-crimson-300: 252 165 165;
+  --color-crimson-300: rgb(var(--rgb-crimson-300)); /* #fca5a5 */
+  --rgb-crimson-200: 254 202 202;
+  --color-crimson-200: rgb(var(--rgb-crimson-200)); /* #fecaca */
+  --rgb-crimson-100: 254 226 226;
+  --color-crimson-100: rgb(var(--rgb-crimson-100)); /* #fee2e2 */
+  --rgb-crimson-50: 254 242 242;
+  --color-crimson-50: rgb(var(--rgb-crimson-50)); /* #fef2f2 */
+  --rgb-surface: 255 255 255;
+  --color-surface: rgb(var(--rgb-surface)); /* #ffffff */
+  --rgb-surface-muted: 248 250 252;
+  --color-surface-muted: rgb(var(--rgb-surface-muted)); /* #f8fafc */
+  --rgb-surface-subtle: 241 245 249;
+  --color-surface-subtle: rgb(var(--rgb-surface-subtle)); /* #f1f5f9 */
+  --rgb-border: 226 232 240;
+  --color-border: rgb(var(--rgb-border)); /* #e2e8f0 */
+  --rgb-ink: 30 41 59;
+  --color-ink: rgb(var(--rgb-ink)); /* #1e293b */
+  --rgb-ink-muted: 71 85 105;
+  --color-ink-muted: rgb(var(--rgb-ink-muted)); /* #475569 */
+  --color-brass-700: var(--color-crimson-700);
+  --color-brass-600: var(--color-crimson-600);
+  --color-brass-500: var(--color-crimson-500);
 
   /* Motion Tokens (Emil baseline + transitions.dev scale) */
   --duration-stagger: 40ms;
@@ -143,9 +178,9 @@ body {
 .t-skeleton {
   background: linear-gradient(
     90deg,
-    #e2e8f0 0%,
-    #f1f5f9 45%,
-    #e2e8f0 100%
+    var(--color-border) 0%,
+    var(--color-surface-subtle) 45%,
+    var(--color-border) 100%
   );
   background-size: 200% 100%;
   animation: t-shimmer 1.5s linear infinite;
@@ -188,6 +223,17 @@ body {
   opacity: 1;
   transform: translateY(0) scale(1);
   pointer-events: auto;
+}
+
+/* Keep closed nav menus out of the keyboard tab order */
+header .t-dropdown,
+header .t-accordion-panel {
+  visibility: hidden;
+}
+
+header .t-dropdown[data-open="true"],
+header .t-accordion-panel[data-open="true"] {
+  visibility: visible;
 }
 
 /* Modal / Dialog backdrop & panel */
@@ -233,10 +279,10 @@ body {
   padding: 1.5px;
   background: linear-gradient(
     90deg,
-    rgba(197, 155, 39, 0.25),
-    rgba(201, 29, 29, 0.78),
-    rgba(11, 50, 117, 0.4),
-    rgba(197, 155, 39, 0.25)
+    rgba(234, 26, 20, 0.2),
+    rgba(234, 26, 20, 0.78),
+    rgba(0, 37, 137, 0.35),
+    rgba(234, 26, 20, 0.2)
   );
   background-size: 200% 100%;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -293,14 +339,6 @@ body {
   animation: t-shake 240ms var(--ease-out);
 }
 
-/* Mobile navigation refinements */
-@media (max-width: 767px) {
-  #navbar-links {
-    background-color: #ffffff;
-    border-top: 1px solid var(--color-border);
-  }
-}
-
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 6px;
@@ -308,7 +346,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background-color: #F4F6F9;
+  background-color: var(--color-surface-subtle);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -381,31 +419,27 @@ body {
   }
 }
 
-/* Responsive content safety and consistent keyboard feedback across routes. */
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-navy-700);
-  outline-offset: 3px;
+/* Marathi (Devanagari). English styles do not change. */
+html[lang="mr"] body {
+  font-family: ui-sans-serif, system-ui, "Noto Sans Devanagari", sans-serif;
+  line-height: 1.7;
 }
 
-:where(h1, h2, h3, p, a, button, td, th, label) {
-  overflow-wrap: anywhere;
+html[lang="mr"] :is(h1, h2),
+html[lang="mr"] :is(h1, h2).font-serif {
+  font-family: ui-serif, Georgia, "Tiro Devanagari Marathi", "Noto Sans Devanagari", serif;
 }
 
-img, video, iframe, canvas, svg {
-  max-width: 100%;
+html[lang="mr"] .font-serif:not(h1, h2) {
+  font-family: ui-serif, Georgia, "Noto Sans Devanagari", serif;
 }
 
-@media (max-width: 380px) {
-  main, section, article {
-    min-width: 0;
-  }
+html[lang="mr"] :is(h1, h2, h3, h4),
+html[lang="mr"] :is(.leading-tight, .leading-none, .leading-snug) {
+  line-height: 1.4;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+/* Letter spacing breaks conjuncts and matras. */
+html[lang="mr"] * {
+  letter-spacing: normal;
 }

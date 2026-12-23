@@ -1,4 +1,10 @@
+import "@fontsource/noto-sans-devanagari/devanagari-400.css";
+import "@fontsource/noto-sans-devanagari/devanagari-500.css";
+import "@fontsource/noto-sans-devanagari/devanagari-600.css";
+import "@fontsource/noto-sans-devanagari/devanagari-700.css";
+import "@fontsource/tiro-devanagari-marathi/devanagari-400.css";
 import "./globals.css";
+import LanguageProvider from "@/i18n/LanguageProvider";
 import Footer from "@/components/Common/Footer/Footer";
 import Navbar from "@/components/Common/NavBar/NavBar";
 import NextTopLoader from 'nextjs-toploader';
@@ -70,7 +76,7 @@ export const metadata = {
 }
 
 export const viewport = {
-  themeColor: '#0B3275',
+  themeColor: '#002589',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -103,10 +109,10 @@ const structuredData = {
     "postalCode": "413701",
     "addressCountry": "IN"
   },
-  "telephone": "+91-9270709696", // TODO: replace with real number before deploy
+  "telephone": "+91-9404449696",
   "email": "info@ssnlc.in",
   "description": "Shri Shivajirao Nagawade Law College offers comprehensive legal education programs with a focus on practical skills and ethical values.",
-  "foundingDate": "2010",
+  "foundingDate": "2023",
   "areaServed": "Maharashtra",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -124,8 +130,16 @@ const structuredData = {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Course",
-          "name": "B.A. LL.B. (5 Years)",
-          "description": "Integrated Bachelor of Arts and Bachelor of Law - 5 Year Program"
+          "name": "LL.M. (2 Years)",
+          "description": "Master of Laws - 2 Year Program"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Course",
+          "name": "Diploma in Cyber Law",
+          "description": "Diploma Program in Cyber Law"
         }
       }
     ]
@@ -134,7 +148,7 @@ const structuredData = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -146,16 +160,30 @@ export default function RootLayout({ children }) {
         <link rel="apple-touch-icon" href="https://ik.imagekit.io/sk67opnzi/logo.jpeg" />
         <link rel="apple-touch-startup-image" href="/images/splash.png" />
 
-        <script
+        <Script
           id="structured-data"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: safeJsonLd(structuredData) }}
         />
+
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');
+          `}
+        </Script>
       </head>
-      <body className="min-h-screen bg-surface-muted text-ink font-sans antialiased">
+      <body className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased">
+        <LanguageProvider>
         <MotionProvider>
           <NextTopLoader
-            color="#C91D1D"
+            color="var(--color-crimson-600)"
             initialPosition={0.08}
             height={3}
             crawl={true}
@@ -171,19 +199,8 @@ export default function RootLayout({ children }) {
           <Footer />
           <ComplaintWidget />
         </MotionProvider>
+        </LanguageProvider>
 
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');
-          `}
-        </Script>
         <Script id="service-worker" strategy="lazyOnload">
           {`
             if ('serviceWorker' in navigator) {
