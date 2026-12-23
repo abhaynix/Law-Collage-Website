@@ -44,7 +44,7 @@ export default function Hero() {
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Desktop visual carousel, faded into the background by the overlay below */}
-      <div className="absolute inset-y-0 left-[40%] right-0 hidden lg:block">
+      <div className="absolute inset-y-0 left-[28%] right-0 hidden lg:block">
         {HERO_SLIDES.map((slide, index) => (
           <Image
             key={slide.src}
@@ -62,7 +62,7 @@ export default function Hero() {
       </div>
       <div
         aria-hidden="true"
-        className="absolute inset-0 hidden bg-[linear-gradient(to_right,#f8fafc_0%,#f8fafc_46%,transparent_70%)] lg:block"
+        className="absolute inset-0 hidden bg-[linear-gradient(to_right,#f8fafc_0%,rgba(248,250,252,0.94)_30%,transparent_56%)] lg:block"
       />
 
       <div className="relative w-full px-4 pt-10 sm:px-6 sm:pt-14 lg:flex lg:min-h-[500px] lg:items-center lg:px-10 xl:px-14 lg:pb-24">
@@ -100,7 +100,7 @@ export default function Hero() {
             }`}
           />
         ))}
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#f4f7fa] to-transparent" />
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#f4f7fa]/85 to-transparent" />
       </div>
 
       {/* Subtle slide indicator dots */}

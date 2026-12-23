@@ -9,11 +9,11 @@ const eventData = {
   date: "15th January, 2025",
   images: [
     {
-      src: '/images/Appointment-of-Students-Council/1.jpg',
+      src: 'https://ik.imagekit.io/sk67opnzi/images/04__Students_Council/1__2_.jpg',
       alt: 'Student Council Appointment Ceremony'
     },
     {
-      src: '/images/Appointment-of-Students-Council/2.jpg',
+      src: 'https://ik.imagekit.io/sk67opnzi/images/04__Students_Council/1__3_.jpg',
       alt: 'New Student Council Members'
     }
   ],
