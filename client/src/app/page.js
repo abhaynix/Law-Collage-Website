@@ -1,5 +1,6 @@
 import React from "react";
-import { CarouselCompo } from "@/components/Home/Carousel/Carousel";
+import Hero from "@/components/Home/Hero";
+import HighlightStrip from "@/components/Home/HighlightStrip";
 import AdmissionCodeAlert from "@/components/admission-code-alert";
 import InstitutionalShowcase from "@/components/Home/InstitutionalShowcase";
 import AdmissionPreview from "@/components/Home/AdmissionPreview";
@@ -18,9 +19,8 @@ export default function HomePage() {
       <AdmissionCodeAlert />
 
       {/* Hero Section */}
-      <section className="relative bg-navy-950">
-        <CarouselCompo />
-      </section>
+      <Hero />
+      <HighlightStrip />
 
       {/* Stage Show: Animated Institutional Bento Grid */}
       <InstitutionalShowcase />

@@ -130,7 +130,7 @@ function Dropdown({ data, variant, onNavigate }) {
         aria-haspopup="menu"
         aria-controls={menuId}
         className={`flex items-center gap-1 whitespace-nowrap text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-navy-700 ${
-          desktop ? "border-b-2 px-2" : "min-h-[44px] w-full justify-between px-3"
+          desktop ? "border-b-2 px-1.5 text-[13px] min-[1440px]:px-2 min-[1440px]:text-sm" : "min-h-[44px] w-full justify-between px-3"
         } ${
           active
             ? "border-crimson-700 font-bold text-navy-900"
