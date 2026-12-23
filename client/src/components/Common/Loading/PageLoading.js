@@ -1,19 +1,18 @@
-"use client";
+import { CardSkeletons } from "@/components/ui/States";
 
-import Image from 'next/image';
-
+/** Route-level placeholder shaped like a page header plus cards, so nothing jumps on load. */
 export default function PageLoading() {
   return (
-    <div role="status" aria-live="polite" className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm transition-opacity duration-300">
-      <Image
-        src="https://ik.imagekit.io/sk67opnzi/logo.jpeg"
-        alt="Loading"
-        width={56}
-        height={70}
-        className="animate-bounce mb-4 drop-shadow rounded-full border-2 border-blue-200"
-      />
-      <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-2"></div>
-      <span className="text-blue-900 font-semibold text-base animate-pulse">Loading...</span>
+    <div className="min-h-screen">
+      <div className="border-b bg-[var(--wash)] py-10 sm:py-14" aria-hidden="true">
+        <div className="shell space-y-3">
+          <div className="skeleton h-9 w-2/3 max-w-sm" />
+          <div className="skeleton h-4 w-full max-w-xl" />
+        </div>
+      </div>
+      <div className="shell section">
+        <CardSkeletons />
+      </div>
     </div>
   );
 }

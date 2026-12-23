@@ -86,7 +86,7 @@ export default function OptimizedImage({
             sizes={sizes}
             placeholder="blur"
             blurDataURL={PLACEHOLDER_IMAGE}
-            className={`transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'} object-${objectFit}`}
+            className={`transition-opacity duration-200 ${isLoaded ? 'opacity-100' : 'opacity-0'} object-${objectFit}`}
             {...props}
           />
           {!isLoaded && (

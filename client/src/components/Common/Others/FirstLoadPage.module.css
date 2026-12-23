@@ -12,7 +12,7 @@
   flex-direction: column;
   opacity: 1;
   /* Start with opacity 1 */
-  transition: opacity 0.5s ease-in-out;
+  transition: opacity 0.24s cubic-bezier(0.23, 1, 0.32, 1);
   /* Add transition for smooth opacity change */
   z-index: 1000;
 }

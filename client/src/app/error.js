@@ -1,17 +1,16 @@
-"use client"
-import React from 'react';
+"use client";
 
-export default function NotFound() {
+import Link from "next/link";
 
+export default function Error({ reset }) {
   return (
-    <>
-      < main className="grid min-h-screen place-items-center bg-transparent px-6 py-12 md:py-12 lg:px-8" >
-        <div className="text-center">
-          <p className="text-base font-semibold text-indigo-600 dark:text-indigo-300">404</p>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-300 md:text-5xl">Something went wrong! :(</h1>
-          <p className="mt-6 text-base leading-7 text-gray-600 dark:text-gray-300">Sorry, we couldn’t find the page you’re looking for.</p>
-        </div>
-      </main>
-    </>
-  )
+    <div role="alert" className="shell flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
+      <h1 className="section-title">Something went wrong</h1>
+      <p className="lede">This page could not be displayed. Try again, or return to the home page.</p>
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <button type="button" onClick={() => reset()} className="btn btn-primary">Try again</button>
+        <Link href="/" className="btn btn-secondary">Home</Link>
+      </div>
+    </div>
+  );
 }

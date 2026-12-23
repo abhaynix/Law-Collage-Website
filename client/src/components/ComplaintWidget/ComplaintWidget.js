@@ -74,10 +74,10 @@ const ComplaintWidget = () => {
   };
 
   return (
-    <div ref={containerRef} className="fixed right-0 bottom-0 z-50 flex flex-col items-end gap-3 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pr-[calc(1rem+env(safe-area-inset-right))]">
+    <div ref={containerRef} className="pointer-events-none fixed right-0 bottom-0 z-30 flex [&>*]:pointer-events-auto flex-col items-end gap-3 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pr-[calc(1rem+env(safe-area-inset-right))]">
       {open && (
-        <div className="flex w-[calc(100vw-2rem)] max-w-[360px] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl">
-          <div className="flex items-center justify-between bg-[#431d7a] px-4 py-3 text-white">
+        <div className="fade-in flex w-[calc(100vw-2rem)] max-w-[360px] flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md">
+          <div className="flex items-center justify-between bg-[#0b1f44] px-4 py-3 text-white">
             <span className="font-semibold">Report a Complaint</span>
             <button
               type="button"
@@ -103,10 +103,12 @@ const ComplaintWidget = () => {
               <input
                 type="text"
                 name="name"
+                aria-label="Your name"
+                aria-invalid={Boolean(errors.name)}
                 value={form.name}
                 onChange={handleChange}
                 placeholder="Your Name *"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#431d7a]"
+                className="field"
               />
               {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
             </div>
@@ -114,10 +116,12 @@ const ComplaintWidget = () => {
               <input
                 type="email"
                 name="email"
+                aria-label="Your email"
+                aria-invalid={Boolean(errors.email)}
                 value={form.email}
                 onChange={handleChange}
                 placeholder="Your Email *"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#431d7a]"
+                className="field"
               />
               {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
             </div>
@@ -125,27 +129,31 @@ const ComplaintWidget = () => {
               <input
                 type="tel"
                 name="phone"
+                aria-label="Phone number"
+                aria-invalid={Boolean(errors.phone)}
                 value={form.phone}
                 onChange={handleChange}
                 placeholder="Phone (optional)"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#431d7a]"
+                className="field"
               />
             </div>
             <div>
               <textarea
                 name="message"
+                aria-label="Complaint or message"
+                aria-invalid={Boolean(errors.message)}
                 value={form.message}
                 onChange={handleChange}
                 placeholder="Your Complaint / Message *"
                 rows={4}
-                className="w-full resize-none rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#431d7a]"
+                className="w-full field resize-none"
               />
               {errors.message && <p className="mt-1 text-xs text-red-600">{errors.message}</p>}
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#431d7a] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#35175f] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0b1f44] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#16305f] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading && <Loader2 size={16} className="animate-spin" />}
               {loading ? 'Submitting...' : 'Submit Complaint'}
@@ -157,7 +165,7 @@ const ComplaintWidget = () => {
         type="button"
         onClick={() => setOpen(!open)}
         aria-label={open ? 'Close complaint panel' : 'Open complaint panel'}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#431d7a] text-white shadow-lg transition-transform hover:scale-110 sm:h-14 sm:w-14"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#0b1f44] text-white shadow-lg transition-transform active:scale-95"
       >
         {open ? <X size={26} /> : <MessageCircle size={26} />}
       </button>

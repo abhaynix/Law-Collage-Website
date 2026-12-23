@@ -1,171 +1,173 @@
-"use client"
-// ======================== Imports ========================
-import React, { useState, useEffect, useRef, useCallback } from 'react'
-import NavLinks from './NavLinks'
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from 'next/image'
-import HamburgerIcon from './HamburgerIcon';
-import { usePathname } from 'next/navigation';
+import { usePathname } from "next/navigation";
+import { ChevronDown, Menu, X } from "lucide-react";
+import Dialog from "@/components/ui/Dialog";
+import SmartImage from "@/components/ui/SmartImage";
+import { APPLY_HREF, LINKS } from "./links";
 
-export default function Navbar() {
-  const [navOpen, setNavOpen] = useState(false);
-  const pathname = usePathname();
-  const [hideHeader, setHideHeader] = useState(false);
-  const lastScrollY = useRef(0);
-  const headerRef = useRef(null);
-  
-  // Close mobile menu when route changes
-  useEffect(() => {
-    setNavOpen(false);
-  }, [pathname]);
+const isActive = (pathname, item) =>
+  item.links
+    ? item.links.some((l) => pathname === l.path)
+    : item.path === "/"
+      ? pathname === "/"
+      : pathname.startsWith(item.path);
 
-  // Prevent scrolling when mobile menu is open
+function DesktopMenu({ item, pathname }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    if (navOpen) {
-      document.body.style.overflow = 'hidden';
-      // Always show header when menu is open
-      setHideHeader(false);
-    } else {
-      document.body.style.overflow = 'auto';
-    }
-    
+    if (!open) return;
+    const close = (e) => {
+      if (e.type === "keydown" ? e.key === "Escape" : !ref.current?.contains(e.target)) setOpen(false);
+    };
+    document.addEventListener("keydown", close);
+    document.addEventListener("pointerdown", close);
     return () => {
-      document.body.style.overflow = 'auto';
+      document.removeEventListener("keydown", close);
+      document.removeEventListener("pointerdown", close);
     };
-  }, [navOpen]);
+  }, [open]);
 
-  // Handle click outside to close menu
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      // Close menu if clicking outside navbar and menu is open
-      if (navOpen && !e.target.closest('#navbar-container') && !e.target.closest('#navbar-links')) {
-        setNavOpen(false);
-      }
-    };
+  return (
+    <li
+      ref={ref}
+      className="relative"
+      onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
+    >
+      <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="nav-item" data-active={isActive(pathname, item)}>
+        {item.title}
+        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+      </button>
+      <ul className="nav-menu" data-open={open}>
+        {item.links.map((l) => (
+          <li key={l.path}>
+            <Link href={l.path} onClick={() => setOpen(false)} aria-current={pathname === l.path ? "page" : undefined} className="block px-4 py-2.5 text-sm hover:bg-slate-100 aria-[current=page]:font-bold">
+              {l.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+}
 
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('touchstart', handleClickOutside);
-    
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('touchstart', handleClickOutside);
-    };
-  }, [navOpen]);
+function MobileNav({ pathname, open, onClose }) {
+  return (
+    <Dialog drawer open={open} onClose={onClose} label="Site menu">
+      <nav aria-label="Mobile navigation" className="flex h-full flex-col overflow-y-auto overscroll-contain bg-white">
+        <div className="flex items-center justify-between border-b px-4 py-2">
+          <span className="font-serif font-bold">Menu</span>
+          <button type="button" onClick={onClose} aria-label="Close menu" className="flex h-11 w-11 items-center justify-center rounded-md">
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="border-b p-4">
+          <Link href={APPLY_HREF} onClick={onClose} className="btn btn-primary w-full">Admission Enquiry</Link>
+        </div>
+        <ul className="pb-8">
+          {LINKS.map((item) => (
+            <li key={item.title} className="border-b border-slate-100">
+              {item.links ? (
+                <MobileGroup item={item} pathname={pathname} onClose={onClose} />
+              ) : (
+                <Link href={item.path} onClick={onClose} aria-current={isActive(pathname, item) ? "page" : undefined} className="mobile-item">
+                  {item.title}
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </Dialog>
+  );
+}
 
-  // Optimized scroll hide/show logic for mobile
-  const handleScroll = useCallback(() => {
-    // Don't hide header if menu is open
-    if (navOpen) {
-      setHideHeader(false);
-      return;
-    }
-    
-    // Check if window is available (client-side only)
-    if (typeof window === 'undefined') return;
-    
-    const currentScrollY = window.scrollY;
-    // Use a larger threshold for smoother experience
-    const scrollThreshold = 150;
-    
-    if (currentScrollY > lastScrollY.current && currentScrollY > scrollThreshold) {
-      setHideHeader(true); // Hide on scroll down
-    } else {
-      setHideHeader(false); // Show on scroll up
-    }
-    lastScrollY.current = currentScrollY;
-  }, [navOpen]);
-  
-  // Add scroll event listener
-  useEffect(() => {
-    // Only add event listener on client-side
-    if (typeof window !== 'undefined') {
-      // Use passive true for better performance
-      window.addEventListener('scroll', handleScroll, { passive: true });
-      return () => window.removeEventListener('scroll', handleScroll);
-    }
-  }, [handleScroll]);
-  
+function MobileGroup({ item, pathname, onClose }) {
+  const [open, setOpen] = useState(() => isActive(pathname, item));
   return (
     <>
-      <header 
-        id="navbar-container" 
-        ref={headerRef}
-        className={`sticky top-0 z-50 w-full shadow-md transition-transform duration-300 ${hideHeader ? '-translate-y-full' : 'translate-y-0'}`}
-        role="banner"
-      >
-        {/* Header Top Section with Logo and College Name */}
-        <div className="bg-white py-2 md:py-4 px-4 border-b border-gray-200">
-          <div className="container mx-auto max-w-7xl flex flex-col items-center justify-center px-4 pb-0 md:pb-2 relative">
-            {/* Logo and College Info */}
-            <Link href="/" className="flex flex-col sm:flex-row items-center justify-center sm:space-x-4 group max-w-6xl mx-auto" aria-label="Shri Shivajirao Nagawade Law College home">
-              <div className="flex justify-center w-auto mb-1 sm:mb-0 relative">
-                <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden transition-all duration-300 group-hover:scale-110 hover:scale-110">
-                  <Image
-                    src="https://ik.imagekit.io/sk67opnzi/collegelogonew.png"
-                    alt="SSNLC Logo"
-                    fill
-                    className="object-contain rounded-full"
-                    priority={true}
-                    sizes="(max-width: 768px) 96px, 128px"
-                    fetchPriority="high"
-                  />
-                </div>
-              </div>
-              <div className="flex flex-col text-center">
-                <p className="font-serif text-xs md:text-sm text-blue-900 transition-colors duration-300 group-hover:text-blue-700">Tuljabhavani Seva Pratishthan (TSP's)</p>
-                <h1 className="font-bold font-serif text-base md:text-xl text-blue-900 transition-colors duration-300 group-hover:text-blue-700">
-                    SHRI SHIVAJIRAO NAGAWADE LAW COLLEGE
-                </h1>
-                <p className="font-serif text-xs md:text-sm italic text-indigo-800 transition-colors duration-300 group-hover:text-indigo-600"><b>"सर्वे समाजस्तम्भाः धर्माधारेण धृता:</b></p>
-                <p className="hidden md:block font-serif text-xs text-gray-700 transition-colors duration-300 group-hover:text-gray-600">
-                  Balaji Nagar, Mandavgaon Road, MH SH 55, Shrigonda, Ahilyanagar, Maharashtra 413701
-                </p>
-              </div>
-            </Link>
-
-            {/* Hamburger button - Only visible on mobile */}
-            <button 
-              className='md:hidden p-3 z-50 touch-manipulation absolute top-2 right-2 rounded-lg hover:bg-gray-100 active:bg-gray-200 transition-colors duration-200' 
-              onClick={() => { setNavOpen(prev => !prev) }}
-              aria-expanded={navOpen}
-              aria-controls="navbar-links"
-              aria-label="Toggle navigation menu"
-            >
-              <span className="sr-only">{navOpen ? 'Close main menu' : 'Open main menu'}</span>
-              <HamburgerIcon NavOpen={navOpen} />
-            </button>
-          </div>
+      <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="mobile-item">
+        {item.title}
+        <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+      </button>
+      <div className="disclosure" data-open={open}>
+        <div>
+          <ul className="bg-[var(--wash)] py-1">
+            {item.links.map((l) => (
+              <li key={l.path}>
+                <Link href={l.path} onClick={onClose} aria-current={pathname === l.path ? "page" : undefined} className="mobile-item pl-8 font-normal">
+                  {l.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
+      </div>
+    </>
+  );
+}
 
-        {/* Navigation Bar */}
-        <nav 
-          className="bg-blue-950 py-2 md:py-3"
-          role="navigation"
-          aria-label="Primary navigation"
-        >
-          <div className="container mx-auto max-w-7xl">
-            <div 
-              id="navbar-links"
-              className={`${navOpen ? 'max-h-[80vh] py-4 mt-2 opacity-100' : 'max-h-0 py-0 opacity-0'} md:max-h-full md:py-0 md:mt-0 md:opacity-100 transition-all duration-300 ease-in-out overflow-y-auto md:overflow-visible w-full flex-col md:flex md:flex-row md:justify-center`}
-            >
-              <ul className="flex flex-col md:flex-row md:items-center md:justify-center w-full space-y-2 md:space-y-0 md:space-x-6 px-4 md:px-0 text-center">
-                <NavLinks setNavOpen={setNavOpen} />
-              </ul>
-            </div>
-          </div>
-        </nav>
+export default function Navbar() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  return (
+    <>
+      {/* Masthead scrolls away; only the navigation row stays pinned */}
+      <header className="border-b bg-white" style={{ borderColor: "var(--rule)" }}>
+        <div className="shell py-3 sm:py-4">
+          <Link href="/" className="flex items-center gap-3 sm:justify-center sm:gap-5" aria-label="Shri Shivajirao Nagawade Law College home">
+            <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full sm:h-20 sm:w-20">
+              <SmartImage src="https://ik.imagekit.io/sk67opnzi/collegelogonew.png" alt="SSNLC logo" priority sizes="80px" className="object-contain" fallback={<span className="font-serif text-xs font-bold">SSNLC</span>} />
+            </span>
+            <span className="min-w-0 sm:text-center">
+              <span className="block text-xs text-slate-600">Tuljabhavani Seva Pratishthan (TSP&rsquo;s)</span>
+              <span className="block font-serif text-base font-bold leading-snug sm:text-2xl">Shri Shivajirao Nagawade Law College</span>
+              <span lang="sa" className="block text-xs italic text-[var(--accent)] sm:text-sm">&ldquo;सर्वे समाजस्तम्भाः धर्माधारेण धृताः&rdquo;</span>
+              <span className="hidden text-xs text-slate-600 md:block">Balaji Nagar, Mandavgaon Road, MH SH 55, Shrigonda, Ahilyanagar, Maharashtra 413701</span>
+            </span>
+          </Link>
+        </div>
       </header>
 
-      {/* Overlay for mobile menu */}
-      {navOpen && (
-        <div 
-          className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden backdrop-blur-sm transition-opacity duration-300"
-          onClick={() => setNavOpen(false)}
-          aria-hidden="true"
-        />
-      )}
+      <div className="sticky top-0 z-40 bg-[var(--ink)] text-white">
+        <nav aria-label="Primary navigation" className="mx-auto hidden max-w-7xl px-2 lg:block">
+          <ul className="flex flex-wrap items-center justify-center">
+            {LINKS.map((item) =>
+              item.links ? (
+                <DesktopMenu key={item.title} item={item} pathname={pathname} />
+              ) : (
+                <li key={item.title}>
+                  <Link href={item.path} aria-current={isActive(pathname, item) ? "page" : undefined} data-active={isActive(pathname, item)} className="nav-item">
+                    {item.title}
+                  </Link>
+                </li>
+              ),
+            )}
+          </ul>
+        </nav>
+        <div className="flex items-center justify-between gap-2 px-3 py-1.5 lg:hidden">
+          <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open} className="flex min-h-[44px] items-center gap-2 px-1 font-semibold">
+            <Menu className="h-5 w-5" aria-hidden="true" /> Menu
+          </button>
+          <div className="flex items-center gap-1 text-sm font-semibold">
+            <Link href="/notice-board" className="flex min-h-[44px] items-center px-2">Notices</Link>
+            <Link href={APPLY_HREF} className="flex min-h-[36px] items-center rounded-md bg-white px-3 text-[var(--ink)]">Apply</Link>
+          </div>
+        </div>
+      </div>
 
-      <div className='scroll-watcher'></div>
+      <MobileNav pathname={pathname} open={open} onClose={close} />
     </>
-  )
+  );
 }
